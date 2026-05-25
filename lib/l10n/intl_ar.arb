@@ -1,0 +1,17 @@
+{
+    "Sign_up": " تسجيل ",
+    "Username": "اسم المستخدم",
+    "Password": "كلمة المرور",
+    "Email_address": "عنوان البريد الإلكتروني",
+    "Remember_me": "ذكرني",
+    "description": "رجاء ادخل حسابك",
+    "Forgot_Password": "؟نسيت حسابك",
+    "login": "تسجيل الدخول",
+    "confirm_mail": "تأكيد البريد الإلكتروني",
+    "please_write_your_email": "رجاء ادخل بريدك الإلكتروني",
+    "verification_code": "رمز التحقق",
+    "resend_confirmation_code": "إعادة إرسال رمز التأكيد",
+    "new_Password": "كلمة مرور جديدة",
+    "confirm_Password": "تأكيد كلمة المرور",
+    "reset_Password": "إعادة تعيين كلمة المرور"
+}

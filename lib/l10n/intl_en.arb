@@ -1,0 +1,18 @@
+{
+    "Sign_up": "Sign Up",
+    "Username": "Username",
+    "password": "Password",
+    "Email_address": "Email Address",
+    "Welcome": "Welcome",
+    "remember_me": "Remember me",
+    "description": "Please enter your data to continue",
+    "Forgot_Password": "Forgot Password?",
+    "login": "login",
+    "confirm_mail": "Confirm Email",
+    "please_write_your_email": "Please write your email",
+    "verification_code": "Verification Code",
+    "resend_confirmation_code": "resend confirmation code",
+    "new_Password": "New Password",
+    "confirm_Password": "Confirm Password",
+    "reset_Password": "Reset Password"
+}

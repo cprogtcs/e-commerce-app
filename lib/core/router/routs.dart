@@ -1,0 +1,13 @@
+class Routs {
+  Routs._();
+
+  static const String signup = 'signup';
+  static const String login = 'login';
+  static const String Forgotpassword = 'Forgot password';
+  static const String verification_code = 'verification code';
+  static const String new_password = "new password";
+  static const String home = "home";
+
+
+}
+
