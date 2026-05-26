@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class usernametext extends StatelessWidget {
-  const usernametext({
+class UserNameText extends StatelessWidget {
+  const UserNameText({
     super.key,
   });
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class passwordtext extends StatelessWidget {
-  const passwordtext({
+class PasswordText extends StatelessWidget {
+  const PasswordText({
     super.key,
     required this.passwordStrength,
     required this.passwordColor,

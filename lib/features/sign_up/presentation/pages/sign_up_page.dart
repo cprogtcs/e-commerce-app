@@ -1,16 +1,16 @@
 import 'package:ecommerce_app/core/theme/app_colors.dart';
+import 'package:ecommerce_app/core/widgets/back_button.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../core/router/routs.dart';
-import '../../../../core/widgets/app_text_form_field.dart';
-import '../../../login/presentation/widgets/password_text.dart';
 import '../../../login/presentation/widgets/user_name_text.dart';
+import '../widgets/already_have_an_account.dart';
 import '../widgets/email_address_text.dart';
 import '../widgets/enter_email_text.dart';
-import '../widgets/login_button.dart';
+import '../widgets/enter_password_text.dart';
+import '../widgets/enter_user_name_text_feild.dart';
+import '../widgets/password_info_text.dart';
+import '../widgets/remember_me_text.dart';
 import '../widgets/sign_up_text.dart';
-
+import '../widgets/sign_up_text_button.dart';
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
 
@@ -24,8 +24,6 @@ class _SignUpPageState extends State<SignUpPage> {
   final TextEditingController passwordController = TextEditingController();
 
   final TextEditingController emailController = TextEditingController();
-
-  bool isSwitched = false;
 
   String passwordStrength = "";
 
@@ -45,7 +43,6 @@ class _SignUpPageState extends State<SignUpPage> {
       passwordColor = AppColors.green;
     }
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -56,86 +53,26 @@ class _SignUpPageState extends State<SignUpPage> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                loginbutton(),
-                const Center(
-                  child: Text(
-                    "Sign up",
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                  ),
-                ),
+                BackButtonWidget(),
+                SignUpTextButton(),
                 const SizedBox(height: 25),
-                usernametext(),
+                UserNameText(),
                 const SizedBox(height: 8),
-                AppTextFormField(
-                  controller: usernameController,
-                  hintText: "Enter username",
-                ),
+                EnterUserNameTextFeild(usernameController: usernameController),
                 const SizedBox(height: 20),
-                passwordtext(passwordStrength: passwordStrength, passwordColor: passwordColor),
+                PasswordInfoTextWidget(passwordStrength: passwordStrength, passwordColor: passwordColor),
                 const SizedBox(height: 8),
-                TextField(
-                  controller: passwordController,
-                  obscureText: true,
-                  onChanged: (value) {
-                    setState(() {
-                      checkPasswordStrength(value);
-                    });
-                  },
-                  decoration: InputDecoration(
-                    hintText: "Enter password",
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
-                ),
+                EnterPasswordText(passwordController: passwordController),
                 const SizedBox(height: 20),
-                emailaddresstext(),
+                EmailAddressText(),
                 const SizedBox(height: 8),
-
-                //enteremailtext
-
-                enteremailtext(emailController: emailController),
-
+                EnterEmailText(emailController: emailController),
                 const SizedBox(height: 15),
-
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "Remember me",
-                      style: TextStyle(color: Color.fromARGB(255, 36, 18, 117)),
-                    ),
-
-                    Switch(
-                      activeColor: const Color.fromARGB(255, 2, 201, 9),
-                      value: isSwitched,
-
-                      onChanged: (value) {
-                        setState(() {
-                          isSwitched = value;
-                        });
-                      },
-                    ),
-                  ],
-                ),
+                RememberMeText(),
                 const Spacer(),
-                signuptext(),
+                SignUpText(),
                 const SizedBox(height: 15),
-                //login button
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Text("Already have an account?"),
-
-                    TextButton(
-                      onPressed: () {
-                        context.pushNamed(Routs.login);
-                      },
-
-                      child: const Text("Login"),
-                    ),
-                  ],
-                ),
+                AlreadyHaveAnAccount(),
               ],
             ),
           ),

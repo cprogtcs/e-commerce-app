@@ -17,27 +17,38 @@ class HomeBottomNavigationBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
     
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.home)),
-    
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.favorite_border_outlined),
-          ),
-    
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.shopping_bag_outlined),
-          ),
-    
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.account_balance_wallet_outlined),
-          ),
-        ],
-      ),
+      child: IconsDownAppBar(),
+    );
+  }
+}
+
+class IconsDownAppBar extends StatelessWidget {
+  const IconsDownAppBar({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        IconButton(onPressed: () {}, icon: const Icon(Icons.home)),
+        
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.favorite_border_outlined),
+        ),
+        
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.shopping_bag_outlined),
+        ),
+        
+        IconButton(
+          onPressed: () {},
+          icon: const Icon(Icons.account_balance_wallet_outlined),
+        ),
+      ],
     );
   }
 }

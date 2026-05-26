@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class verificationcode extends StatelessWidget {
-  const verificationcode({
+class VerificationCode extends StatelessWidget {
+  const VerificationCode({
     super.key,
   });
 

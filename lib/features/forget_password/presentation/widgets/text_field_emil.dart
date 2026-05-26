@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 
-class textfeildemail extends StatelessWidget {
-  const textfeildemail({
+class TextFieldEmil extends StatelessWidget {
+  const TextFieldEmil({
     super.key,
     required this.emailController,
   });

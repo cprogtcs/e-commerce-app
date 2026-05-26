@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
-class signuptext extends StatelessWidget {
-  const signuptext({
+class SignUpText extends StatelessWidget {
+  const SignUpText({
     super.key,
   });
 

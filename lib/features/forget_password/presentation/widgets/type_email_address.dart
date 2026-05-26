@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class typeemailaddress extends StatelessWidget {
-  const typeemailaddress({
+class TypeEmailAddress extends StatelessWidget {
+  const TypeEmailAddress({
     super.key,
   });
 

@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
-class resetpasswordbutton extends StatelessWidget {
-  const resetpasswordbutton({super.key});
+class ResetPasswordButton extends StatelessWidget {
+  const ResetPasswordButton({super.key});
 
   @override
   Widget build(BuildContext context) {

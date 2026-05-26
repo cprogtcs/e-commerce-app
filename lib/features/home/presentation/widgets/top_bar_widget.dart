@@ -15,7 +15,7 @@ class TobBarWidget extends StatelessWidget {
             backgroundColor: WidgetStatePropertyAll(AppColors.gray),
           ),
           onPressed: () {},
-          icon: const Icon(Icons.list_outlined),
+          icon: const Icon(Icons.arrow_back_ios_rounded),
         ),
 
         IconButton(

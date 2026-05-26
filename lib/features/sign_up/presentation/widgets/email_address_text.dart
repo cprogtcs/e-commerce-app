@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class emailaddresstext extends StatelessWidget {
-  const emailaddresstext({
+class EmailAddressText extends StatelessWidget {
+  const EmailAddressText({
     super.key,
   });
 

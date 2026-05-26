@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 
-class iconappbar extends StatelessWidget {
-  const iconappbar({
+class IconAppBar extends StatelessWidget {
+  const IconAppBar({
     super.key,
   });
 

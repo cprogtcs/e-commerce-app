@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class confirmpasswordtextfield extends StatelessWidget {
-  const confirmpasswordtextfield({
+class ConfirmPasswordTextField extends StatelessWidget {
+  const ConfirmPasswordTextField({
     super.key,
     required this.confirmPasswordController,
   });

@@ -1,8 +1,10 @@
+import 'package:ecommerce_app/features/home/presentation/widgets/Welcome_to_Laza_text.dart';
 import 'package:ecommerce_app/features/home/presentation/widgets/home_search_widget.dart';
 import 'package:ecommerce_app/generated/assets.dart';
 import 'package:flutter/material.dart';
 import '../widgets/brands_list_widget.dart';
 import '../widgets/choose_brand_top_bar_row_widget.dart';
+import '../widgets/hello_text_widget.dart';
 import '../widgets/home_bottom_navigation_bar.dart';
 import '../widgets/new_arrival_products_grid_view_widget.dart';
 import '../widgets/new_arrival_top_barr_row_widget.dart';
@@ -22,7 +24,7 @@ class _HomePageState extends State<HomePage> {
     {"name": "Jacket", "image": Assets.assetsJacket},
     {"name": "Blue", "image": Assets.assetsBlue},
   ];
-
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,12 +38,9 @@ class _HomePageState extends State<HomePage> {
               children: [
                 TobBarWidget(),
                 const SizedBox(height: 20),
-                const Text(
-                  "Hello",
-                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                ),
+                HelloTextWidget(),
                 const SizedBox(height: 10),
-                const Text("Welcome to Laza", style: TextStyle(fontSize: 18)),
+                WelcomeToLazatText(),
                 const SizedBox(height: 20),
                 HomeSearchWidget(),
                 const SizedBox(height: 30),

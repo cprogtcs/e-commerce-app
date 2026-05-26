@@ -1,11 +1,15 @@
 import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:ecommerce_app/features/forget_password/presentation/widgets/icon_app_bar.dart';
 import 'package:flutter/material.dart';
+import '../widgets/enter_password_controller_widget.dart';
 import '../widgets/forgot_password_text.dart';
 import '../widgets/login_text.dart';
-import '../widgets/password_text.dart';
+import '../widgets/password_text_widget.dart';
+import '../widgets/please_enter_your_data_to_continue.dart';
+import '../widgets/remember_me_text_widget.dart';
 import '../widgets/user_name_text.dart';
 import '../widgets/user_name_text_field.dart';
+import '../widgets/welcome_text_app_bar_widget.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -39,7 +43,6 @@ class _LoginPageState extends State<LoginPage> {
       passwordColor = AppColors.green;
     }
   }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -50,65 +53,28 @@ class _LoginPageState extends State<LoginPage> {
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
-                iconappbar(),
-                const Center(
-                  child: Text(
-                    "Welcome",
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                  ),
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [const Text("please enter your data to continue")],
-                ),
+                IconAppBar(),
+                WelcomeTextAppBarWidget(),
+                PleaseEnterYourDataToContinue(),
                 const SizedBox(height: 200),
-                usernametext(),
+                UserNameText(),
                 const SizedBox(height: 8),
                 usernametextfield(usernameController: usernameController),
                 const SizedBox(height: 20),
-                passwordtext(
+                PasswordTextWidgetColorAndStrength(
                   passwordStrength: passwordStrength,
                   passwordColor: passwordColor,
                 ),
                 const SizedBox(height: 8),
-                TextField(
-                  controller: passwordController,
-                  obscureText: true,
-                  onChanged: (value) {
-                    setState(() {
-                      checkPasswordStrength(value);
-                    });
-                  },
-                  decoration: InputDecoration(
-                    hintText: "Enter password",
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                  ),
+                EnterPasswordControllerWidget(
+                  passwordController: passwordController,
                 ),
                 SizedBox(height: 40),
-                forgotpasswordtext(),
+                ForgotPasswordText(),
                 SizedBox(height: 40),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    const Text(
-                      "Remember me",
-                      style: TextStyle(color: Color.fromARGB(255, 41, 13, 119)),
-                    ),
-                    Switch(
-                      activeColor: const Color.fromARGB(255, 2, 201, 9),
-                      value: isSwitched,
-                      onChanged: (value) {
-                        setState(() {
-                          isSwitched = value;
-                        });
-                      },
-                    ),
-                  ],
-                ),
+                RememberMeTextWidget(isSwitched: isSwitched),
                 Expanded(child: SizedBox()),
-                logintext(),
+                LoginText(),
               ],
             ),
           ),

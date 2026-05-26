@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
-
 import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
-class logintext extends StatelessWidget {
-  const logintext({
-    super.key,
-  });
+class LoginText extends StatelessWidget {
+  const LoginText({super.key});
 
   @override
   Widget build(BuildContext context) {

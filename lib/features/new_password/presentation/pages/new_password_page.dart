@@ -1,8 +1,12 @@
+import 'package:ecommerce_app/features/new_password/presentation/widgets/password_text_widget_field.dart';
 import 'package:flutter/material.dart';
-import '../widgets/back_button.dart';
+import '../../../../core/widgets/back_button.dart';
 import '../widgets/confirm_password_text_field.dart';
+import '../widgets/confirm_password_widget.dart';
+import '../widgets/please_write_your_new_password.dart';
 import '../widgets/reset_password_button.dart';
 import '../widgets/text_field.dart';
+import '../widgets/text_new_password_widget.dart';
 
 class NewPasswordPage extends StatefulWidget {
   const NewPasswordPage({super.key});
@@ -28,41 +32,24 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
             padding: const EdgeInsetsGeometry.all(16),
             child: Column(
               children: [
-                backbutton(),
-                const Center(
-                  child: Text(
-                    "New password",
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                  ),
-                ),
+                BackButtonWidget(),
+                TextNewPasswordWidget(),
                 const SizedBox(height: 240),
-                const Align(
-                  alignment: AlignmentGeometry.bottomLeft,
-                  child: Text(
-                    "password",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
+                PasswordTextWidgetField(
+                  passwordStrength: "Weak",
+                  passwordColor: Colors.red,
                 ),
                 const SizedBox(height: 8),
                 textfield(passwordController: passwordController),
                 const SizedBox(height: 20),
-                const Align(
-                  alignment: AlignmentGeometry.bottomLeft,
-                  child: Text(
-                    "confirm password",
-                    style: TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                ),
+                ConfirmPasswordwidget(),
                 const SizedBox(height: 8),
-                confirmpasswordtextfield(
-                  confirmPasswordController: confirmPasswordController,
+                ConfirmPasswordTextField(
+                confirmPasswordController: confirmPasswordController,
                 ),
                 Expanded(child: SizedBox()),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [const Text("please write your new password")],
-                ),
-                const resetpasswordbutton(),
+                PleaseWriteYourNewPassword(),
+                const ResetPasswordButton(),
               ],
             ),
           ),

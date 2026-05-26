@@ -7,11 +7,12 @@ import 'package:ecommerce_app/features/sign_up/presentation/pages/sign_up_page.d
 import 'package:ecommerce_app/features/verification_code/presentation/pages/verification_code_page.dart';
 import 'package:go_router/go_router.dart';
 
-class AppRouter {  
+class AppRouter {
   static final GoRouter router = GoRouter(
     routes: [
       GoRoute(
-        path: '/signup',
+        path: '/',
+        // path: '/signup',
         name: Routs.signup,
         builder: (context, state) => const SignUpPage(),
       ),
@@ -20,28 +21,27 @@ class AppRouter {
         name: Routs.login,
         builder: (context, state) => const LoginPage(),
       ),
-       GoRoute(
+      GoRoute(
         path: '/Forgotpassword',
         name: Routs.Forgotpassword,
         builder: (context, state) => const ForgotPasswordPage(),
       ),
-       GoRoute(
+      GoRoute(
         path: '/verification_code',
         name: Routs.verification_code,
         builder: (context, state) => const VerificationCodePage(),
       ),
-       GoRoute(
+      GoRoute(
         path: '/new_password',
         name: Routs.new_password,
         builder: (context, state) => const NewPasswordPage(),
-       ),
-        GoRoute(
-        path: '/',
-        // path: '/home',
+      ),
+      GoRoute(
+        // path: '/',
+        path: '/home',
         name: Routs.home,
         builder: (context, state) => const HomePage(),
-       ),
-
+      ),
     ],
   );
 }

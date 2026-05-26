@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class massagetimer extends StatelessWidget {
-  const massagetimer({
+class MassageTimer extends StatelessWidget {
+  const MassageTimer({
     super.key,
   });
 

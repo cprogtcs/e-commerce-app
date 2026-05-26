@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
-class confirmcode extends StatelessWidget {
-  const confirmcode({
+class ConfirmCode extends StatelessWidget {
+  const ConfirmCode({
     super.key,
   });
 

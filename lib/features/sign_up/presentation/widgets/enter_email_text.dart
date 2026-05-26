@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class enteremailtext extends StatelessWidget {
-  const enteremailtext({
+class EnterEmailText extends StatelessWidget {
+  const EnterEmailText({
     super.key,
     required this.emailController,
   });

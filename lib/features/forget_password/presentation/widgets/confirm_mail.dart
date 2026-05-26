@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
-class confirmmail extends StatelessWidget {
-  const confirmmail({
+class ConfirmMail extends StatelessWidget {
+  const ConfirmMail({
     super.key,
   });
 
