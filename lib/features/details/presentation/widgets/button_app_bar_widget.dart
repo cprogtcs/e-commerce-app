@@ -17,7 +17,7 @@ class ButtonAppBarWidget extends StatelessWidget {
             backgroundColor: WidgetStatePropertyAll(AppColors.gray),
           ),
           onPressed: () {},
-          icon: const Icon(Icons.list_outlined),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded),
         ),
     
         IconButton(
@@ -25,7 +25,7 @@ class ButtonAppBarWidget extends StatelessWidget {
             backgroundColor: WidgetStatePropertyAll(AppColors.gray),
           ),
           onPressed: () {},
-          icon: const Icon(Icons.shopping_bag_rounded),
+          icon: const Icon(Icons.shopping_bag_outlined),
         ),
       ],
     );

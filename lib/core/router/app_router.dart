@@ -7,6 +7,8 @@ import 'package:ecommerce_app/features/sign_up/presentation/pages/sign_up_page.d
 import 'package:ecommerce_app/features/verification_code/presentation/pages/verification_code_page.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/reviews/presentation/pages/reviews_page.dart';
+
 class AppRouter {
   static final GoRouter router = GoRouter(
     routes: [
@@ -41,6 +43,11 @@ class AppRouter {
         path: '/home',
         name: Routs.home,
         builder: (context, state) => const HomePage(),
+      ),
+      GoRoute(
+        path: '/reviews',
+        name: Routs.reviews,
+        builder: (context, state) => const ReviewsPage(),
       ),
     ],
   );

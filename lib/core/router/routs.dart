@@ -7,4 +7,6 @@ class Routs {
   static const String verification_code = 'verification code';
   static const String new_password = "new password";
   static const String home = "home";
+  static const String reviews = "reviews";
+
 }

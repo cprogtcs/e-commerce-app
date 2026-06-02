@@ -18,4 +18,9 @@ class AppColors {
   static const Color yellow = Color.fromARGB(255, 184, 166, 8);
   
   static const Color green = Color.fromARGB(255, 6, 165, 12);
+
+  static const Color grey = Color.fromARGB(255, 119, 119, 119);
+
+  static const Color orange = Color.fromARGB(255, 255, 112, 67);
+
 }

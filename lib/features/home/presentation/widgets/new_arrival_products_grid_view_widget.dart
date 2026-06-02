@@ -1,5 +1,6 @@
 import 'package:ecommerce_app/core/theme/app_colors.dart';
-import 'package:flutter/widgets.dart';
+import 'package:ecommerce_app/features/details/presentation/pages/details_page.dart';
+import 'package:flutter/material.dart';
 
 class NewArrivalProductsGridViewWidget extends StatelessWidget {
   const NewArrivalProductsGridViewWidget({super.key, required this.products});
@@ -19,34 +20,39 @@ class NewArrivalProductsGridViewWidget extends StatelessWidget {
         childAspectRatio: 0.7,
       ),
       itemBuilder: (context, index) {
-        return Container(
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: AppColors.gray,
-            borderRadius: BorderRadius.circular(15),
-          ),
-
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Image.asset(
-                  products[index]["image"]!,
-                  fit: BoxFit.cover,
-                  width: double.infinity,
+        return GestureDetector(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const DetailsPage()),
+            );
+          },
+          child: Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: AppColors.gray,
+              borderRadius: BorderRadius.circular(15),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Image.asset(
+                    products[index]["image"]!,
+                    fit: BoxFit.cover,
+                    width: double.infinity,
+                  ),
                 ),
-              ),
-
-              const SizedBox(height: 10),
-
-              Text(
-                products[index]["name"]!,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                const SizedBox(height: 10),
+                Text(
+                  products[index]["name"]!,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
