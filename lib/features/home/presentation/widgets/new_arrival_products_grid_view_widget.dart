@@ -1,6 +1,9 @@
+import 'package:ecommerce_app/core/di/dependency_injection.dart';
 import 'package:ecommerce_app/core/theme/app_colors.dart';
+import 'package:ecommerce_app/features/details/presentation/blocs/details_bloc.dart';
 import 'package:ecommerce_app/features/details/presentation/pages/details_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class NewArrivalProductsGridViewWidget extends StatelessWidget {
   const NewArrivalProductsGridViewWidget({super.key, required this.products});
@@ -24,7 +27,12 @@ class NewArrivalProductsGridViewWidget extends StatelessWidget {
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const DetailsPage()),
+              MaterialPageRoute(
+                builder: (context) => BlocProvider<DetailsBloc>(
+                  create: (_) => getIt<DetailsBloc>(),
+                  child: const DetailsPage(),
+                ),
+              ),
             );
           },
           child: Container(

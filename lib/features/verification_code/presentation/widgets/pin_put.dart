@@ -2,7 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
 
 class AppPinPut extends StatefulWidget {
-  const AppPinPut({super.key});
+  const AppPinPut({
+    super.key,
+    required this.onChanged,
+  });
+
+  final ValueChanged<String> onChanged;
 
   @override
   State<AppPinPut> createState() => _AppPinPutState();
@@ -28,6 +33,9 @@ class _AppPinPutState extends State<AppPinPut> {
 
   @override
   Widget build(BuildContext context) {
-    return Pinput(defaultPinTheme: pinTheme());
+    return Pinput(
+      defaultPinTheme: pinTheme(),
+      onChanged: widget.onChanged,
+    );
   }
 }

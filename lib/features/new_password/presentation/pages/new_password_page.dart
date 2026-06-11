@@ -1,6 +1,13 @@
+import 'package:ecommerce_app/core/theme/app_colors.dart';
+import 'package:ecommerce_app/features/login/presentation/blocs/login_bloc.dart';
 import 'package:ecommerce_app/features/new_password/presentation/widgets/password_text_widget_field.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/router/routs.dart';
 import '../../../../core/widgets/back_button.dart';
+import '../../../../generated/l10n.dart';
+import '../blocs/new_password_bloc.dart';
 import '../widgets/confirm_password_text_field.dart';
 import '../widgets/confirm_password_widget.dart';
 import '../widgets/please_write_your_new_password.dart';
@@ -17,44 +24,92 @@ class NewPasswordPage extends StatefulWidget {
 
 class _NewPasswordPageState extends State<NewPasswordPage> {
   final TextEditingController passwordController = TextEditingController();
-  final TextEditingController confirmPasswordController =
-      TextEditingController();
-
+  final TextEditingController confirmPasswordController = TextEditingController();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Form(
-          key: formKey,
-          child: Padding(
-            padding: const EdgeInsetsGeometry.all(16),
-            child: Column(
-              children: [
-                BackButtonWidget(),
-                TextNewPasswordWidget(),
-                const SizedBox(height: 240),
-                PasswordTextWidgetField(
-                  passwordStrength: "Weak",
-                  passwordColor: Colors.red,
+        child: BlocConsumer<NewPasswordBloc, NewPasswordState>(
+          listener: (context, state) {
+            if (state.isSuccess) {
+              context.pushNamed(Routs.home);
+            } else if (state.errorMessage != null) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(state.errorMessage!), backgroundColor: AppColors.red),
+              );
+            }
+          },
+          builder: (context, state) {
+            return Form(
+              key: formKey,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      const BackButtonWidget(),
+                      const TextNewPasswordWidget(),
+                      const SizedBox(height: 50), // Adjusted height
+                      PasswordTextWidgetField(
+                        passwordStrength: _mapStrengthToString(context, state.passwordStrength),
+                        passwordColor: state.passwordColor,
+                      ),
+                      const SizedBox(height: 8),
+                      textfield(
+                        passwordController: passwordController,
+                        onChanged: (value) => context.read<NewPasswordBloc>().add(NewPasswordChanged(value)),
+                      ),
+                      const SizedBox(height: 20),
+                      const ConfirmPasswordwidget(),
+                      const SizedBox(height: 8),
+                      ConfirmPasswordTextField(
+                        confirmPasswordController: confirmPasswordController,
+                        onChanged: (value) => context.read<NewPasswordBloc>().add(NewPasswordConfirmChanged(value)),
+                      ),
+                      const SizedBox(height: 40),
+                      const PleaseWriteYourNewPassword(),
+                      const SizedBox(height: 20),
+                      if (state.isLoading)
+                        const CircularProgressIndicator()
+                      else
+                        ResetPasswordButton(
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              context.read<NewPasswordBloc>().add(NewPasswordSubmitted());
+                            }
+                          },
+                        ),
+                    ],
+                  ),
                 ),
-                const SizedBox(height: 8),
-                textfield(passwordController: passwordController),
-                const SizedBox(height: 20),
-                ConfirmPasswordwidget(),
-                const SizedBox(height: 8),
-                ConfirmPasswordTextField(
-                confirmPasswordController: confirmPasswordController,
-                ),
-                Expanded(child: SizedBox()),
-                PleaseWriteYourNewPassword(),
-                const ResetPasswordButton(),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
+  }
+
+  String _mapStrengthToString(BuildContext context, PasswordStrength strength) {
+    switch (strength) {
+      case PasswordStrength.weak:
+        return S.of(context).weak;
+      case PasswordStrength.normal:
+        return S.of(context).normal;
+      case PasswordStrength.strong:
+        return S.of(context).strong;
+      case PasswordStrength.none:
+      default:
+        return "";
+    }
   }
 }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../blocs/reviews_bloc.dart';
 import '../widgets/back_button_and_title_review.dart';
 import '../widgets/reviews_count_and_add_review_button.dart';
 import '../widgets/reviews_list_widget_first.dart';
@@ -20,36 +22,40 @@ class _ReviewsPageState extends State<ReviewsPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Form(
-          child: Padding(
-            padding: const EdgeInsetsGeometry.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                BackButtonAndTitleReview(),
-                SizedBox(height: 20),
-                ReviewsCountAndAddReviewButton(),
-                SizedBox(height: 8),
-                StarRateWidget(),
-                SizedBox(height: 20),
-                ReviewsListWidgetFirst(),
-                SizedBox(height: 15),
-                TextReviewWidget(),
-                SizedBox(height: 20),
-                ReviewsListWidgetSecond(),
-                SizedBox(height: 15),
-                TextReviewWidget(),
-                SizedBox(height: 20),
-                ReviewsListWidgetThird(),
-                SizedBox(height: 15),
-                TextReviewWidget(),
-                SizedBox(height: 20),
-                ReviewsListWidgetFourth(),
-                SizedBox(height: 15),
-                TextReviewWidget(),
-              ],
-            ),
-          ),
+        child: BlocBuilder<ReviewsBloc, ReviewsState>(
+          builder: (context, state) {
+            return Padding(
+              padding: const EdgeInsets.all(16),
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const BackButtonAndTitleReview(),
+                    const SizedBox(height: 20),
+                    const ReviewsCountAndAddReviewButton(),
+                    const SizedBox(height: 8),
+                    const StarRateWidget(),
+                    const SizedBox(height: 20),
+                    const ReviewsListWidgetFirst(),
+                    const SizedBox(height: 15),
+                    const TextReviewWidget(),
+                    const SizedBox(height: 20),
+                    const ReviewsListWidgetSecond(),
+                    const SizedBox(height: 15),
+                    const TextReviewWidget(),
+                    const SizedBox(height: 20),
+                    const ReviewsListWidgetThird(),
+                    const SizedBox(height: 15),
+                    const TextReviewWidget(),
+                    const SizedBox(height: 20),
+                    const ReviewsListWidgetFourth(),
+                    const SizedBox(height: 15),
+                    const TextReviewWidget(),
+                  ],
+                ),
+              ),
+            );
+          },
         ),
       ),
     );

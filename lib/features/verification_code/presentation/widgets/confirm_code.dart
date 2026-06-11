@@ -7,7 +7,10 @@ import '../../../../core/theme/app_colors.dart';
 class ConfirmCode extends StatelessWidget {
   const ConfirmCode({
     super.key,
+    required this.onPressed,
   });
+
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +22,7 @@ class ConfirmCode extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       child: TextButton(
-        onPressed: () {
-          context.pushNamed(Routs.new_password);
-        },
+        onPressed: onPressed,
         child: const Center(
           child: Text(
             "Confirm Code",

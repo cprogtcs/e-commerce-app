@@ -1,50 +1,44 @@
-import 'package:ecommerce_app/features/forget_password/presentation/widgets/forgot_password_widget.dart';
-import 'package:ecommerce_app/features/forget_password/presentation/widgets/please_write_your_email.dart';
-import 'package:ecommerce_app/generated/assets.dart';
+import 'package:ecommerce_app/core/theme/app_colors.dart';
+import 'package:ecommerce_app/core/widgets/main_scaffold.dart';
 import 'package:flutter/material.dart';
-import '../widgets/confirm_mail.dart';
-import '../widgets/icon_app_bar.dart';
-import '../widgets/text_field_emil.dart';
-import '../widgets/type_email_address.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/router/routs.dart';
+import '../../../../core/util/app_enums.dart';
+import '../blocs/forget_password_bloc.dart';
+import '../widgets/forgot_password_view.dart';
 
-class ForgotPasswordPage extends StatefulWidget {
+class ForgotPasswordPage extends StatelessWidget {
   const ForgotPasswordPage({super.key});
 
   @override
-  State<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
-}
-
-class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
-  final TextEditingController emailController = TextEditingController();
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: formKey,
-          child: Padding(
-            padding: const EdgeInsetsGeometry.all(16),
-            child: Column(
-              children: [
-                IconAppBar(),
-                ForgotPasswordWidget(),
-                const SizedBox(height: 20),
-                Center(child: Image.asset((Assets.assetsObject))),
-                SizedBox(height: 150),
-                TypeEmailAddress(),
-                const SizedBox(height: 8),
-                TextFieldEmil(emailController: emailController),
-                Expanded(child: SizedBox()),
-                PleaseWriteYourEmail(),
-                ConfirmMail(),
-              ],
-            ),
-          ),
-        ),
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+    return MainScaffold(
+      body: BlocListener<ForgetPasswordBloc, ForgetPasswordState>(
+        listenWhen: (previous, current) => previous.status != current.status,
+        listener: (context, state) {
+          switch (state.status) {
+            case BaseStatus.success:
+              context.pushNamed(Routs.verification_code);
+              break;
+            case BaseStatus.error:
+              if (state.errorMessage != null) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(state.errorMessage!),
+                    backgroundColor: AppColors.red,
+                  ),
+                );
+              }
+              break;
+            default:
+              break;
+          }
+        },
+        child: ForgotPasswordView(formKey: formKey),
       ),
     );
   }
 }
-

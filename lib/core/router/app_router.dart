@@ -1,20 +1,24 @@
+import 'package:ecommerce_app/core/di/dependency_injection.dart';
 import 'package:ecommerce_app/core/router/routs.dart';
+import 'package:ecommerce_app/features/add_review/presentation/blocs/add_review_bloc.dart';
+import 'package:ecommerce_app/features/add_review/presentation/pages/add_review_page.dart';
 import 'package:ecommerce_app/features/forget_password/presentation/pages/forgot_password_page.dart';
 import 'package:ecommerce_app/features/home/presentation/pages/home_page.dart';
 import 'package:ecommerce_app/features/login/presentation/pages/login_page.dart';
 import 'package:ecommerce_app/features/new_password/presentation/pages/new_password_page.dart';
+import 'package:ecommerce_app/features/reviews/presentation/blocs/reviews_bloc.dart';
+import 'package:ecommerce_app/features/reviews/presentation/pages/reviews_page.dart';
 import 'package:ecommerce_app/features/sign_up/presentation/pages/sign_up_page.dart';
 import 'package:ecommerce_app/features/verification_code/presentation/pages/verification_code_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/reviews/presentation/pages/reviews_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
     routes: [
       GoRoute(
         path: '/',
-        // path: '/signup',
         name: Routs.signup,
         builder: (context, state) => const SignUpPage(),
       ),
@@ -39,7 +43,6 @@ class AppRouter {
         builder: (context, state) => const NewPasswordPage(),
       ),
       GoRoute(
-        // path: '/',
         path: '/home',
         name: Routs.home,
         builder: (context, state) => const HomePage(),
@@ -47,7 +50,18 @@ class AppRouter {
       GoRoute(
         path: '/reviews',
         name: Routs.reviews,
-        builder: (context, state) => const ReviewsPage(),
+        builder: (context, state) => BlocProvider<ReviewsBloc>(
+          create: (_) => getIt<ReviewsBloc>(),
+          child: const ReviewsPage(),
+        ),
+      ),
+      GoRoute(
+        path: '/add_review',
+        name: Routs.addReview,
+        builder: (context, state) => BlocProvider<AddReviewBloc>(
+          create: (_) => getIt<AddReviewBloc>(),
+          child: const AddReviewPage(),
+        ),
       ),
     ],
   );

@@ -1,63 +1,21 @@
-import 'package:ecommerce_app/features/home/presentation/widgets/Welcome_to_Laza_text.dart';
-import 'package:ecommerce_app/features/home/presentation/widgets/home_search_widget.dart';
-import 'package:ecommerce_app/generated/assets.dart';
+import 'package:ecommerce_app/features/home/presentation/blocs/home_bloc.dart';
 import 'package:flutter/material.dart';
-import '../widgets/brands_list_widget.dart';
-import '../widgets/choose_brand_top_bar_row_widget.dart';
-import '../widgets/hello_text_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/di/dependency_injection.dart';
+import '../../../../core/widgets/main_scaffold.dart';
 import '../widgets/home_bottom_navigation_bar.dart';
-import '../widgets/new_arrival_products_grid_view_widget.dart';
-import '../widgets/new_arrival_top_barr_row_widget.dart';
-import '../widgets/top_bar_widget.dart';
+import '../widgets/home_view.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  final List<Map<String, String>> products = [
-    {"name": "Shirt", "image": Assets.assetsShirt},
-    {"name": "T-Shirt", "image": Assets.assetsTshirt},
-    {"name": "Jacket", "image": Assets.assetsJacket},
-    {"name": "Blue", "image": Assets.assetsBlue},
-  ];
-  
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TobBarWidget(),
-                const SizedBox(height: 20),
-                HelloTextWidget(),
-                const SizedBox(height: 10),
-                WelcomeToLazatText(),
-                const SizedBox(height: 20),
-                HomeSearchWidget(),
-                const SizedBox(height: 30),
-                ChooseBrandTopBarRowWidget(),
-                const SizedBox(height: 10),
-                BrandsListWidget(),
-                const SizedBox(height: 30),
-                NewArrivalTopBarRowWidget(),
-                const SizedBox(height: 15),
-                NewArrivalProductsGridViewWidget(products: products),
-                const SizedBox(height: 20),
-              ],
-            ),
-          ),
+  Widget build(BuildContext context) => MainScaffold(
+        body: BlocProvider(
+          create: (_) => getIt<HomeBloc>(),
+         
+          child: const HomeView(),
         ),
-      ),
-      bottomNavigationBar: HomeBottomNavigationBar(),
-    );
-  }
+        bottomNavigationBar: const HomeBottomNavigationBar(),
+      );
 }

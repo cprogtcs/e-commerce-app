@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:go_router/go_router.dart';
-import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class LoginText extends StatelessWidget {
-  const LoginText({super.key});
+  final VoidCallback? onPressed;
+  const LoginText({super.key, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -17,9 +15,7 @@ class LoginText extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       child: TextButton(
-        onPressed: () {
-          context.pushNamed(Routs.verification_code);
-        },
+        onPressed: onPressed,
         child: const Center(
           child: Text(
             "Login",

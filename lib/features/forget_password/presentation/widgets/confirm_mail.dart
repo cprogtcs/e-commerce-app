@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class ConfirmMail extends StatelessWidget {
   const ConfirmMail({
     super.key,
+    required this.onPressed,
   });
+
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -19,9 +19,7 @@ class ConfirmMail extends StatelessWidget {
         borderRadius: BorderRadius.circular(15),
       ),
       child: TextButton(
-        onPressed: () {
-          context.pushNamed(Routs.verification_code);
-        },
+        onPressed: onPressed,
         child: const Center(
           child: Text(
             "Confirm Mail",

@@ -28,17 +28,43 @@ class MessageLookup extends MessageLookupByLibrary {
     "Forgot_Password": MessageLookupByLibrary.simpleMessage("؟نسيت حسابك"),
     "Sign_up": MessageLookupByLibrary.simpleMessage(" تسجيل "),
     "Username": MessageLookupByLibrary.simpleMessage("اسم المستخدم"),
+    "add_review": MessageLookupByLibrary.simpleMessage("إضافة تقييم"),
+    "already_have_account": MessageLookupByLibrary.simpleMessage(
+      "هل لديك حساب بالفعل؟",
+    ),
     "confirm_Password": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور",
     ),
+    "confirm_code": MessageLookupByLibrary.simpleMessage("تأكيد الرمز"),
     "confirm_mail": MessageLookupByLibrary.simpleMessage(
       "تأكيد البريد الإلكتروني",
     ),
+    "describe_your_experience": MessageLookupByLibrary.simpleMessage(
+      "صف تجربتك؟",
+    ),
     "description": MessageLookupByLibrary.simpleMessage("رجاء ادخل حسابك"),
+    "enter_email": MessageLookupByLibrary.simpleMessage(
+      "أدخل البريد الإلكتروني",
+    ),
+    "enter_username": MessageLookupByLibrary.simpleMessage("أدخل اسم المستخدم"),
+    "how_was_your_experience": MessageLookupByLibrary.simpleMessage(
+      "كيف كانت تجربتك ؟",
+    ),
     "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "name": MessageLookupByLibrary.simpleMessage("الاسم"),
     "new_Password": MessageLookupByLibrary.simpleMessage("كلمة مرور جديدة"),
+    "normal": MessageLookupByLibrary.simpleMessage("متوسطة"),
+    "password_strength": MessageLookupByLibrary.simpleMessage(
+      "قوة كلمة المرور",
+    ),
+    "please_enter_data": MessageLookupByLibrary.simpleMessage(
+      "الرجاء إدخال بياناتك للمتابعة",
+    ),
     "please_write_your_email": MessageLookupByLibrary.simpleMessage(
       "رجاء ادخل بريدك الإلكتروني",
+    ),
+    "resend_code": MessageLookupByLibrary.simpleMessage(
+      "إعادة إرسال رمز التأكيد",
     ),
     "resend_confirmation_code": MessageLookupByLibrary.simpleMessage(
       "إعادة إرسال رمز التأكيد",
@@ -46,6 +72,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "reset_Password": MessageLookupByLibrary.simpleMessage(
       "إعادة تعيين كلمة المرور",
     ),
+    "reviews": MessageLookupByLibrary.simpleMessage("التقييمات"),
+    "star": MessageLookupByLibrary.simpleMessage("نجمه"),
+    "strong": MessageLookupByLibrary.simpleMessage("قوية"),
+    "submit_review": MessageLookupByLibrary.simpleMessage("إرسال التقييم"),
+    "type_your_name": MessageLookupByLibrary.simpleMessage("اكتب اسمك"),
+    "verification": MessageLookupByLibrary.simpleMessage("التحقق"),
     "verification_code": MessageLookupByLibrary.simpleMessage("رمز التحقق"),
+    "weak": MessageLookupByLibrary.simpleMessage("ضعيفة"),
   };
 }

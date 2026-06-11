@@ -8,5 +8,5 @@ class Routs {
   static const String new_password = "new password";
   static const String home = "home";
   static const String reviews = "reviews";
-
+  static const String addReview = "addReview";
 }

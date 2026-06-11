@@ -1,83 +1,46 @@
-import 'package:ecommerce_app/core/theme/app_colors.dart';
-import 'package:ecommerce_app/features/forget_password/presentation/widgets/icon_app_bar.dart';
 import 'package:flutter/material.dart';
-import '../widgets/enter_password_controller_widget.dart';
-import '../widgets/forgot_password_text.dart';
-import '../widgets/login_text.dart';
-import '../widgets/password_text_widget.dart';
-import '../widgets/please_enter_your_data_to_continue.dart';
-import '../widgets/remember_me_text_widget.dart';
-import '../widgets/user_name_text.dart';
-import '../widgets/user_name_text_field.dart';
-import '../widgets/welcome_text_app_bar_widget.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/di/dependency_injection.dart';
+import '../../../../core/router/routs.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/util/app_enums.dart';
+import '../../../../core/util/app_extensions.dart';
+import '../../../../core/widgets/main_scaffold.dart';
+import '../blocs/login_bloc.dart';
+import '../widgets/login_view.dart';
 
-class LoginPage extends StatefulWidget {
+class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
 
   @override
-  State<LoginPage> createState() => _LoginPageState();
-}
-
-class _LoginPageState extends State<LoginPage> {
-  final TextEditingController usernameController = TextEditingController();
-
-  final TextEditingController passwordController = TextEditingController();
-
-  bool isSwitched = false;
-
-  String passwordStrength = "";
-
-  Color passwordColor = Colors.red;
-
-  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  void checkPasswordStrength(String password) {
-    if (password.length < 6) {
-      passwordStrength = "weak";
-      passwordColor = AppColors.red;
-    } else if (password.length < 10) {
-      passwordStrength = "normal";
-      passwordColor = AppColors.yellow;
-    } else {
-      passwordStrength = "strong";
-      passwordColor = AppColors.green;
-    }
-  }
-  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Form(
-          key: formKey,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                IconAppBar(),
-                WelcomeTextAppBarWidget(),
-                PleaseEnterYourDataToContinue(),
-                const SizedBox(height: 200),
-                UserNameText(),
-                const SizedBox(height: 8),
-                usernametextfield(usernameController: usernameController),
-                const SizedBox(height: 20),
-                PasswordTextWidgetColorAndStrength(
-                  passwordStrength: passwordStrength,
-                  passwordColor: passwordColor,
-                ),
-                const SizedBox(height: 8),
-                EnterPasswordControllerWidget(
-                  passwordController: passwordController,
-                ),
-                SizedBox(height: 40),
-                ForgotPasswordText(),
-                SizedBox(height: 40),
-                RememberMeTextWidget(isSwitched: isSwitched),
-                Expanded(child: SizedBox()),
-                LoginText(),
-              ],
-            ),
-          ),
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
+    return BlocProvider(
+      create: (context) => getIt<LoginBloc>(),
+      child: MainScaffold(
+        body: BlocListener<LoginBloc, LoginState>(
+          listenWhen: (previous, current) => previous.status != current.status,
+          listener: (context, state) {
+            switch (state.status) {
+              case BaseStatus.success:
+                context.pushByNamed(Routs.home);
+                break;
+              case BaseStatus.error:
+                if (state.errorMessage != null) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(state.errorMessage!),
+                      backgroundColor: AppColors.red,
+                    ),
+                  );
+                }
+                break;
+              default:
+                break;
+            }
+          },
+          child: LoginView(formKey: formKey),
         ),
       ),
     );

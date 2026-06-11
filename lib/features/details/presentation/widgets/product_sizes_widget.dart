@@ -2,24 +2,32 @@ import 'package:ecommerce_app/features/details/presentation/widgets/size_box_wid
 import 'package:flutter/material.dart';
 
 class ProductSizesWidget extends StatelessWidget {
+  final String selectedSize;
+  final ValueChanged<String> onSizeSelected;
+
   const ProductSizesWidget({
     super.key,
+    required this.selectedSize,
+    required this.onSizeSelected,
   });
+
+  static const List<String> sizes = ['S', 'M', 'L', 'XL', '2XL'];
 
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: const [
-        SizeBoxWidget(text: "S", size: "S"),
-        SizedBox(width: 30),
-        SizeBoxWidget(text: "M", size: "M"),
-        SizedBox(width: 30),
-        SizeBoxWidget(text: "L", size: "L"),
-        SizedBox(width: 30),
-        SizeBoxWidget(text: "XL", size: "XL"),
-        SizedBox(width: 30),
-        SizeBoxWidget(text: "2XL", size: "2XL"),
-      ],
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: sizes
+          .map(
+            (size) => GestureDetector(
+              onTap: () => onSizeSelected(size),
+              child: SizeBoxWidget(
+                text: size,
+                size: size,
+              ),
+            ),
+          )
+          .toList(),
     );
   }
 }

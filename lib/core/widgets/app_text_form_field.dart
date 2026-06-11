@@ -1,22 +1,24 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 
-class AppTextFormField extends StatefulWidget {
+class AppTextFormField extends StatelessWidget {
   final TextEditingController controller;
   final String? hintText;
-  const AppTextFormField({super.key, required this.controller, this.hintText});
+  final Function(String)? onChanged;
+  
+  const AppTextFormField({
+    super.key, 
+    required this.controller, 
+    this.hintText,
+    this.onChanged,
+  });
 
-  @override
-  State<AppTextFormField> createState() => _AppTextFormFieldState();
-}
-
-class _AppTextFormFieldState extends State<AppTextFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      controller: widget.controller,
+      controller: controller,
+      onChanged: onChanged,
       decoration: InputDecoration(
-        hintText: widget.hintText,
+        hintText: hintText,
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );

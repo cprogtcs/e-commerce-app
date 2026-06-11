@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:go_router/go_router.dart';
+import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class ReviewsCountAndAddReviewButton extends StatelessWidget {
@@ -12,7 +13,7 @@ class ReviewsCountAndAddReviewButton extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
+        const Text(
           '245 Reviews',
           style: TextStyle(
             fontSize: 18,
@@ -27,7 +28,9 @@ class ReviewsCountAndAddReviewButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(15),
           ),
           child: TextButton(
-            onPressed: () {},
+            onPressed: () {
+              context.pushNamed(Routs.addReview);
+            },
             child: const Center(
               child: Text(
                 "Add Review",

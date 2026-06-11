@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
 class RememberMeTextWidget extends StatelessWidget {
-  const RememberMeTextWidget({super.key, required this.isSwitched});
+  const RememberMeTextWidget({
+    super.key,
+    required this.isSwitched,
+    this.onChanged,
+  });
 
   final bool isSwitched;
+  final Function(bool)? onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +22,7 @@ class RememberMeTextWidget extends StatelessWidget {
         Switch(
           activeColor: const Color.fromARGB(255, 2, 201, 9),
           value: isSwitched,
-          onChanged: (value) {},
+          onChanged: onChanged,
         ),
       ],
     );

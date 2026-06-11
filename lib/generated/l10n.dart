@@ -183,6 +183,246 @@ class S {
       args: [],
     );
   }
+
+  /// `Add Review`
+  String get add_review {
+    return Intl.message('Add Review', name: 'add_review', desc: '', args: []);
+  }
+
+  /// `Name`
+  String get name {
+    return Intl.message('Name', name: 'name', desc: '', args: []);
+  }
+
+  /// `Type your name`
+  String get type_your_name {
+    return Intl.message(
+      'Type your name',
+      name: 'type_your_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `How was your experience ?`
+  String get how_was_your_experience {
+    return Intl.message(
+      'How was your experience ?',
+      name: 'how_was_your_experience',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Describe your experience?`
+  String get describe_your_experience {
+    return Intl.message(
+      'Describe your experience?',
+      name: 'describe_your_experience',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Star`
+  String get star {
+    return Intl.message('Star', name: 'star', desc: '', args: []);
+  }
+
+  /// `Submit Review`
+  String get submit_review {
+    return Intl.message(
+      'Submit Review',
+      name: 'submit_review',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reviews`
+  String get reviews {
+    return Intl.message('Reviews', name: 'reviews', desc: '', args: []);
+  }
+
+  /// `Enter username`
+  String get enter_username {
+    return Intl.message(
+      'Enter username',
+      name: 'enter_username',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please enter your data to continue`
+  String get please_enter_data {
+    return Intl.message(
+      'Please enter your data to continue',
+      name: 'please_enter_data',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Password strength`
+  String get password_strength {
+    return Intl.message(
+      'Password strength',
+      name: 'password_strength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `weak`
+  String get weak {
+    return Intl.message('weak', name: 'weak', desc: '', args: []);
+  }
+
+  /// `normal`
+  String get normal {
+    return Intl.message('normal', name: 'normal', desc: '', args: []);
+  }
+
+  /// `strong`
+  String get strong {
+    return Intl.message('strong', name: 'strong', desc: '', args: []);
+  }
+
+  /// `Already have an account?`
+  String get already_have_account {
+    return Intl.message(
+      'Already have an account?',
+      name: 'already_have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter email`
+  String get enter_email {
+    return Intl.message('Enter email', name: 'enter_email', desc: '', args: []);
+  }
+
+  /// `Confirm Code`
+  String get confirm_code {
+    return Intl.message(
+      'Confirm Code',
+      name: 'confirm_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `resend confirmation code`
+  String get resend_code {
+    return Intl.message(
+      'resend confirmation code',
+      name: 'resend_code',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Verification`
+  String get verification {
+    return Intl.message(
+      'Verification',
+      name: 'verification',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hello`
+  String get hello {
+    return Intl.message('Hello', name: 'hello', desc: '', args: []);
+  }
+
+  /// `Welcome to Laza.`
+  String get welcome_to_laza {
+    return Intl.message(
+      'Welcome to Laza.',
+      name: 'welcome_to_laza',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose Brand`
+  String get choose_brand {
+    return Intl.message(
+      'Choose Brand',
+      name: 'choose_brand',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `View All`
+  String get view_all {
+    return Intl.message('View All', name: 'view_all', desc: '', args: []);
+  }
+
+  /// `New Arrival`
+  String get new_arrival {
+    return Intl.message('New Arrival', name: 'new_arrival', desc: '', args: []);
+  }
+
+  /// `Search...`
+  String get search {
+    return Intl.message('Search...', name: 'search', desc: '', args: []);
+  }
+
+  /// `Shirt`
+  String get shirt {
+    return Intl.message('Shirt', name: 'shirt', desc: '', args: []);
+  }
+
+  /// `T-Shirt`
+  String get tshirt {
+    return Intl.message('T-Shirt', name: 'tshirt', desc: '', args: []);
+  }
+
+  /// `Jacket`
+  String get jacket {
+    return Intl.message('Jacket', name: 'jacket', desc: '', args: []);
+  }
+
+  /// `Blue`
+  String get blue {
+    return Intl.message('Blue', name: 'blue', desc: '', args: []);
+  }
+
+  /// `Details`
+  String get details {
+    return Intl.message('Details', name: 'details', desc: '', args: []);
+  }
+
+  /// `Size`
+  String get size {
+    return Intl.message('Size', name: 'size', desc: '', args: []);
+  }
+
+  /// `Description`
+  String get description_label {
+    return Intl.message(
+      'Description',
+      name: 'description_label',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add to Cart`
+  String get add_to_cart {
+    return Intl.message('Add to Cart', name: 'add_to_cart', desc: '', args: []);
+  }
+
+  /// `Total Price`
+  String get total_price {
+    return Intl.message('Total Price', name: 'total_price', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

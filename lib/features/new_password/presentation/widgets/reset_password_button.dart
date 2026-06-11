@@ -1,26 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-
-import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
 
 class ResetPasswordButton extends StatelessWidget {
-  const ResetPasswordButton({super.key});
+  final VoidCallback? onPressed;
+  const ResetPasswordButton({super.key, this.onPressed});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 60,
       width: double.infinity,
-
       decoration: BoxDecoration(
         color: AppColors.primary,
         borderRadius: BorderRadius.circular(12),
       ),
       child: TextButton(
-        onPressed: () {
-          context.pushNamed(Routs.home);
-        },
+        onPressed: onPressed,
         child: const Center(
           child: Text(
             "Reset password",

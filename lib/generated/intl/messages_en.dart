@@ -27,26 +27,72 @@ class MessageLookup extends MessageLookupByLibrary {
     "Sign_up": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "Username": MessageLookupByLibrary.simpleMessage("Username"),
     "Welcome": MessageLookupByLibrary.simpleMessage("Welcome"),
+    "add_review": MessageLookupByLibrary.simpleMessage("Add Review"),
+    "add_to_cart": MessageLookupByLibrary.simpleMessage("Add to Cart"),
+    "already_have_account": MessageLookupByLibrary.simpleMessage(
+      "Already have an account?",
+    ),
+    "blue": MessageLookupByLibrary.simpleMessage("Blue"),
+    "choose_brand": MessageLookupByLibrary.simpleMessage("Choose Brand"),
     "confirm_Password": MessageLookupByLibrary.simpleMessage(
       "Confirm Password",
     ),
+    "confirm_code": MessageLookupByLibrary.simpleMessage("Confirm Code"),
     "confirm_mail": MessageLookupByLibrary.simpleMessage("Confirm Email"),
+    "describe_your_experience": MessageLookupByLibrary.simpleMessage(
+      "Describe your experience?",
+    ),
     "description": MessageLookupByLibrary.simpleMessage(
       "Please enter your data to continue",
     ),
+    "description_label": MessageLookupByLibrary.simpleMessage("Description"),
+    "details": MessageLookupByLibrary.simpleMessage("Details"),
+    "enter_email": MessageLookupByLibrary.simpleMessage("Enter email"),
+    "enter_username": MessageLookupByLibrary.simpleMessage("Enter username"),
+    "hello": MessageLookupByLibrary.simpleMessage("Hello"),
+    "how_was_your_experience": MessageLookupByLibrary.simpleMessage(
+      "How was your experience ?",
+    ),
+    "jacket": MessageLookupByLibrary.simpleMessage("Jacket"),
     "login": MessageLookupByLibrary.simpleMessage("login"),
+    "name": MessageLookupByLibrary.simpleMessage("Name"),
     "new_Password": MessageLookupByLibrary.simpleMessage("New Password"),
+    "new_arrival": MessageLookupByLibrary.simpleMessage("New Arrival"),
+    "normal": MessageLookupByLibrary.simpleMessage("normal"),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
+    "password_strength": MessageLookupByLibrary.simpleMessage(
+      "Password strength",
+    ),
+    "please_enter_data": MessageLookupByLibrary.simpleMessage(
+      "Please enter your data to continue",
+    ),
     "please_write_your_email": MessageLookupByLibrary.simpleMessage(
       "Please write your email",
     ),
     "remember_me": MessageLookupByLibrary.simpleMessage("Remember me"),
+    "resend_code": MessageLookupByLibrary.simpleMessage(
+      "resend confirmation code",
+    ),
     "resend_confirmation_code": MessageLookupByLibrary.simpleMessage(
       "resend confirmation code",
     ),
     "reset_Password": MessageLookupByLibrary.simpleMessage("Reset Password"),
+    "reviews": MessageLookupByLibrary.simpleMessage("Reviews"),
+    "search": MessageLookupByLibrary.simpleMessage("Search..."),
+    "shirt": MessageLookupByLibrary.simpleMessage("Shirt"),
+    "size": MessageLookupByLibrary.simpleMessage("Size"),
+    "star": MessageLookupByLibrary.simpleMessage("Star"),
+    "strong": MessageLookupByLibrary.simpleMessage("strong"),
+    "submit_review": MessageLookupByLibrary.simpleMessage("Submit Review"),
+    "total_price": MessageLookupByLibrary.simpleMessage("Total Price"),
+    "tshirt": MessageLookupByLibrary.simpleMessage("T-Shirt"),
+    "type_your_name": MessageLookupByLibrary.simpleMessage("Type your name"),
+    "verification": MessageLookupByLibrary.simpleMessage("Verification"),
     "verification_code": MessageLookupByLibrary.simpleMessage(
       "Verification Code",
     ),
+    "view_all": MessageLookupByLibrary.simpleMessage("View All"),
+    "weak": MessageLookupByLibrary.simpleMessage("weak"),
+    "welcome_to_laza": MessageLookupByLibrary.simpleMessage("Welcome to Laza."),
   };
 }

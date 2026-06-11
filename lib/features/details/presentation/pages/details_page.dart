@@ -1,4 +1,7 @@
+import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../blocs/details_bloc.dart';
 import '../widgets/add_to_cart_button.dart';
 import '../widgets/description_details_second_text_widget.dart';
 import '../widgets/description_text_widget.dart';
@@ -23,50 +26,72 @@ class DetailsPage extends StatefulWidget {
 
 class _DetailsPageState extends State<DetailsPage> {
   @override
+  void initState() {
+    super.initState();
+    context.read<DetailsBloc>().add(LoadProductDetailsEvent());
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ImageWithAppBarButtonsWidget(),
-                const SizedBox(height: 20),
-                ProductTitleAndPriceWidget(),
-                ProductNameAndPriceWidget(),
-                const SizedBox(height: 20),
-                ProductImagesWidget(),
-                const SizedBox(height: 25),
-                ProductSizes(),
-                const SizedBox(height: 15),
-                ProductSizesWidget(),
-                const SizedBox(height: 25),
-                DescriptionTextWidget(),
-                const SizedBox(height: 10),
-                DescriptionDetailsTextWidget(),
-                const SizedBox(height: 25),
-                ProductReviewsWidget(),
-                ProductReviews(),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ReviewerNameAndRating(),
-                    SizedBox(height: 5),
-                    ReviewDateWidget(),
-                    const SizedBox(height: 15),
-                    DescriptionDetailsSecondTextWidget(),
-                    const SizedBox(height: 30),
-                    TotalPriceAndAddToCartButtonWidget(),
-                    AddToCartButton(),
-                  ],
+        child: BlocBuilder<DetailsBloc, DetailsState>(
+          builder: (context, state) {
+            if (state is DetailsLoading) {
+              return const Center(child: CircularProgressIndicator());
+            } else if (state is DetailsLoaded) {
+              return SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const ImageWithAppBarButtonsWidget(),
+                      const SizedBox(height: 20),
+                      const ProductTitleAndPriceWidget(),
+                      const ProductNameAndPriceWidget(),
+                      const SizedBox(height: 20),
+                      const ProductImagesWidget(),
+                      const SizedBox(height: 25),
+                      const ProductSizes(),
+                      const SizedBox(height: 15),
+                      ProductSizesWidget(
+                        selectedSize: state.selectedSize,
+                        onSizeSelected: (size) {
+                          context.read<DetailsBloc>().add(SelectProductSizeEvent(size));
+                        },
+                      ),
+                      const SizedBox(height: 25),
+                      const DescriptionTextWidget(),
+                      const SizedBox(height: 10),
+                      const DescriptionDetailsTextWidget(),
+                      const SizedBox(height: 25),
+                      const ProductReviewsWidget(),
+                      const ProductReviews(),
+                      const SizedBox(width: 12),
+                      const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ReviewerNameAndRating(),
+                          SizedBox(height: 5),
+                          ReviewDateWidget(),
+                          const SizedBox(height: 15),
+                          DescriptionDetailsSecondTextWidget(),
+                          const SizedBox(height: 30),
+                          TotalPriceAndAddToCartButtonWidget(),
+                          AddToCartButton(),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ),
+              );
+            } else if (state is DetailsFailure) {
+              return Center(child: Text(state.message));
+            }
+            return const SizedBox();
+          },
         ),
       ),
     );
