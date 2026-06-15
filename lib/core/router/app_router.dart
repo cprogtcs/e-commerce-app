@@ -2,6 +2,7 @@ import 'package:ecommerce_app/core/di/dependency_injection.dart';
 import 'package:ecommerce_app/core/router/routs.dart';
 import 'package:ecommerce_app/features/add_review/presentation/blocs/add_review_bloc.dart';
 import 'package:ecommerce_app/features/add_review/presentation/pages/add_review_page.dart';
+import 'package:ecommerce_app/features/cart/presentation/pages/cart_page.dart';
 import 'package:ecommerce_app/features/forget_password/presentation/pages/forgot_password_page.dart';
 import 'package:ecommerce_app/features/home/presentation/pages/home_page.dart';
 import 'package:ecommerce_app/features/login/presentation/pages/login_page.dart';
@@ -13,6 +14,7 @@ import 'package:ecommerce_app/features/verification_code/presentation/pages/veri
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/address/presentation/pages/address_page.dart';
 
 class AppRouter {
   static final GoRouter router = GoRouter(
@@ -62,6 +64,16 @@ class AppRouter {
           create: (_) => getIt<AddReviewBloc>(),
           child: const AddReviewPage(),
         ),
+      ),
+      GoRoute(
+        path: '/cart',
+        name: Routs.cart,
+        builder: (context, state) => const CartPage(),
+      ),
+        GoRoute(
+        path: '/address',
+        name: Routs.address,
+        builder: (context, state) => const AddressPage(),
       ),
     ],
   );

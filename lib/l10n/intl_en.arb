@@ -48,5 +48,13 @@
     "size": "Size",
     "description_label": "Description",
     "add_to_cart": "Add to Cart",
-    "total_price": "Total Price"
+    "total_price": "Total Price",
+    "cart": "Cart",
+    "delivery_address": "Delivery Address",
+    "payment_method": "Payment Method",
+    "order_info": "Order Info",
+    "subtotal": "Subtotal",
+    "shipping_cost": "Shipping cost",
+    "total": "Total",
+    "checkout": "Checkout"
 }

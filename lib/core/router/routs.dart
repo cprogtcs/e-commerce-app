@@ -9,4 +9,6 @@ class Routs {
   static const String home = "home";
   static const String reviews = "reviews";
   static const String addReview = "addReview";
+  static const String cart = "cart";
+  static const String address  = "address";
 }
