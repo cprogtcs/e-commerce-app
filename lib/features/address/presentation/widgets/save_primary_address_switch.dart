@@ -1,34 +1,35 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../generated/l10n.dart';
 
-class SavePrimaryAddressSwitch extends StatefulWidget {
-  const SavePrimaryAddressSwitch({super.key});
+class SavePrimaryAddressSwitch extends StatelessWidget {
+  final ValueNotifier<bool> isPrimaryNotifier;
 
-  @override
-  State<SavePrimaryAddressSwitch> createState() =>
-      _SavePrimaryAddressSwitchState();
-}
-
-class _SavePrimaryAddressSwitchState
-    extends State<SavePrimaryAddressSwitch> {
-  bool isEnabled = true;
+  const SavePrimaryAddressSwitch({
+    super.key,
+    required this.isPrimaryNotifier,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          'Save as primary address',
-          style: TextStyle(
+        Text(
+          S.of(context).save_primary_address,
+          style: const TextStyle(
             fontWeight: FontWeight.w600,
+            color: AppColors.textPrimary,
           ),
         ),
-        const Spacer(),
-        Switch(
-          value: isEnabled,
-          onChanged: (value) {
-            setState(() {
-              isEnabled = value;
-            });
+        ValueListenableBuilder<bool>(
+          valueListenable: isPrimaryNotifier,
+          builder: (context, value, child) {
+            return Switch(
+              value: value,
+              onChanged: (newValue) => isPrimaryNotifier.value = newValue,
+              activeColor: AppColors.green,
+            );
           },
         ),
       ],

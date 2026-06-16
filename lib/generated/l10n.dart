@@ -478,6 +478,151 @@ class S {
   String get checkout {
     return Intl.message('Checkout', name: 'checkout', desc: '', args: []);
   }
+
+  /// `Payment`
+  String get payment {
+    return Intl.message('Payment', name: 'payment', desc: '', args: []);
+  }
+
+  /// `Card Owner`
+  String get card_owner {
+    return Intl.message('Card Owner', name: 'card_owner', desc: '', args: []);
+  }
+
+  /// `Card Number`
+  String get card_number {
+    return Intl.message('Card Number', name: 'card_number', desc: '', args: []);
+  }
+
+  /// `EXP`
+  String get exp {
+    return Intl.message('EXP', name: 'exp', desc: '', args: []);
+  }
+
+  /// `CVV`
+  String get cvv {
+    return Intl.message('CVV', name: 'cvv', desc: '', args: []);
+  }
+
+  /// `Save card info`
+  String get save_card_info {
+    return Intl.message(
+      'Save card info',
+      name: 'save_card_info',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save Card`
+  String get save_card {
+    return Intl.message('Save Card', name: 'save_card', desc: '', args: []);
+  }
+
+  /// `Add new card`
+  String get add_new_card {
+    return Intl.message(
+      'Add new card',
+      name: 'add_new_card',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Country`
+  String get country {
+    return Intl.message('Country', name: 'country', desc: '', args: []);
+  }
+
+  /// `City`
+  String get city {
+    return Intl.message('City', name: 'city', desc: '', args: []);
+  }
+
+  /// `Phone Number`
+  String get phone_number {
+    return Intl.message(
+      'Phone Number',
+      name: 'phone_number',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address`
+  String get address {
+    return Intl.message('Address', name: 'address', desc: '', args: []);
+  }
+
+  /// `Save Address`
+  String get save_address {
+    return Intl.message(
+      'Save Address',
+      name: 'save_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your name`
+  String get enter_name {
+    return Intl.message(
+      'Enter your name',
+      name: 'enter_name',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your country`
+  String get enter_country {
+    return Intl.message(
+      'Enter your country',
+      name: 'enter_country',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your city`
+  String get enter_city {
+    return Intl.message(
+      'Enter your city',
+      name: 'enter_city',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your phone number`
+  String get enter_phone {
+    return Intl.message(
+      'Enter your phone number',
+      name: 'enter_phone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter your address`
+  String get enter_address {
+    return Intl.message(
+      'Enter your address',
+      name: 'enter_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Save as primary address`
+  String get save_primary_address {
+    return Intl.message(
+      'Save as primary address',
+      name: 'save_primary_address',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
