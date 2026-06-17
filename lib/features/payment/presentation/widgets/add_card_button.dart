@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/util/app_extensions.dart';
 import '../../../../core/util/app_helper.dart';
 import '../../../../generated/l10n.dart';
 
@@ -17,12 +19,12 @@ class AddCardButton extends StatelessWidget {
         border: Border.all(color: AppColors.primary.withOpacity(0.5)),
       ),
       child: InkWell(
-        onTap: () {},
+        onTap: () => context.pushByNamed(Routs.newCard),
         borderRadius: BorderRadius.circular(10),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.add_box_outlined, color: AppColors.primary, size: 20),
+            const Icon(Icons.add_box_outlined, color: AppColors.primary, size: 20),
             const SizedBox(width: 8),
             Text(
               S.of(context).add_new_card,

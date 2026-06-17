@@ -519,10 +519,10 @@ class S {
     return Intl.message('Save Card', name: 'save_card', desc: '', args: []);
   }
 
-  /// `Add new card`
+  /// `Add New Card`
   String get add_new_card {
     return Intl.message(
-      'Add new card',
+      'Add New Card',
       name: 'add_new_card',
       desc: '',
       args: [],
@@ -619,6 +619,51 @@ class S {
     return Intl.message(
       'Save as primary address',
       name: 'save_primary_address',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add Card`
+  String get add_card {
+    return Intl.message('Add Card', name: 'add_card', desc: '', args: []);
+  }
+
+  /// `Order Confirmed!`
+  String get order_confirmed_title {
+    return Intl.message(
+      'Order Confirmed!',
+      name: 'order_confirmed_title',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your order has been confirmed, we will send you confirmation email shortly.`
+  String get order_confirmed_message {
+    return Intl.message(
+      'Your order has been confirmed, we will send you confirmation email shortly.',
+      name: 'order_confirmed_message',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Go to Orders`
+  String get go_to_orders {
+    return Intl.message(
+      'Go to Orders',
+      name: 'go_to_orders',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue Shopping`
+  String get continue_shopping {
+    return Intl.message(
+      'Continue Shopping',
+      name: 'continue_shopping',
       desc: '',
       args: [],
     );

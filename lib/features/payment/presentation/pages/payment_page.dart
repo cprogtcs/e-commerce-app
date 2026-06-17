@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/router/routs.dart';
 import '../../../../core/util/app_enums.dart';
 import '../../../../core/util/app_extensions.dart';
 import '../../../../core/util/snackbar_message.dart';
@@ -17,17 +18,22 @@ class PaymentPage extends StatelessWidget {
       create: (context) => PaymentBloc(),
       child: BlocListener<PaymentBloc, PaymentState>(
         listener: (context, state) {
-          if (state.status == BaseStatus.success) {
-            SnackbarMessage().showSuccessSnackBar(
-              message: 'Card Saved Successfully',
-              context: context,
-            );
-            context.popPage();
-          } else if (state.status == BaseStatus.error) {
-            SnackbarMessage().showErrorSnackBar(
-              message: state.errorMessage ?? 'An error occurred',
-              context: context,
-            );
+          switch (state.status) {
+            case BaseStatus.success:
+              SnackbarMessage().showSuccessSnackBar(
+                message: 'Card Saved Successfully',
+                context: context,
+              );
+              context.pushByNamed(Routs.newCard);
+              break;
+            case BaseStatus.error:
+              SnackbarMessage().showErrorSnackBar(
+                message: state.errorMessage ?? 'An error occurred',
+                context: context,
+              );
+              break;
+            default:
+              break;
           }
         },
         child: MainScaffold(

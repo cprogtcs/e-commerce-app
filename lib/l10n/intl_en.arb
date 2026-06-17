@@ -64,7 +64,7 @@
     "cvv": "CVV",
     "save_card_info": "Save card info",
     "save_card": "Save Card",
-    "add_new_card": "Add new card",
+    "add_new_card": "Add New Card",
     "country": "Country",
     "city": "City",
     "phone_number": "Phone Number",
@@ -75,5 +75,10 @@
     "enter_city": "Enter your city",
     "enter_phone": "Enter your phone number",
     "enter_address": "Enter your address",
-    "save_primary_address": "Save as primary address"
+    "save_primary_address": "Save as primary address",
+    "add_card": "Add Card",
+    "order_confirmed_title": "Order Confirmed!",
+    "order_confirmed_message": "Your order has been confirmed, we will send you confirmation email shortly.",
+    "go_to_orders": "Go to Orders",
+    "continue_shopping": "Continue Shopping"
 }

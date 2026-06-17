@@ -70,6 +70,10 @@ class Assets {
   /// assets/paypal.png
   static const String assetsPaypal = "assets/paypal.png";
 
+  /// Assets for assetsPhone
+  /// assets/phone.png
+  static const String assetsPhone = "assets/phone.png";
+
   /// Assets for assetsPuma
   /// assets/puma.svg
   static const String assetsPuma = "assets/puma.svg";

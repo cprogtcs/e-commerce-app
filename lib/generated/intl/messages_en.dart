@@ -27,7 +27,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "Sign_up": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "Username": MessageLookupByLibrary.simpleMessage("Username"),
     "Welcome": MessageLookupByLibrary.simpleMessage("Welcome"),
-    "add_new_card": MessageLookupByLibrary.simpleMessage("Add new card"),
+    "add_card": MessageLookupByLibrary.simpleMessage("Add Card"),
+    "add_new_card": MessageLookupByLibrary.simpleMessage("Add New Card"),
     "add_review": MessageLookupByLibrary.simpleMessage("Add Review"),
     "add_to_cart": MessageLookupByLibrary.simpleMessage("Add to Cart"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
@@ -46,6 +47,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "confirm_code": MessageLookupByLibrary.simpleMessage("Confirm Code"),
     "confirm_mail": MessageLookupByLibrary.simpleMessage("Confirm Email"),
+    "continue_shopping": MessageLookupByLibrary.simpleMessage(
+      "Continue Shopping",
+    ),
     "country": MessageLookupByLibrary.simpleMessage("Country"),
     "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
     "delivery_address": MessageLookupByLibrary.simpleMessage(
@@ -69,6 +73,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "enter_username": MessageLookupByLibrary.simpleMessage("Enter username"),
     "exp": MessageLookupByLibrary.simpleMessage("EXP"),
+    "go_to_orders": MessageLookupByLibrary.simpleMessage("Go to Orders"),
     "hello": MessageLookupByLibrary.simpleMessage("Hello"),
     "how_was_your_experience": MessageLookupByLibrary.simpleMessage(
       "How was your experience ?",
@@ -79,6 +84,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "new_Password": MessageLookupByLibrary.simpleMessage("New Password"),
     "new_arrival": MessageLookupByLibrary.simpleMessage("New Arrival"),
     "normal": MessageLookupByLibrary.simpleMessage("normal"),
+    "order_confirmed_message": MessageLookupByLibrary.simpleMessage(
+      "Your order has been confirmed, we will send you confirmation email shortly.",
+    ),
+    "order_confirmed_title": MessageLookupByLibrary.simpleMessage(
+      "Order Confirmed!",
+    ),
     "order_info": MessageLookupByLibrary.simpleMessage("Order Info"),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "password_strength": MessageLookupByLibrary.simpleMessage(

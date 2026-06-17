@@ -12,6 +12,8 @@ import 'package:ecommerce_app/features/reviews/presentation/pages/reviews_page.d
 import 'package:ecommerce_app/features/sign_up/presentation/pages/sign_up_page.dart';
 import 'package:ecommerce_app/features/verification_code/presentation/pages/verification_code_page.dart';
 import 'package:ecommerce_app/features/payment/presentation/pages/payment_page.dart';
+import 'package:ecommerce_app/features/new_card/presentation/pages/new_card_page.dart';
+import 'package:ecommerce_app/features/order_confirmed/presentation/pages/order_confirmed_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -80,6 +82,16 @@ class AppRouter {
         path: '/payment',
         name: Routs.payment,
         builder: (context, state) => const PaymentPage(),
+      ),
+      GoRoute(
+        path: '/new_card',
+        name: Routs.newCard,
+        builder: (context, state) => const NewCardPage(),
+      ),
+      GoRoute(
+        path: '/order_confirmed',
+        name: Routs.orderConfirmed,
+        builder: (context, state) => const OrderConfirmedPage(),
       ),
     ],
   );

@@ -12,4 +12,6 @@ class Routs {
   static const String cart = "cart";
   static const String address = "address";
   static const String payment = "payment";
+  static const String newCard = "newCard";
+  static const String orderConfirmed = "orderConfirmed";
 }
