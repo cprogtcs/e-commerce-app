@@ -7,27 +7,23 @@ class BrandsListWidget extends StatelessWidget {
   const BrandsListWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 60,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        children: [
-          BrandWidget(name: "Adidas", asset: Assets.assetsAdidas),
-
-          const SizedBox(width: 10),
-
-          BrandWidget(name: "Nike", asset: Assets.assetsNike),
-
-          const SizedBox(width: 10),
-
-          BrandWidget(name: "Fila", asset: Assets.assetsFila),
-
-          const SizedBox(width: 10),
-
-          BrandWidget(name: "Adidas", asset: Assets.assetsAdidas),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => SizedBox(
+        height: 56,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          children: [
+            BrandWidget(
+              name: "Adidas",
+              asset: Assets.assetsAdidas,
+              selected: true,
+            ),
+            const SizedBox(width: 12),
+            BrandWidget(name: "Nike", asset: Assets.assetsNike),
+            const SizedBox(width: 12),
+            BrandWidget(name: "Fila", asset: Assets.assetsFila),
+            const SizedBox(width: 12),
+            BrandWidget(name: "Adidas", asset: Assets.assetsAdidas),
+          ],
+        ),
+      );
 }

@@ -1,6 +1,7 @@
 import 'package:ecommerce_app/core/di/dependency_injection.dart';
 import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:ecommerce_app/core/widgets/back_button.dart';
+import 'package:ecommerce_app/core/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -15,8 +16,8 @@ import '../widgets/enter_email_text.dart';
 import '../widgets/enter_password_text.dart';
 import '../widgets/enter_user_name_text_feild.dart';
 import '../widgets/password_info_text.dart';
+import '../widgets/password_strength_bars.dart';
 import '../widgets/remember_me_text.dart';
-import '../widgets/sign_up_text.dart';
 import '../widgets/sign_up_text_button.dart';
 
 class SignUpPage extends StatefulWidget {
@@ -93,6 +94,11 @@ class _SignUpPageState extends State<SignUpPage> {
                             SignUpPasswordChanged(value),
                           ),
                         ),
+                        const SizedBox(height: 12),
+                        PasswordStrengthBars(
+                          passwordStrength: state.passwordStrength,
+                          passwordColor: state.passwordColor,
+                        ),
                         const SizedBox(height: 20),
                         const EmailAddressText(),
                         const SizedBox(height: 8),
@@ -110,18 +116,17 @@ class _SignUpPageState extends State<SignUpPage> {
                           ),
                         ),
                         const SizedBox(height: 40),
-                        if (state.isLoading)
-                          const CircularProgressIndicator()
-                        else
-                          SignUpText(
-                            onPressed: () {
-                              if (formKey.currentState!.validate()) {
-                                context.read<SignUpBloc>().add(
-                                  SignUpSubmitted(),
-                                );
-                              }
-                            },
-                          ),
+                        PrimaryButton(
+                          label: S.of(context).Sign_up,
+                          isLoading: state.isLoading,
+                          onPressed: () {
+                            if (formKey.currentState!.validate()) {
+                              context.read<SignUpBloc>().add(
+                                SignUpSubmitted(),
+                              );
+                            }
+                          },
+                        ),
                         const SizedBox(height: 15),
                         const AlreadyHaveAnAccount(),
                       ],
@@ -145,7 +150,6 @@ class _SignUpPageState extends State<SignUpPage> {
       case PasswordStrength.strong:
         return S.of(context).strong;
       case PasswordStrength.none:
-      default:
         return "";
     }
   }

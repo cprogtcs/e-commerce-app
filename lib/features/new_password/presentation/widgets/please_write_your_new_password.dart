@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
 
 class PleaseWriteYourNewPassword extends StatelessWidget {
   const PleaseWriteYourNewPassword({
@@ -6,10 +8,8 @@ class PleaseWriteYourNewPassword extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [const Text("please write your new password")],
-    );
-  }
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        child: Text(S.of(context).please_write_new_password, style: AppTextStyles.subhead),
+      );
 }

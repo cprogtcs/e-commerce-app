@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../theme/app_colors.dart';
+
 class SnackbarMessage {
   void showSuccessSnackBar({
     required String message,
@@ -7,8 +9,8 @@ class SnackbarMessage {
   }) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message, style: TextStyle(color: const Color.fromARGB(255, 102, 101, 101))),
-        backgroundColor: const Color.fromARGB(255, 16, 4, 88),
+        content: Text(message, style: const TextStyle(color: Colors.white)),
+        backgroundColor: AppColors.green,
       ),
     );
   }
@@ -19,8 +21,8 @@ class SnackbarMessage {
   }) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(message, style: TextStyle(color: const Color.fromARGB(255, 56, 53, 53))),
-        backgroundColor: const Color.fromARGB(255, 117, 12, 4),
+        content: Text(message, style: const TextStyle(color: Colors.white)),
+        backgroundColor: AppColors.red,
       ),
     );
   }

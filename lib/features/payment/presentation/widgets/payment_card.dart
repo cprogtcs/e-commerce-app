@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/util/app_helper.dart';
 
 class PaymentCard extends StatelessWidget {
@@ -21,65 +23,107 @@ class PaymentCard extends StatelessWidget {
       width: AppHelper.width(context) * 0.8,
       height: AppHelper.height(context) * 0.22,
       margin: EdgeInsets.only(right: AppHelper.width(context) * 0.04),
-      padding: EdgeInsets.all(AppHelper.width(context) * 0.05),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(
-          colors: colors,
+        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          colors: [AppColors.cardDarkTop, AppColors.cardDarkBottom],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
+        boxShadow: const [
+          BoxShadow(color: Color(0x1F000000), blurRadius: 16, offset: Offset(0, 8)),
+        ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                owner,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+          Positioned(
+            top: -24,
+            right: -24,
+            child: Container(
+              width: 96,
+              height: 96,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.primary.withValues(alpha: 0.35),
               ),
-              const Text(
-                'VISA',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  fontStyle: FontStyle.italic,
-                ),
-              ),
-            ],
-          ),
-          const Spacer(),
-          const Text(
-            'Visa Classic',
-            style: TextStyle(color: Colors.white70, fontSize: 14),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            number,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              letterSpacing: 2,
             ),
           ),
-          const SizedBox(height: 12),
-          Text(
-            amount,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
+          Padding(
+            padding: EdgeInsets.all(AppHelper.width(context) * 0.05),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Icon(Icons.contactless, color: Colors.white, size: 28),
+                    Text(
+                      'VISA',
+                      style: AppTextStyles.navTitle.copyWith(
+                        color: Colors.white,
+                        fontStyle: FontStyle.italic,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+                const Spacer(),
+                Text(
+                  _maskedNumber(number),
+                  style: AppTextStyles.body.copyWith(
+                    color: Colors.white,
+                    fontSize: 18,
+                    letterSpacing: 3,
+                  ),
+                ),
+                SizedBox(height: AppHelper.height(context) * 0.018),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'CARD HOLDER',
+                          style: AppTextStyles.caption.copyWith(color: Colors.white60),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          owner,
+                          style: AppTextStyles.body.copyWith(color: Colors.white),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'EXPIRES',
+                          style: AppTextStyles.caption.copyWith(color: Colors.white60),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '12/24',
+                          style: AppTextStyles.body.copyWith(color: Colors.white),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
             ),
           ),
         ],
       ),
     );
+  }
+
+  String _maskedNumber(String raw) {
+    final String digits = raw.replaceAll(RegExp(r'\D'), '');
+    final String last4 = digits.length >= 4
+        ? digits.substring(digits.length - 4)
+        : digits.padLeft(4, '0');
+    return '****  ****  ****  $last4';
   }
 }

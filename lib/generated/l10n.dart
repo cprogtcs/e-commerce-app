@@ -114,6 +114,36 @@ class S {
     return Intl.message('login', name: 'login', desc: '', args: []);
   }
 
+  /// `Enter password`
+  String get enter_password {
+    return Intl.message(
+      'Enter password',
+      name: 'enter_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Please write your new password`
+  String get please_write_new_password {
+    return Intl.message(
+      'Please write your new password',
+      name: 'please_write_new_password',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong`
+  String get error {
+    return Intl.message(
+      'Something went wrong',
+      name: 'error',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Confirm Email`
   String get confirm_mail {
     return Intl.message(
@@ -667,6 +697,66 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Profile`
+  String get profile {
+    return Intl.message('Profile', name: 'profile', desc: '', args: []);
+  }
+
+  /// `Verified Profile`
+  String get verified_profile {
+    return Intl.message(
+      'Verified Profile',
+      name: 'verified_profile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Orders`
+  String get orders {
+    return Intl.message('Orders', name: 'orders', desc: '', args: []);
+  }
+
+  /// `Dark Mode`
+  String get dark_mode {
+    return Intl.message('Dark Mode', name: 'dark_mode', desc: '', args: []);
+  }
+
+  /// `Account Information`
+  String get account_information {
+    return Intl.message(
+      'Account Information',
+      name: 'account_information',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Order`
+  String get order {
+    return Intl.message('Order', name: 'order', desc: '', args: []);
+  }
+
+  /// `My Cards`
+  String get my_cards {
+    return Intl.message('My Cards', name: 'my_cards', desc: '', args: []);
+  }
+
+  /// `Wishlist`
+  String get wishlist {
+    return Intl.message('Wishlist', name: 'wishlist', desc: '', args: []);
+  }
+
+  /// `Settings`
+  String get settings {
+    return Intl.message('Settings', name: 'settings', desc: '', args: []);
+  }
+
+  /// `Logout`
+  String get logout {
+    return Intl.message('Logout', name: 'logout', desc: '', args: []);
   }
 }
 

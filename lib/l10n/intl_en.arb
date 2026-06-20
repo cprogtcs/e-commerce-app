@@ -8,6 +8,9 @@
     "description": "Please enter your data to continue",
     "Forgot_Password": "Forgot Password?",
     "login": "login",
+    "enter_password": "Enter password",
+    "please_write_new_password": "Please write your new password",
+    "error": "Something went wrong",
     "confirm_mail": "Confirm Email",
     "please_write_your_email": "Please write your email",
     "verification_code": "Verification Code",
@@ -80,5 +83,15 @@
     "order_confirmed_title": "Order Confirmed!",
     "order_confirmed_message": "Your order has been confirmed, we will send you confirmation email shortly.",
     "go_to_orders": "Go to Orders",
-    "continue_shopping": "Continue Shopping"
+    "continue_shopping": "Continue Shopping",
+    "profile": "Profile",
+    "verified_profile": "Verified Profile",
+    "orders": "Orders",
+    "dark_mode": "Dark Mode",
+    "account_information": "Account Information",
+    "order": "Order",
+    "my_cards": "My Cards",
+    "wishlist": "Wishlist",
+    "settings": "Settings",
+    "logout": "Logout"
 }

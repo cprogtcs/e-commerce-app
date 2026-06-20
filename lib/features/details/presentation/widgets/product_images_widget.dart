@@ -1,59 +1,30 @@
 import 'package:flutter/material.dart';
 
+import 'image_box_widget.dart';
+
 class ProductImagesWidget extends StatelessWidget {
   const ProductImagesWidget({
     super.key,
   });
 
+  static const List<String> _images = [
+    'assets/frontside.png',
+    'assets/backside.png',
+    'assets/side.png',
+    'assets/handside.png',
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Container(
-          width: 75,
-          height: 75,
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Image.asset('assets/frontside.png'),
+      children: List.generate(
+        _images.length,
+        (index) => ImageBoxWidget(
+          image: _images[index],
+          isSelected: index == 0,
         ),
-    
-        Container(
-          width: 75,
-          height: 75,
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Image.asset('assets/backside.png'),
-        ),
-    
-        Container(
-          width: 75,
-          height: 75,
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Image.asset('assets/side.png'),
-        ),
-    
-        Container(
-          width: 75,
-          height: 75,
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            border: Border.all(color: Colors.grey),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Image.asset('assets/handside.png'),
-        ),
-      ],
+      ),
     );
   }
 }

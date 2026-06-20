@@ -1,48 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/util/app_extensions.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../generated/l10n.dart';
-
 
 class AddReviewAppBar extends StatelessWidget {
   const AddReviewAppBar({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        IconButton(
-          style: IconButton.styleFrom(
-            backgroundColor: AppColors.gray,
-            shape: const CircleBorder(),
-          ),
-          onPressed: () => context.pop(),
-          icon: const Icon(Icons.arrow_back),
-        ),
-
-        Expanded(
-          child: Center(
-            child: Text(
-              S.of(context).add_review,
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textPrimary,
-              ),
+  Widget build(BuildContext context) => Row(
+        children: [
+          IconButton(
+            padding: EdgeInsets.zero,
+            onPressed: () => context.pop(),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: AppColors.primary,
+              size: 20,
             ),
           ),
-        ),
-
-        IconButton(
-          style: IconButton.styleFrom(
-            backgroundColor: AppColors.gray,
-            shape: const CircleBorder(),
+          const SizedBox(width: 4),
+          Text(
+            S.of(context).add_review,
+            style: AppTextStyles.navTitle,
           ),
-          onPressed: () => context.pushByNamed('cart'),
-          icon: const Icon(Icons.shopping_cart_outlined),
-        ),
-      ],
-    );
-  }
+        ],
+      );
 }

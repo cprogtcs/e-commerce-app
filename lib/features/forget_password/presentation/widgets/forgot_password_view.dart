@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/util/app_enums.dart';
 import '../../../../core/util/app_helper.dart';
-import '../../../../generated/assets.dart';
 import '../blocs/forget_password_bloc.dart';
 import 'confirm_mail.dart';
+import 'forgot_password_icon_tile.dart';
 import 'forgot_password_widget.dart';
 import 'icon_app_bar.dart';
 import 'please_write_your_email.dart';
@@ -33,26 +33,28 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
         key: widget.formKey,
         child: SingleChildScrollView(
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const IconAppBar(),
+              SizedBox(height: AppHelper.height(context) * 0.04),
+              const ForgotPasswordIconTile(),
+              SizedBox(height: AppHelper.height(context) * 0.03),
               const ForgotPasswordWidget(),
-              const SizedBox(height: 20),
-              Center(child: Image.asset(Assets.assetsObject)),
-              SizedBox(height: AppHelper.height(context) * 0.1),
+              const SizedBox(height: 8),
+              const PleaseWriteYourEmail(),
+              SizedBox(height: AppHelper.height(context) * 0.06),
               const TypeEmailAddress(),
               const SizedBox(height: 8),
               TextFieldEmil(
                 emailController: emailController,
                 onChanged: (value) => context.read<ForgetPasswordBloc>().add(ForgetPasswordEmailChanged(value)),
               ),
-              const SizedBox(height: 40),
-              const PleaseWriteYourEmail(),
-              const SizedBox(height: 20),
+              SizedBox(height: AppHelper.height(context) * 0.05),
               BlocBuilder<ForgetPasswordBloc, ForgetPasswordState>(
                 builder: (context, state) {
                   switch (state.status) {
                     case BaseStatus.loading:
-                      return const Center(child: CircularProgressIndicator());
+                      return const ConfirmMail(onPressed: null, isLoading: true);
                     case BaseStatus.initial:
                     case BaseStatus.success:
                     case BaseStatus.error:

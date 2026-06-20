@@ -3,9 +3,11 @@ import 'package:ecommerce_app/core/router/routs.dart';
 import 'package:ecommerce_app/features/add_review/presentation/blocs/add_review_bloc.dart';
 import 'package:ecommerce_app/features/add_review/presentation/pages/add_review_page.dart';
 import 'package:ecommerce_app/features/cart/presentation/pages/cart_page.dart';
+import 'package:ecommerce_app/features/forget_password/presentation/blocs/forget_password_bloc.dart';
 import 'package:ecommerce_app/features/forget_password/presentation/pages/forgot_password_page.dart';
 import 'package:ecommerce_app/features/home/presentation/pages/home_page.dart';
 import 'package:ecommerce_app/features/login/presentation/pages/login_page.dart';
+import 'package:ecommerce_app/features/new_password/presentation/blocs/new_password_bloc.dart';
 import 'package:ecommerce_app/features/new_password/presentation/pages/new_password_page.dart';
 import 'package:ecommerce_app/features/reviews/presentation/blocs/reviews_bloc.dart';
 import 'package:ecommerce_app/features/reviews/presentation/pages/reviews_page.dart';
@@ -14,6 +16,7 @@ import 'package:ecommerce_app/features/verification_code/presentation/pages/veri
 import 'package:ecommerce_app/features/payment/presentation/pages/payment_page.dart';
 import 'package:ecommerce_app/features/new_card/presentation/pages/new_card_page.dart';
 import 'package:ecommerce_app/features/order_confirmed/presentation/pages/order_confirmed_page.dart';
+import 'package:ecommerce_app/features/profile/presentation/pages/profile_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -35,7 +38,10 @@ class AppRouter {
       GoRoute(
         path: '/Forgotpassword',
         name: Routs.Forgotpassword,
-        builder: (context, state) => const ForgotPasswordPage(),
+        builder: (context, state) => BlocProvider<ForgetPasswordBloc>(
+          create: (_) => ForgetPasswordBloc(),
+          child: const ForgotPasswordPage(),
+        ),
       ),
       GoRoute(
         path: '/verification_code',
@@ -45,7 +51,10 @@ class AppRouter {
       GoRoute(
         path: '/new_password',
         name: Routs.new_password,
-        builder: (context, state) => const NewPasswordPage(),
+        builder: (context, state) => BlocProvider<NewPasswordBloc>(
+          create: (_) => NewPasswordBloc(),
+          child: const NewPasswordPage(),
+        ),
       ),
       GoRoute(
         path: '/home',
@@ -92,6 +101,11 @@ class AppRouter {
         path: '/order_confirmed',
         name: Routs.orderConfirmed,
         builder: (context, state) => const OrderConfirmedPage(),
+      ),
+      GoRoute(
+        path: '/profile',
+        name: Routs.profile,
+        builder: (context, state) => const ProfilePage(),
       ),
     ],
   );

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/util/app_helper.dart';
+import '../../../../core/widgets/grouped_card.dart';
+import '../../../../core/widgets/grouped_row_divider.dart';
+import '../../../../core/widgets/section_caption.dart';
 import '../../../../generated/l10n.dart';
 import '../blocs/address_bloc.dart';
 import 'address_app_bar.dart';
@@ -45,62 +47,81 @@ class _AddressViewState extends State<AddressView> {
     super.dispose();
   }
 
+  void _onSavePressed() => context.read<AddressBloc>().add(
+        SaveAddressPressed(
+          name: _nameController.text,
+          country: _countryController.text,
+          city: _cityController.text,
+          phoneNumber: _phoneController.text,
+          address: _addressController.text,
+          isPrimary: _isPrimaryNotifier.value,
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
+    final l10n = S.of(context);
     return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          const SizedBox(height: 8),
           const AddressAppBar(),
-          SizedBox(height: AppHelper.height(context) * 0.03),
-          AddressTextField(
-            label: S.of(context).name,
-            hintText: S.of(context).enter_name,
-            controller: _nameController,
+          const SizedBox(height: 24),
+          const SectionCaption('Contact'),
+          GroupedCard(
+            child: Column(
+              children: [
+                AddressTextField(
+                  label: l10n.name,
+                  hintText: l10n.enter_name,
+                  controller: _nameController,
+                ),
+                const GroupedRowDivider(),
+                AddressTextField(
+                  label: l10n.phone_number,
+                  hintText: l10n.enter_phone,
+                  controller: _phoneController,
+                  keyboardType: TextInputType.phone,
+                ),
+              ],
+            ),
           ),
-          SizedBox(height: AppHelper.height(context) * 0.02),
-          AddressTextField(
-            label: S.of(context).country,
-            hintText: S.of(context).enter_country,
-            controller: _countryController,
+          const SizedBox(height: 24),
+          SectionCaption(l10n.address),
+          GroupedCard(
+            child: Column(
+              children: [
+                AddressTextField(
+                  label: l10n.country,
+                  hintText: l10n.enter_country,
+                  controller: _countryController,
+                ),
+                const GroupedRowDivider(),
+                AddressTextField(
+                  label: l10n.city,
+                  hintText: l10n.enter_city,
+                  controller: _cityController,
+                ),
+                const GroupedRowDivider(),
+                AddressTextField(
+                  label: l10n.address,
+                  hintText: l10n.enter_address,
+                  controller: _addressController,
+                  maxLines: 4,
+                ),
+              ],
+            ),
           ),
-          SizedBox(height: AppHelper.height(context) * 0.02),
-          AddressTextField(
-            label: S.of(context).city,
-            hintText: S.of(context).enter_city,
-            controller: _cityController,
+          const SizedBox(height: 24),
+          GroupedCard(
+            child: SavePrimaryAddressSwitch(
+              isPrimaryNotifier: _isPrimaryNotifier,
+            ),
           ),
-          SizedBox(height: AppHelper.height(context) * 0.02),
-          AddressTextField(
-            label: S.of(context).phone_number,
-            hintText: S.of(context).enter_phone,
-            controller: _phoneController,
-            keyboardType: TextInputType.phone,
-          ),
-          SizedBox(height: AppHelper.height(context) * 0.02),
-          AddressTextField(
-            label: S.of(context).address,
-            hintText: S.of(context).enter_address,
-            controller: _addressController,
-            maxLines: 4,
-          ),
-          SizedBox(height: AppHelper.height(context) * 0.03),
-          SavePrimaryAddressSwitch(isPrimaryNotifier: _isPrimaryNotifier),
-          SizedBox(height: AppHelper.height(context) * 0.04),
-          SaveAddressButton(
-            onPressed: () {
-              context.read<AddressBloc>().add(
-                    SaveAddressPressed(
-                      name: _nameController.text,
-                      country: _countryController.text,
-                      city: _cityController.text,
-                      phoneNumber: _phoneController.text,
-                      address: _addressController.text,
-                      isPrimary: _isPrimaryNotifier.value,
-                    ),
-                  );
-            },
-          ),
+          const SizedBox(height: 32),
+          SaveAddressButton(onPressed: _onSavePressed),
         ],
       ),
     );

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/util/app_enums.dart';
-import '../../../../core/util/app_helper.dart';
+import '../../../../core/widgets/primary_button.dart';
 import '../../../../generated/l10n.dart';
 import '../blocs/payment_bloc.dart';
 
@@ -17,32 +16,11 @@ class SaveCardButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<PaymentBloc, PaymentState>(
-      builder: (context, state) {
-        return SizedBox(
-          width: double.infinity,
-          height: AppHelper.height(context) * 0.07,
-          child: ElevatedButton(
-            onPressed: state.status == BaseStatus.loading ? null : onPressed,
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              foregroundColor: Colors.white,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.zero,
-              ),
-              elevation: 0,
-            ),
-            child: state.status == BaseStatus.loading
-                ? const CircularProgressIndicator(color: Colors.white)
-                : Text(
-                    S.of(context).save_card,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-          ),
-        );
-      },
+      builder: (context, state) => PrimaryButton(
+        label: S.of(context).save_card,
+        isLoading: state.status == BaseStatus.loading,
+        onPressed: onPressed,
+      ),
     );
   }
 }

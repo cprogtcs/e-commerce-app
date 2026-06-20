@@ -24,6 +24,7 @@ class ProductSizesWidget extends StatelessWidget {
               child: SizeBoxWidget(
                 text: size,
                 size: size,
+                isSelected: size == selectedSize,
               ),
             ),
           )

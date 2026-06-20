@@ -46,7 +46,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_email": MessageLookupByLibrary.simpleMessage(
       "أدخل البريد الإلكتروني",
     ),
+    "enter_password": MessageLookupByLibrary.simpleMessage("ادخل كلمة المرور"),
     "enter_username": MessageLookupByLibrary.simpleMessage("أدخل اسم المستخدم"),
+    "error": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
     "how_was_your_experience": MessageLookupByLibrary.simpleMessage(
       "كيف كانت تجربتك ؟",
     ),
@@ -59,6 +61,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "please_enter_data": MessageLookupByLibrary.simpleMessage(
       "الرجاء إدخال بياناتك للمتابعة",
+    ),
+    "please_write_new_password": MessageLookupByLibrary.simpleMessage(
+      "رجاء اكتب كلمة المرور الجديدة",
     ),
     "please_write_your_email": MessageLookupByLibrary.simpleMessage(
       "رجاء ادخل بريدك الإلكتروني",

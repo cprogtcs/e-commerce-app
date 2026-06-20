@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 
 class ReviewDateWidget extends StatelessWidget {
   const ReviewDateWidget({
@@ -9,19 +10,17 @@ class ReviewDateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const 
-    // ReviewDateWidget
-    Row(
+    return Row(
       children: [
-        Icon(
+        const Icon(
           Icons.access_time_filled,
           size: 16,
-          color: AppColors.grey,
+          color: AppColors.textSecondary,
         ),
-        SizedBox(width: 5),
+        const SizedBox(width: 5),
         Text(
           "13 Sep, 2020",
-          style: TextStyle(color: AppColors.grey),
+          style: AppTextStyles.label,
         ),
       ],
     );

@@ -8,16 +8,17 @@ class IconAppBar extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: AlignmentGeometry.bottomLeft,
-      child: IconButton(
-        style: ButtonStyle(
-          backgroundColor: WidgetStatePropertyAll(AppColors.gray),
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        child: IconButton(
+          padding: EdgeInsets.zero,
+          alignment: Alignment.centerLeft,
+          onPressed: () {},
+          icon: Icon(
+            Icons.arrow_back_ios_new,
+            color: AppColors.primary,
+            size: 20,
+          ),
         ),
-        onPressed: () {},
-        icon: const Icon(Icons.arrow_back_ios_new_rounded),
-      ),
-    );
-  }
+      );
 }

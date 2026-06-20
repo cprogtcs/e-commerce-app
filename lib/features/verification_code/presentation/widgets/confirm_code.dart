@@ -1,39 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
-import '../../../../core/router/routs.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../../../../generated/l10n.dart';
 
 class ConfirmCode extends StatelessWidget {
   const ConfirmCode({
     super.key,
-    required this.onPressed,
+    this.onPressed,
+    this.isLoading = false,
   });
 
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
+  final bool isLoading;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: 60,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: AppColors.primary,
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: TextButton(
+  Widget build(BuildContext context) => PrimaryButton(
+        label: S.of(context).confirm_code,
         onPressed: onPressed,
-        child: const Center(
-          child: Text(
-            "Confirm Code",
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+        isLoading: isLoading,
+      );
 }

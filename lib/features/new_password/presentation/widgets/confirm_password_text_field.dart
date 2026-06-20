@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/password_input_field.dart';
+import '../../../../generated/l10n.dart';
 
 class ConfirmPasswordTextField extends StatelessWidget {
   const ConfirmPasswordTextField({
@@ -11,15 +13,9 @@ class ConfirmPasswordTextField extends StatelessWidget {
   final Function(String)? onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: confirmPasswordController,
-      onChanged: onChanged,
-      obscureText: true,
-      decoration: InputDecoration(
-        hintText: "confirm password",
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PasswordInputField(
+        controller: confirmPasswordController,
+        hintText: S.of(context).confirm_Password,
+        onChanged: onChanged,
+      );
 }

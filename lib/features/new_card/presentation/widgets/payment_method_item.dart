@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/util/app_helper.dart';
+import '../../../../core/theme/context_colors.dart';
 
 class PaymentMethodItem extends StatelessWidget {
   final String imagePath;
@@ -19,18 +19,25 @@ class PaymentMethodItem extends StatelessWidget {
     return Expanded(
       child: GestureDetector(
         onTap: onTap,
-        child: Container(
-          height: AppHelper.height(context) * 0.08,
-          margin: EdgeInsets.symmetric(horizontal: AppHelper.width(context) * 0.01),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          height: 64,
+          margin: const EdgeInsets.symmetric(horizontal: 6),
           decoration: BoxDecoration(
-            color: isSelected ? AppColors.orange.withOpacity(0.1) : AppColors.gray,
-            borderRadius: BorderRadius.circular(10),
-            border: isSelected ? Border.all(color: AppColors.orange) : null,
+            color: context.cardSurface,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: isSelected ? AppColors.primary : context.hairline,
+              width: isSelected ? 2 : 1,
+            ),
+            boxShadow: const [
+              BoxShadow(color: Color(0x0D000000), blurRadius: 8, offset: Offset(0, 2)),
+            ],
           ),
           child: Center(
             child: Image.asset(
               imagePath,
-              width: AppHelper.width(context) * 0.1,
+              width: 40,
               fit: BoxFit.contain,
             ),
           ),

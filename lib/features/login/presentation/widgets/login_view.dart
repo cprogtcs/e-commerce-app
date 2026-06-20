@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/util/app_enums.dart';
 import '../../../../core/util/app_helper.dart';
 import '../../../../generated/l10n.dart';
 import '../blocs/login_bloc.dart';
+import '../../../../core/widgets/primary_button.dart';
 import 'enter_password_controller_widget.dart';
-import 'forgot_password_text.dart';
 import 'icon_app_bar.dart';
-import 'login_text.dart';
 import 'password_text_widget.dart';
 import 'please_enter_your_data_to_continue.dart';
-import 'remember_me_text_widget.dart';
+import 'remember_forgot_row.dart';
 import 'user_name_text.dart';
 import 'user_name_text_field.dart';
 import 'welcome_text_app_bar_widget.dart';
@@ -42,7 +40,9 @@ class _LoginViewState extends State<LoginView> {
           child: Column(
             children: [
               const IconAppBar(),
+              SizedBox(height: AppHelper.height(context) * 0.02),
               const WelcomeTextAppBarWidget(),
+              const SizedBox(height: 8),
               const PleaseEnterYourDataToContinue(),
               SizedBox(height: AppHelper.height(context) * 0.05),
               const UserNameText(),
@@ -64,35 +64,26 @@ class _LoginViewState extends State<LoginView> {
                 passwordController: passwordController,
                 onChanged: (value) => context.read<LoginBloc>().add(LoginPasswordChanged(value)),
               ),
-              const SizedBox(height: 40),
-              const ForgotPasswordText(),
-              const SizedBox(height: 40),
+              SizedBox(height: AppHelper.height(context) * 0.03),
               BlocBuilder<LoginBloc, LoginState>(
                 buildWhen: (p, c) => p.isRememberMe != c.isRememberMe,
-                builder: (context, state) => RememberMeTextWidget(
+                builder: (context, state) => RememberForgotRow(
                   isSwitched: state.isRememberMe,
                   onChanged: (value) => context.read<LoginBloc>().add(LoginToggleRememberMe()),
                 ),
               ),
-              const SizedBox(height: 40),
+              SizedBox(height: AppHelper.height(context) * 0.05),
               BlocBuilder<LoginBloc, LoginState>(
-                builder: (context, state) {
-                  switch (state.status) {
-                    case BaseStatus.loading:
-                      return const CircularProgressIndicator();
-                    case BaseStatus.initial:
-                    case BaseStatus.success:
-                    case BaseStatus.error:
-                    case BaseStatus.resendSuccess:
-                      return LoginText(
-                        onPressed: () {
-                          if (widget.formKey.currentState!.validate()) {
-                            context.read<LoginBloc>().add(LoginSubmitted());
-                          }
-                        },
-                      );
-                  }
-                },
+                buildWhen: (p, c) => p.status != c.status,
+                builder: (context, state) => PrimaryButton(
+                  label: S.of(context).login,
+                  isLoading: state.status == BaseStatus.loading,
+                  onPressed: () {
+                    if (widget.formKey.currentState!.validate()) {
+                      context.read<LoginBloc>().add(LoginSubmitted());
+                    }
+                  },
+                ),
               ),
             ],
           ),
@@ -108,7 +99,6 @@ class _LoginViewState extends State<LoginView> {
       case PasswordStrength.strong:
         return S.of(context).strong;
       case PasswordStrength.none:
-      default:
         return "";
     }
   }

@@ -55,10 +55,14 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                 padding: const EdgeInsets.all(16),
                 child: SingleChildScrollView(
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const BackButtonWidget(),
+                      const SizedBox(height: 24),
                       const TextNewPasswordWidget(),
-                      const SizedBox(height: 50), // Adjusted height
+                      const SizedBox(height: 8),
+                      const PleaseWriteYourNewPassword(),
+                      const SizedBox(height: 40),
                       PasswordTextWidgetField(
                         passwordStrength: _mapStrengthToString(context, state.passwordStrength),
                         passwordColor: state.passwordColor,
@@ -76,18 +80,15 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                         onChanged: (value) => context.read<NewPasswordBloc>().add(NewPasswordConfirmChanged(value)),
                       ),
                       const SizedBox(height: 40),
-                      const PleaseWriteYourNewPassword(),
-                      const SizedBox(height: 20),
-                      if (state.isLoading)
-                        const CircularProgressIndicator()
-                      else
-                        ResetPasswordButton(
-                          onPressed: () {
-                            if (formKey.currentState!.validate()) {
-                              context.read<NewPasswordBloc>().add(NewPasswordSubmitted());
-                            }
-                          },
-                        ),
+                      ResetPasswordButton(
+                        onPressed: state.isLoading
+                            ? null
+                            : () {
+                                if (formKey.currentState!.validate()) {
+                                  context.read<NewPasswordBloc>().add(NewPasswordSubmitted());
+                                }
+                              },
+                      ),
                     ],
                   ),
                 ),
@@ -108,7 +109,6 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
       case PasswordStrength.strong:
         return S.of(context).strong;
       case PasswordStrength.none:
-      default:
         return "";
     }
   }

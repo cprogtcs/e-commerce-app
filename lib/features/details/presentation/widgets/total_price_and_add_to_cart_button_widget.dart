@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
 
 class TotalPriceAndAddToCartButtonWidget extends StatelessWidget {
   const TotalPriceAndAddToCartButtonWidget({
@@ -9,39 +10,18 @@ class TotalPriceAndAddToCartButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
-            Text(
-              "Total Price",
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            // Total_Price_Details
-    
-            SizedBox(height: 4),
-    
-            Text(
-              "With VAT, SD",
-              style: TextStyle(
-                color: AppColors.grey,
-                fontSize: 14,
-              ),
-            ),
-          ],
+        Text(
+          S.of(context).total_price,
+          style: AppTextStyles.bodyMuted,
         ),
-    
-        const Text(
+        const SizedBox(height: 4),
+        Text(
           "\$125",
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.navTitle,
         ),
       ],
     );

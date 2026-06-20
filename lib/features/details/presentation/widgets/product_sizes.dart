@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
+
 class ProductSizes extends StatelessWidget {
   const ProductSizes({
     super.key,
@@ -9,20 +12,16 @@ class ProductSizes extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: const [
+      children: [
         Text(
-          "Size",
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          S.of(context).size,
+          style: AppTextStyles.sectionTitle,
         ),
         Text(
           "Size guide",
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: AppTextStyles.bodyMuted,
         ),
       ],
     );
   }
 }
-

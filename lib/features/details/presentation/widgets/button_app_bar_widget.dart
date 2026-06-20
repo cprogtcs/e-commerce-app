@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import 'frosted_circle_button_widget.dart';
 
 class ButtonAppBarWidget extends StatelessWidget {
   const ButtonAppBarWidget({
@@ -9,23 +10,16 @@ class ButtonAppBarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return const Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        IconButton(
-          style: const ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(AppColors.gray),
-          ),
-          onPressed: () {},
-          icon: const Icon(Icons.arrow_back_ios_new_rounded),
+        FrostedCircleButtonWidget(
+          icon: Icons.arrow_back_ios_new,
+          iconColor: AppColors.primary,
         ),
-    
-        IconButton(
-          style: const ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(AppColors.gray),
-          ),
-          onPressed: () {},
-          icon: const Icon(Icons.shopping_bag_outlined),
+        FrostedCircleButtonWidget(
+          icon: Icons.favorite,
+          iconColor: AppColors.red,
         ),
       ],
     );

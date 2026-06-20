@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/context_colors.dart';
+import '../../../../core/widgets/grouped_card.dart';
+import '../../../../core/widgets/section_caption.dart';
 import '../../../../generated/l10n.dart';
+import 'order_info_row.dart';
 
 class OrderInfoSection extends StatelessWidget {
   const OrderInfoSection({super.key});
@@ -9,29 +13,26 @@ class OrderInfoSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          S.of(context).order_info,
-          style: const TextStyle(fontWeight: FontWeight.bold),
+        SectionCaption(S.of(context).order_info),
+        GroupedCard(
+          child: Column(
+            children: [
+              OrderInfoRow(label: S.of(context).subtotal, value: "\$110"),
+              const SizedBox(height: 12),
+              OrderInfoRow(label: S.of(context).shipping_cost, value: "\$10"),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Divider(color: context.hairline, height: 1),
+              ),
+              OrderInfoRow(
+                label: S.of(context).total,
+                value: "\$120",
+                isTotal: true,
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 10),
-
-        _row(S.of(context).subtotal, "\$110"),
-        _row(S.of(context).shipping_cost, "\$10"),
-        _row(S.of(context).total, "\$120"),
       ],
-    );
-  }
-
-  Widget _row(String left, String right) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        children: [
-          Text(left),
-          const Spacer(),
-          Text(right),
-        ],
-      ),
     );
   }
 }

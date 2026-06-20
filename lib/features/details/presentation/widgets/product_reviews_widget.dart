@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
 
 class ProductReviewsWidget extends StatelessWidget {
   const ProductReviewsWidget({
@@ -11,15 +12,15 @@ class ProductReviewsWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: const [
+      children: [
         Text(
-          "Reviews",
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-          ),
+          S.of(context).reviews,
+          style: AppTextStyles.sectionTitle,
         ),
-        Text("View all", style: TextStyle(color: AppColors.grey)),
+        Text(
+          S.of(context).view_all,
+          style: AppTextStyles.bodyMuted,
+        ),
       ],
     );
   }

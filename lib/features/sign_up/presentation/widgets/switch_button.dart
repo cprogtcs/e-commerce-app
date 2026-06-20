@@ -13,12 +13,8 @@ class _SwitchButtonState extends State<SwitchButton> {
   @override
   Widget build(BuildContext context) {
     return Switch(
-      activeColor: const Color.fromARGB(255, 2, 201, 9),
       value: isSwitched,
-
-      onChanged: (value) {
-        isSwitched = value;
-      },
+      onChanged: (value) => isSwitched = value,
     );
   }
 }

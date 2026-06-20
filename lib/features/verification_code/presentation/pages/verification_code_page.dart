@@ -1,6 +1,5 @@
 import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:ecommerce_app/features/verification_code/presentation/widgets/pin_put.dart';
-import 'package:ecommerce_app/generated/assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -48,11 +47,9 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                   child: Column(
                     children: [
                       const ButtonAppBar(),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 40),
                       const VerificationCode(),
-                      const SizedBox(height: 50),
-                      Center(child: Image.asset(Assets.assetsObject)),
-                      const SizedBox(height: 60),
+                      const SizedBox(height: 48),
                       AppPinPut(
                         onChanged: (value) => context
                             .read<VerificationCodeBloc>()
@@ -67,19 +64,25 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                               )
                             : null,
                       ),
-                      const SizedBox(height: 20),
-                      if (state.status == BaseStatus.loading)
-                        const CircularProgressIndicator()
-                      else
-                        ConfirmCode(
-                          onPressed: () {
-                            if (formKey.currentState!.validate()) {
-                              context.read<VerificationCodeBloc>().add(
-                                VerificationCodeSubmitted(),
-                              );
-                            }
-                          },
-                        ),
+                      const SizedBox(height: 32),
+                      switch (state.status) {
+                        BaseStatus.loading => const ConfirmCode(
+                            isLoading: true,
+                          ),
+                        BaseStatus.initial ||
+                        BaseStatus.success ||
+                        BaseStatus.error ||
+                        BaseStatus.resendSuccess =>
+                          ConfirmCode(
+                            onPressed: () {
+                              if (formKey.currentState!.validate()) {
+                                context.read<VerificationCodeBloc>().add(
+                                  VerificationCodeSubmitted(),
+                                );
+                              }
+                            },
+                          ),
+                      },
                     ],
                   ),
                 ),

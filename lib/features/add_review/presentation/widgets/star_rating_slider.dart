@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../generated/l10n.dart';
 
+/// Centered "How was it?" prompt with a big interactive star row.
+///
+/// Bound to the existing [ratingNotifier]; tapping a star reports the new
+/// rating through [onChanged] (kept identical to preserve bloc wiring).
 class StarRatingSlider extends StatelessWidget {
   final ValueNotifier<double> ratingNotifier;
   final Function(double) onChanged;
@@ -14,46 +19,37 @@ class StarRatingSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            S.of(context).star,
-            style: const TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: AppColors.textPrimary,
-            ),
+            S.of(context).how_was_your_experience,
+            textAlign: TextAlign.center,
+            style: AppTextStyles.title2,
           ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              const Text('0.0', style: TextStyle(fontWeight: FontWeight.bold)),
-              Expanded(
-                child: ValueListenableBuilder<double>(
-                  valueListenable: ratingNotifier,
-                  builder: (context, rating, _) => SliderTheme(
-                    data: SliderTheme.of(context).copyWith(
-                      activeTrackColor: AppColors.primary,
-                      inactiveTrackColor: AppColors.gray,
-                      thumbColor: AppColors.primary,
-                      overlayColor: AppColors.primary.withAlpha(32),
-                      trackHeight: 8.0,
-                    ),
-                    child: Slider(
-                      value: rating,
-                      min: 0.0,
-                      max: 5.0,
-                      divisions: 50,
-                      onChanged: (value) {
-                        ratingNotifier.value = value;
-                        onChanged(value);
-                      },
+          const SizedBox(height: 24),
+          ValueListenableBuilder<double>(
+            valueListenable: ratingNotifier,
+            builder: (context, rating, _) => Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(5, (index) {
+                final value = (index + 1).toDouble();
+                final isFilled = rating >= value;
+                return GestureDetector(
+                  onTap: () {
+                    ratingNotifier.value = value;
+                    onChanged(value);
+                  },
+                  behavior: HitTestBehavior.opaque,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Icon(
+                      isFilled ? Icons.star_rounded : Icons.star_border_rounded,
+                      color: isFilled ? AppColors.primary : AppColors.fill,
+                      size: 44,
                     ),
                   ),
-                ),
-              ),
-              const Text('5.0', style: TextStyle(fontWeight: FontWeight.bold)),
-            ],
+                );
+              }),
+            ),
           ),
         ],
       );

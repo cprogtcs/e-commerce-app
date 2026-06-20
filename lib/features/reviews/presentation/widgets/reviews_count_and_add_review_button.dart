@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
 
 class ReviewsCountAndAddReviewButton extends StatelessWidget {
   const ReviewsCountAndAddReviewButton({
@@ -9,37 +11,27 @@ class ReviewsCountAndAddReviewButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Text(
-          '245 Reviews',
-          style: TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            '245 ${S.of(context).reviews}',
+            style: AppTextStyles.sectionHeader,
           ),
-        ),
-        Container(
-          height: 35,
-          width: 114,
-          decoration: BoxDecoration(
-            color: AppColors.orange,
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: TextButton(
-            onPressed: () {
-              context.pushNamed(Routs.addReview);
-            },
-            child: const Center(
-              child: Text(
-                "Add Review",
-                style: TextStyle(color: AppColors.gray),
+          TextButton(
+            onPressed: () => context.pushNamed(Routs.addReview),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              foregroundColor: AppColors.primary,
+            ),
+            child: Text(
+              S.of(context).add_review,
+              style: AppTextStyles.body.copyWith(
+                color: AppColors.primary,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
-        ),
-      ],
-    );
-  }
+        ],
+      );
 }

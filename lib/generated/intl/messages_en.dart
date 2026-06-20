@@ -27,6 +27,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "Sign_up": MessageLookupByLibrary.simpleMessage("Sign Up"),
     "Username": MessageLookupByLibrary.simpleMessage("Username"),
     "Welcome": MessageLookupByLibrary.simpleMessage("Welcome"),
+    "account_information": MessageLookupByLibrary.simpleMessage(
+      "Account Information",
+    ),
     "add_card": MessageLookupByLibrary.simpleMessage("Add Card"),
     "add_new_card": MessageLookupByLibrary.simpleMessage("Add New Card"),
     "add_review": MessageLookupByLibrary.simpleMessage("Add Review"),
@@ -52,6 +55,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "country": MessageLookupByLibrary.simpleMessage("Country"),
     "cvv": MessageLookupByLibrary.simpleMessage("CVV"),
+    "dark_mode": MessageLookupByLibrary.simpleMessage("Dark Mode"),
     "delivery_address": MessageLookupByLibrary.simpleMessage(
       "Delivery Address",
     ),
@@ -68,10 +72,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_country": MessageLookupByLibrary.simpleMessage("Enter your country"),
     "enter_email": MessageLookupByLibrary.simpleMessage("Enter email"),
     "enter_name": MessageLookupByLibrary.simpleMessage("Enter your name"),
+    "enter_password": MessageLookupByLibrary.simpleMessage("Enter password"),
     "enter_phone": MessageLookupByLibrary.simpleMessage(
       "Enter your phone number",
     ),
     "enter_username": MessageLookupByLibrary.simpleMessage("Enter username"),
+    "error": MessageLookupByLibrary.simpleMessage("Something went wrong"),
     "exp": MessageLookupByLibrary.simpleMessage("EXP"),
     "go_to_orders": MessageLookupByLibrary.simpleMessage("Go to Orders"),
     "hello": MessageLookupByLibrary.simpleMessage("Hello"),
@@ -80,10 +86,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "jacket": MessageLookupByLibrary.simpleMessage("Jacket"),
     "login": MessageLookupByLibrary.simpleMessage("login"),
+    "logout": MessageLookupByLibrary.simpleMessage("Logout"),
+    "my_cards": MessageLookupByLibrary.simpleMessage("My Cards"),
     "name": MessageLookupByLibrary.simpleMessage("Name"),
     "new_Password": MessageLookupByLibrary.simpleMessage("New Password"),
     "new_arrival": MessageLookupByLibrary.simpleMessage("New Arrival"),
     "normal": MessageLookupByLibrary.simpleMessage("normal"),
+    "order": MessageLookupByLibrary.simpleMessage("Order"),
     "order_confirmed_message": MessageLookupByLibrary.simpleMessage(
       "Your order has been confirmed, we will send you confirmation email shortly.",
     ),
@@ -91,6 +100,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Order Confirmed!",
     ),
     "order_info": MessageLookupByLibrary.simpleMessage("Order Info"),
+    "orders": MessageLookupByLibrary.simpleMessage("Orders"),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "password_strength": MessageLookupByLibrary.simpleMessage(
       "Password strength",
@@ -101,9 +111,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "please_enter_data": MessageLookupByLibrary.simpleMessage(
       "Please enter your data to continue",
     ),
+    "please_write_new_password": MessageLookupByLibrary.simpleMessage(
+      "Please write your new password",
+    ),
     "please_write_your_email": MessageLookupByLibrary.simpleMessage(
       "Please write your email",
     ),
+    "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "remember_me": MessageLookupByLibrary.simpleMessage("Remember me"),
     "resend_code": MessageLookupByLibrary.simpleMessage(
       "resend confirmation code",
@@ -120,6 +134,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Save as primary address",
     ),
     "search": MessageLookupByLibrary.simpleMessage("Search..."),
+    "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shipping_cost": MessageLookupByLibrary.simpleMessage("Shipping cost"),
     "shirt": MessageLookupByLibrary.simpleMessage("Shirt"),
     "size": MessageLookupByLibrary.simpleMessage("Size"),
@@ -135,8 +150,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "verification_code": MessageLookupByLibrary.simpleMessage(
       "Verification Code",
     ),
+    "verified_profile": MessageLookupByLibrary.simpleMessage(
+      "Verified Profile",
+    ),
     "view_all": MessageLookupByLibrary.simpleMessage("View All"),
     "weak": MessageLookupByLibrary.simpleMessage("weak"),
     "welcome_to_laza": MessageLookupByLibrary.simpleMessage("Welcome to Laza."),
+    "wishlist": MessageLookupByLibrary.simpleMessage("Wishlist"),
   };
 }

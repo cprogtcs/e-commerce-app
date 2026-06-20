@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
-import '../../../../core/util/app_helper.dart';
+import '../../../../core/theme/app_text_styles.dart';
 
+/// Inline grouped row: a fixed-width leading [label] (muted) followed by a
+/// borderless [TextField] that fills the rest of the row. Used inside a
+/// [GroupedCard] with hairline dividers between rows.
 class AddressTextField extends StatelessWidget {
   final String label;
   final String hintText;
@@ -19,38 +21,37 @@ class AddressTextField extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 16,
-            color: AppColors.textPrimary,
-          ),
-        ),
-        SizedBox(height: AppHelper.height(context) * 0.01),
-        TextField(
-          controller: controller,
-          maxLines: maxLines,
-          keyboardType: keyboardType,
-          decoration: InputDecoration(
-            hintText: hintText,
-            filled: true,
-            fillColor: AppColors.gray,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide.none,
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              width: 96,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 14),
+                child: Text(label, style: AppTextStyles.subhead),
+              ),
             ),
-            contentPadding: EdgeInsets.symmetric(
-              horizontal: AppHelper.width(context) * 0.04,
-              vertical: AppHelper.height(context) * 0.02,
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextField(
+                controller: controller,
+                maxLines: maxLines,
+                keyboardType: keyboardType,
+                style: AppTextStyles.body,
+                decoration: InputDecoration(
+                  hintText: hintText,
+                  isDense: true,
+                  filled: false,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                ),
+              ),
             ),
-          ),
+          ],
         ),
-      ],
-    );
-  }
+      );
 }

@@ -7,17 +7,23 @@ class MainScaffold extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final bool isResponsive;
 
+  /// Optional surface override — pass [AppColors.groupedBackground] for
+  /// settings-style grouped screens; defaults to the theme scaffold color.
+  final Color? backgroundColor;
+
   const MainScaffold({
     super.key,
     required this.body,
     this.bottomNavigationBar,
     this.appBar,
     this.isResponsive = true,
+    this.backgroundColor,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: backgroundColor,
       appBar: appBar,
       body: SafeArea(
         child: isResponsive

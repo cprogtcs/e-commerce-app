@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/util/app_helper.dart';
-import '../../../../generated/l10n.dart';
+import '../../../../core/widgets/section_caption.dart';
 import '../blocs/payment_bloc.dart';
 import 'add_card_button.dart';
+import 'card_details_group.dart';
 import 'card_list.dart';
-import 'payment_text_field.dart';
 import 'save_card_button.dart';
-import 'save_card_switch.dart';
 
 class PaymentView extends StatefulWidget {
   const PaymentView({super.key});
@@ -57,58 +56,34 @@ class _PaymentViewState extends State<PaymentView> {
                 SizedBox(height: AppHelper.height(context) * 0.02),
                 const AddCardButton(),
                 SizedBox(height: AppHelper.height(context) * 0.03),
-                PaymentTextField(
-                  label: S.of(context).card_owner,
-                  hintText: 'ABD',
-                  controller: _ownerController,
+                const SectionCaption('Card Details'),
+                CardDetailsGroup(
+                  ownerController: _ownerController,
+                  numberController: _numberController,
+                  expController: _expController,
+                  cvvController: _cvvController,
+                  saveInfoNotifier: _saveInfoNotifier,
                 ),
-                SizedBox(height: AppHelper.height(context) * 0.02),
-                PaymentTextField(
-                  label: S.of(context).card_number,
-                  hintText: '0985991415',
-                  controller: _numberController,
-                  keyboardType: TextInputType.number,
-                ),
-                SizedBox(height: AppHelper.height(context) * 0.02),
-                Row(
-                  children: [
-                    Expanded(
-                      child: PaymentTextField(
-                        label: S.of(context).exp,
-                        hintText: '24/24',
-                        controller: _expController,
-                      ),
-                    ),
-                    SizedBox(width: AppHelper.width(context) * 0.04),
-                    Expanded(
-                      child: PaymentTextField(
-                        label: S.of(context).cvv,
-                        hintText: '7763',
-                        controller: _cvvController,
-                        keyboardType: TextInputType.number,
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: AppHelper.height(context) * 0.03),
-                SaveCardSwitch(saveInfoNotifier: _saveInfoNotifier),
                 SizedBox(height: AppHelper.height(context) * 0.02),
               ],
             ),
           ),
         ),
-        SaveCardButton(
-          onPressed: () {
-            context.read<PaymentBloc>().add(
-                  SaveCardPressed(
-                    owner: _ownerController.text,
-                    cardNumber: _numberController.text,
-                    exp: _expController.text,
-                    cvv: _cvvController.text,
-                    saveInfo: _saveInfoNotifier.value,
-                  ),
-                );
-          },
+        Padding(
+          padding: EdgeInsets.only(bottom: AppHelper.height(context) * 0.015),
+          child: SaveCardButton(
+            onPressed: () {
+              context.read<PaymentBloc>().add(
+                    SaveCardPressed(
+                      owner: _ownerController.text,
+                      cardNumber: _numberController.text,
+                      exp: _expController.text,
+                      cvv: _cvvController.text,
+                      saveInfo: _saveInfoNotifier.value,
+                    ),
+                  );
+            },
+          ),
         ),
       ],
     );

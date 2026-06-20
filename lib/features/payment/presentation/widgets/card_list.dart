@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/util/app_helper.dart';
 import 'payment_card.dart';
 
@@ -16,13 +17,13 @@ class CardList extends StatelessWidget {
             owner: 'abd',
             number: '0985991415',
             amount: '\$400',
-            colors: [Color(0xFFFDC830), Color(0xFFF37335)],
+            colors: [AppColors.primary, AppColors.primaryDark],
           ),
           PaymentCard(
             owner: 'Abd',
             number: '0985991415',
             amount: '\$500',
-            colors: [Color(0xFF348F50), Color(0xFF56B4D3)],
+            colors: [AppColors.blue, AppColors.blueDark],
           ),
         ],
       ),

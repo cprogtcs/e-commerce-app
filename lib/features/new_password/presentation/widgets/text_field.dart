@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/password_input_field.dart';
+import '../../../../generated/l10n.dart';
 
 class textfield extends StatelessWidget {
   const textfield({
@@ -11,15 +13,9 @@ class textfield extends StatelessWidget {
   final Function(String)? onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: passwordController,
-      onChanged: onChanged,
-      obscureText: true,
-      decoration: InputDecoration(
-        hintText: "Enter password",
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PasswordInputField(
+        controller: passwordController,
+        hintText: S.of(context).enter_password,
+        onChanged: onChanged,
+      );
 }

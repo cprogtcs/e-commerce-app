@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import '../../../../core/router/routs.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/util/app_extensions.dart';
 import '../../../../core/util/app_helper.dart';
+import '../../../../core/widgets/primary_button.dart';
 import '../../../../generated/l10n.dart';
-import 'order_confirmed_action_button.dart';
+import 'order_confirmed_success_mark.dart';
 
 class OrderConfirmedView extends StatelessWidget {
   const OrderConfirmedView({super.key});
@@ -14,44 +16,33 @@ class OrderConfirmedView extends StatelessWidget {
     return Column(
       children: [
         const Spacer(),
-        Image.asset(
-          'assets/phone.png',
-          height: AppHelper.height(context) * 0.28,
-          fit: BoxFit.contain,
-        ),
+        const OrderConfirmedSuccessMark(),
         SizedBox(height: AppHelper.height(context) * 0.04),
         Text(
           S.of(context).order_confirmed_title,
-          style: const TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
-            color: AppColors.textPrimary,
-          ),
+          textAlign: TextAlign.center,
+          style: AppTextStyles.title2,
         ),
         SizedBox(height: AppHelper.height(context) * 0.015),
         Text(
           S.of(context).order_confirmed_message,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.textSecondary,
-          ),
+          style: AppTextStyles.subhead,
         ),
         const Spacer(),
-        OrderConfirmedActionButton(
-          label: S.of(context).go_to_orders,
-          backgroundColor: AppColors.gray,
-          foregroundColor: AppColors.textSecondary,
+        PrimaryButton(
+          label: S.of(context).continue_shopping,
           onPressed: () => context.goByName(Routs.home),
+        ),
+        SizedBox(height: AppHelper.height(context) * 0.01),
+        TextButton(
+          onPressed: () => context.goByName(Routs.home),
+          child: Text(
+            S.of(context).go_to_orders,
+            style: AppTextStyles.button.copyWith(color: AppColors.primary),
+          ),
         ),
         SizedBox(height: AppHelper.height(context) * 0.02),
-        OrderConfirmedActionButton(
-          label: S.of(context).continue_shopping,
-          backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
-          onPressed: () => context.goByName(Routs.home),
-        ),
-        SizedBox(height: AppHelper.height(context) * 0.03),
       ],
     );
   }

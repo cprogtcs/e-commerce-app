@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Laza — Ecommerce App Preview</title>
+<style>
+  :root {
+    --primary: #6C63FF;
+    --secondary: #FFB800;
+    --bg: #FEFEFE;
+    --gray: #F5F6FA;
+    --red: #B31105;
+    --text: #1E1E1E;
+    --text2: #777777;
+    --yellow: #B8A608;
+    --green: #06A50C;
+    --orange: #FF7043;
+    --dark-bg: #121212;
+    --dark-surface: #1E1E1E;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(160deg, #2b2b40 0%, #1b1b2b 100%);
+    color: #fff;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    text-align: center;
+    padding: 70px 20px 40px;
+    background: radial-gradient(circle at 50% 0%, rgba(108,99,255,.45), transparent 60%);
+  }
+  header.hero .logo {
+    width: 70px; height: 70px; border-radius: 22px;
+    background: var(--primary);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 800; color: #fff;
+    box-shadow: 0 12px 40px rgba(108,99,255,.6);
+    margin-bottom: 22px;
+  }
+  header.hero h1 { font-size: 44px; font-weight: 800; letter-spacing: -1px; }
+  header.hero p { color: #b9b9cf; font-size: 17px; margin-top: 12px; }
+  .badges { margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .badge {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12);
+    padding: 7px 15px; border-radius: 999px; font-size: 13px; color: #d4d4e8;
+  }
+
+  /* ---------- Palette ---------- */
+  .palette { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; max-width: 900px; margin: 40px auto 0; padding: 0 20px; }
+  .swatch { text-align: center; font-size: 11px; color: #c4c4d8; }
+  .swatch .chip { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 7px; border: 1px solid rgba(255,255,255,.12); }
+
+  /* ---------- Section nav ---------- */
+  .secnav { text-align:center; margin: 50px auto 10px; max-width: 1100px; padding: 0 20px; }
+  .secnav h2 { font-size: 13px; letter-spacing: 2px; color: #8a8aa8; text-transform: uppercase; }
+
+  /* ---------- Grid of phones ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px 30px;
+    max-width: 1320px;
+    margin: 30px auto 90px;
+    padding: 0 30px;
+    justify-items: center;
+  }
+  .screen-wrap { width: 300px; }
+  .screen-title { text-align: center; font-size: 14px; font-weight: 600; color: #cfcfe6; margin-top: 16px; }
+  .screen-sub { text-align: center; font-size: 12px; color: #82829c; margin-top: 2px; }
+
+  /* ---------- Phone frame ---------- */
+  .phone {
+    width: 300px; height: 620px;
+    background: #000; border-radius: 42px; padding: 11px;
+    box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 0 2px rgba(255,255,255,.06);
+    position: relative;
+  }
+  .phone .notch {
+    position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+    width: 110px; height: 24px; background: #000; border-radius: 0 0 16px 16px; z-index: 30;
+  }
+  .scr {
+    width: 100%; height: 100%; border-radius: 32px; overflow: hidden;
+    background: var(--bg); color: var(--text); position: relative;
+    display: flex; flex-direction: column;
+    font-size: 13px;
+  }
+  .scr.dark { background: var(--dark-bg); color: #fff; }
+  .scr .body { flex: 1; overflow: hidden; padding: 44px 16px 14px; display: flex; flex-direction: column; }
+  .scr .statusbar {
+    position: absolute; top: 0; left: 0; right: 0; height: 38px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; font-size: 11px; font-weight: 600; z-index: 20; color: inherit;
+  }
+
+  /* ---------- Reusable UI atoms ---------- */
+  .row { display: flex; align-items: center; }
+  .between { justify-content: space-between; }
+  .center { justify-content: center; }
+  .col { display: flex; flex-direction: column; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 12px; background: var(--gray);
+    display: flex; align-items: center; justify-content: center; font-size: 17px; color: var(--text);
+  }
+  .dark .icon-btn { background: var(--dark-surface); color: #fff; }
+  .h-title { font-size: 22px; font-weight: 800; letter-spacing: -.5px; }
+  .muted { color: var(--text2); }
+  .label { font-size: 11px; color: var(--text2); font-weight: 600; margin-bottom: 6px; }
+  .input {
+    background: var(--gray); border-radius: 11px; padding: 12px 13px; font-size: 12px;
+    color: var(--text2); margin-bottom: 14px;
+  }
+  .dark .input { background: var(--dark-surface); color: #aaa; }
+  .btn {
+    background: var(--primary); color: #fff; text-align: center; font-weight: 700;
+    padding: 15px; border-radius: 14px; font-size: 13px; box-shadow: 0 10px 22px rgba(108,99,255,.35);
+  }
+  .btn.ghost { background: var(--gray); color: var(--text2); box-shadow: none; }
+  .pill { padding: 7px 14px; border-radius: 999px; font-size: 11px; background: var(--gray); color: var(--text); }
+  .pill.active { background: var(--primary); color: #fff; }
+  .spacer { flex: 1; }
+  .img {
+    background: linear-gradient(135deg, #d9d9e8, #c3c3da); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; color: #8a8aa8; font-size: 22px;
+  }
+  .stars { color: var(--secondary); font-size: 12px; letter-spacing: 1px; }
+  .divider { height: 1px; background: rgba(0,0,0,.06); margin: 12px 0; }
+  .dark .divider { background: rgba(255,255,255,.08); }
+
+  footer { text-align: center; padding: 30px; color: #6a6a86; font-size: 13px; }
+  footer code { background: rgba(255,255,255,.08); padding: 2px 7px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo">L</div>
+  <h1>Laza</h1>
+  <p>Flutter Ecommerce App — UI Preview &amp; Design System</p>
+  <div class="badges">
+    <span class="badge">16 Screens</span>
+    <span class="badge">Clean Architecture</span>
+    <span class="badge">BLoC</span>
+    <span class="badge">go_router</span>
+    <span class="badge">Light + Dark</span>
+    <span class="badge">Localized (l10n)</span>
+  </div>
+
+  <div class="palette">
+    <div class="swatch"><div class="chip" style="background:#6C63FF"></div>Primary</div>
+    <div class="swatch"><div class="chip" style="background:#FFB800"></div>Secondary</div>
+    <div class="swatch"><div class="chip" style="background:#F5F6FA"></div>Gray</div>
+    <div class="swatch"><div class="chip" style="background:#1E1E1E"></div>Text</div>
+    <div class="swatch"><div class="chip" style="background:#777777"></div>Text 2</div>
+    <div class="swatch"><div class="chip" style="background:#06A50C"></div>Green</div>
+    <div class="swatch"><div class="chip" style="background:#B31105"></div>Red</div>
+    <div class="swatch"><div class="chip" style="background:#FF7043"></div>Orange</div>
+    <div class="swatch"><div class="chip" style="background:#121212"></div>Dark BG</div>
+  </div>
+</header>
+
+<div class="secnav"><h2>App Screens</h2></div>
+
+<div class="grid">
+
+  <!-- 1. SPLASH -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr" style="background:var(--primary)">
+        <div class="statusbar" style="color:#fff"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body center" style="align-items:center;justify-content:center">
+          <div style="width:90px;height:90px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:800;color:var(--primary)">L</div>
+          <div style="color:#fff;font-size:26px;font-weight:800;margin-top:18px">Laza</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Splash</div>
+    <div class="screen-sub">Branded launch screen</div>
+  </div>
+
+  <!-- 2. LOGIN -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="icon-btn">‹</div>
+          <div class="h-title" style="margin-top:18px">Welcome</div>
+          <div class="muted" style="margin-bottom:22px">Please enter your data to continue</div>
+          <div class="label">Username</div><div class="input">john_doe</div>
+          <div class="label">Password</div><div class="input">••••••••</div>
+          <div class="row between" style="font-size:11px;margin-bottom:6px">
+            <span class="muted">☑ Remember me</span>
+            <span style="color:var(--primary);font-weight:600">Forgot Password?</span>
+          </div>
+          <div class="spacer"></div>
+          <div class="btn">Login</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Login</div>
+    <div class="screen-sub">Auth + password strength</div>
+  </div>
+
+  <!-- 3. SIGN UP -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="icon-btn">‹</div>
+          <div class="h-title" style="margin-top:18px">Sign Up</div>
+          <div class="muted" style="margin-bottom:20px">Create your account</div>
+          <div class="label">Username</div><div class="input">john_doe</div>
+          <div class="label">Password</div><div class="input">••••••••</div>
+          <div class="row" style="gap:5px;margin:-8px 0 12px">
+            <div style="height:4px;flex:1;background:var(--green);border-radius:3px"></div>
+            <div style="height:4px;flex:1;background:var(--green);border-radius:3px"></div>
+            <div style="height:4px;flex:1;background:var(--gray);border-radius:3px"></div>
+            <span style="font-size:9px;color:var(--green);font-weight:700">Strong</span>
+          </div>
+          <div class="label">Email Address</div><div class="input">john@mail.com</div>
+          <div class="spacer"></div>
+          <div class="btn">Sign Up</div>
+          <div class="center muted" style="font-size:11px;margin-top:12px">Already have an account? <b style="color:var(--primary)">Log in</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Sign Up</div>
+    <div class="screen-sub">Registration form</div>
+  </div>
+
+  <!-- 4. FORGOT PASSWORD -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="icon-btn">‹</div>
+          <div class="h-title" style="margin-top:16px">Forgot Password</div>
+          <div class="img" style="height:150px;margin:18px 0">🔒</div>
+          <div class="muted" style="margin-bottom:14px;font-size:12px">Please write your email to receive a reset code.</div>
+          <div class="label">Type email address</div><div class="input">john@mail.com</div>
+          <div class="spacer"></div>
+          <div class="btn">Confirm Mail</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Forgot Password</div>
+    <div class="screen-sub">Email recovery</div>
+  </div>
+
+  <!-- 5. VERIFICATION CODE -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="icon-btn">‹</div>
+          <div class="h-title" style="margin-top:16px">Verification Code</div>
+          <div class="muted" style="font-size:12px;margin-top:6px">Enter the code sent to your email</div>
+          <div class="img" style="height:130px;margin:18px 0">✉️</div>
+          <div class="row center" style="gap:9px;margin-bottom:16px">
+            <span class="pill active" style="width:40px;height:48px;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:12px">2</span>
+            <span class="pill" style="width:40px;height:48px;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:12px">4</span>
+            <span class="pill" style="width:40px;height:48px;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:12px">8</span>
+            <span class="pill" style="width:40px;height:48px;display:flex;align-items:center;justify-content:center;font-size:18px;border-radius:12px">1</span>
+          </div>
+          <div class="center muted" style="font-size:11px">Resend in <b style="color:var(--primary)">00:42</b></div>
+          <div class="spacer"></div>
+          <div class="btn">Confirm Code</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Verification Code</div>
+    <div class="screen-sub">OTP / PIN entry</div>
+  </div>
+
+  <!-- 6. NEW PASSWORD -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="icon-btn">‹</div>
+          <div class="h-title" style="margin-top:18px">New Password</div>
+          <div class="muted" style="margin-bottom:22px;font-size:12px">Please write your new password</div>
+          <div class="label">New Password</div><div class="input">••••••••</div>
+          <div class="label">Confirm New Password</div><div class="input">••••••••</div>
+          <div class="spacer"></div>
+          <div class="btn">Reset Password</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">New Password</div>
+    <div class="screen-sub">Reset password</div>
+  </div>
+
+  <!-- 7. HOME -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body" style="padding-bottom:0">
+          <div class="row between">
+            <div class="icon-btn">≡</div>
+            <div class="icon-btn">🛍️</div>
+          </div>
+          <div class="h-title" style="margin-top:14px">Hello 👋</div>
+          <div class="muted" style="font-size:13px">Welcome to Laza</div>
+          <div class="row" style="gap:8px;margin:14px 0">
+            <div class="input row" style="flex:1;margin:0;align-items:center;gap:8px">🔍 <span>Search...</span></div>
+            <div class="icon-btn" style="background:var(--primary);color:#fff">🎤</div>
+          </div>
+          <div class="row between" style="margin-bottom:10px">
+            <b style="font-size:13px">Choose Brand</b><span style="font-size:10px;color:var(--primary)">View All</span>
+          </div>
+          <div class="row" style="gap:8px;margin-bottom:14px">
+            <span class="pill row" style="gap:5px">🅰 Adidas</span>
+            <span class="pill row" style="gap:5px">✔ Nike</span>
+            <span class="pill row" style="gap:5px">Ⓕ Fila</span>
+          </div>
+          <div class="row between" style="margin-bottom:10px">
+            <b style="font-size:13px">New Arrival</b><span style="font-size:10px;color:var(--primary)">View All</span>
+          </div>
+          <div class="row" style="gap:10px">
+            <div class="col" style="flex:1">
+              <div class="img" style="height:90px">👕</div>
+              <div style="font-size:11px;font-weight:700;margin-top:5px">Tie-Dye T-Shirt</div>
+              <div style="font-size:10px;color:var(--primary);font-weight:700">$45</div>
+            </div>
+            <div class="col" style="flex:1">
+              <div class="img" style="height:90px">🧥</div>
+              <div style="font-size:11px;font-weight:700;margin-top:5px">Pullover Hoodie</div>
+              <div style="font-size:10px;color:var(--primary);font-weight:700">$80</div>
+            </div>
+          </div>
+          <div class="row between" style="background:var(--gray);border-radius:15px;padding:12px 24px;margin:14px -2px 0;font-size:18px">
+            <span style="color:var(--primary)">🏠</span><span class="muted">♡</span><span class="muted">🛍️</span><span class="muted">👛</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Home</div>
+    <div class="screen-sub">Brands, search &amp; product grid</div>
+  </div>
+
+  <!-- 8. DETAILS -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body" style="padding-top:38px">
+          <div class="img" style="height:150px;position:relative">🧥
+            <div class="icon-btn" style="position:absolute;top:10px;left:10px;background:#fff">‹</div>
+            <div class="icon-btn" style="position:absolute;top:10px;right:10px;background:#fff">♡</div>
+          </div>
+          <div class="row" style="gap:7px;margin:10px 0">
+            <div class="img" style="width:42px;height:42px;font-size:14px">👕</div>
+            <div class="img" style="width:42px;height:42px;font-size:14px">🧥</div>
+            <div class="img" style="width:42px;height:42px;font-size:14px">👔</div>
+            <div class="img" style="width:42px;height:42px;font-size:14px">🧦</div>
+          </div>
+          <div style="font-weight:700;font-size:14px">Men's printed pullover hoodie</div>
+          <div class="row between" style="margin:4px 0 12px">
+            <span class="stars">★★★★★ <span class="muted">5.0</span></span>
+            <b style="color:var(--primary)">$80.00</b>
+          </div>
+          <div class="label">Size</div>
+          <div class="row" style="gap:7px">
+            <span class="pill">S</span><span class="pill active">M</span><span class="pill">L</span><span class="pill">XL</span><span class="pill">2XL</span>
+          </div>
+          <div class="spacer"></div>
+          <div class="row between">
+            <div class="col"><span style="font-size:10px" class="muted">Total Price</span><b>$80.00</b></div>
+            <div class="btn" style="flex:1;margin-left:14px">Add to Cart</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Product Details</div>
+    <div class="screen-sub">Gallery, sizes &amp; reviews</div>
+  </div>
+
+  <!-- 9. REVIEWS -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="row between">
+            <div class="row" style="gap:10px"><div class="icon-btn">‹</div><b style="font-size:16px">Reviews</b></div>
+            <span class="pill active" style="font-size:10px">+ Add Review</span>
+          </div>
+          <div class="row" style="gap:14px;align-items:center;margin:16px 0">
+            <div class="col center" style="align-items:center"><b style="font-size:34px">4.7</b><span class="stars">★★★★★</span><span class="muted" style="font-size:10px">45 Reviews</span></div>
+            <div class="col" style="flex:1;gap:4px">
+              <div class="row" style="gap:6px"><span style="font-size:9px">5</span><div style="height:5px;flex:1;background:var(--gray);border-radius:3px"><div style="width:80%;height:100%;background:var(--secondary);border-radius:3px"></div></div></div>
+              <div class="row" style="gap:6px"><span style="font-size:9px">4</span><div style="height:5px;flex:1;background:var(--gray);border-radius:3px"><div style="width:55%;height:100%;background:var(--secondary);border-radius:3px"></div></div></div>
+              <div class="row" style="gap:6px"><span style="font-size:9px">3</span><div style="height:5px;flex:1;background:var(--gray);border-radius:3px"><div style="width:25%;height:100%;background:var(--secondary);border-radius:3px"></div></div></div>
+              <div class="row" style="gap:6px"><span style="font-size:9px">2</span><div style="height:5px;flex:1;background:var(--gray);border-radius:3px"><div style="width:10%;height:100%;background:var(--secondary);border-radius:3px"></div></div></div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="row" style="gap:9px;margin-bottom:6px">
+            <div class="img" style="width:34px;height:34px;border-radius:50%">🙎</div>
+            <div class="col" style="flex:1">
+              <div class="row between"><b style="font-size:12px">Jenny Wilson</b><span class="stars">★★★★★</span></div>
+              <span class="muted" style="font-size:9px">📅 13 Sep, 2020</span>
+            </div>
+          </div>
+          <div class="muted" style="font-size:11px">Great quality fabric and the fit is perfect. Highly recommend!</div>
+          <div class="divider"></div>
+          <div class="row" style="gap:9px;margin-bottom:6px">
+            <div class="img" style="width:34px;height:34px;border-radius:50%">🧔</div>
+            <div class="col" style="flex:1">
+              <div class="row between"><b style="font-size:12px">Ronald Lee</b><span class="stars">★★★★☆</span></div>
+              <span class="muted" style="font-size:9px">📅 02 Oct, 2020</span>
+            </div>
+          </div>
+          <div class="muted" style="font-size:11px">Comfortable and stylish. Shipping was fast too.</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Reviews</div>
+    <div class="screen-sub">Ratings &amp; breakdown</div>
+  </div>
+
+  <!-- 10. ADD REVIEW -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="row" style="gap:10px"><div class="icon-btn">‹</div><b style="font-size:16px">Write a Review</b></div>
+          <div class="label" style="margin-top:18px">Name</div><div class="input">Jenny Wilson</div>
+          <div class="label">How was your experience?</div>
+          <div class="input" style="height:90px">Describe your experience...</div>
+          <div class="label">Star</div>
+          <div class="stars" style="font-size:26px;letter-spacing:4px">★★★★☆</div>
+          <div class="spacer"></div>
+          <div class="btn">Submit Review</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Add Review</div>
+    <div class="screen-sub">Star rating form</div>
+  </div>
+
+  <!-- 11. CART -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="row" style="gap:10px"><div class="icon-btn">‹</div><b style="font-size:16px">My Cart</b></div>
+          <div class="row" style="gap:11px;background:var(--gray);border-radius:16px;padding:11px;margin-top:16px">
+            <div class="img" style="width:56px;height:56px;background:#fff">👕</div>
+            <div class="col" style="flex:1">
+              <b style="font-size:11px">Men's Tie-Dye T-Shirt</b>
+              <span class="muted" style="font-size:10px">Nike Sportswear</span>
+              <b style="font-size:11px;color:var(--primary);margin-top:3px">$45 <span class="muted" style="font-weight:400">(-$4.00 Tax)</span></b>
+            </div>
+            <span style="color:var(--red)">🗑</span>
+          </div>
+          <div class="row" style="gap:11px;background:var(--gray);border-radius:16px;padding:11px;margin-top:10px">
+            <div class="img" style="width:56px;height:56px;background:#fff">🧥</div>
+            <div class="col" style="flex:1">
+              <b style="font-size:11px">Pullover Hoodie</b>
+              <span class="muted" style="font-size:10px">Nike Sportswear</span>
+              <b style="font-size:11px;color:var(--primary);margin-top:3px">$65 <span class="muted" style="font-weight:400">(-$5.00 Tax)</span></b>
+            </div>
+            <span style="color:var(--red)">🗑</span>
+          </div>
+          <div class="divider"></div>
+          <div class="row between" style="font-size:11px"><span class="muted">Subtotal</span><b>$110</b></div>
+          <div class="row between" style="font-size:11px;margin-top:4px"><span class="muted">Shipping</span><b>$10</b></div>
+          <div class="row between" style="font-size:13px;margin-top:6px"><b>Total</b><b style="color:var(--primary)">$120</b></div>
+          <div class="spacer"></div>
+          <div class="btn">Checkout</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Cart</div>
+    <div class="screen-sub">Items &amp; order summary</div>
+  </div>
+
+  <!-- 12. ADDRESS -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="row" style="gap:10px"><div class="icon-btn">‹</div><b style="font-size:16px">Address</b></div>
+          <div class="label" style="margin-top:16px">Name</div><div class="input">Jenny Wilson</div>
+          <div class="row" style="gap:10px">
+            <div class="col" style="flex:1"><div class="label">Country</div><div class="input">USA</div></div>
+            <div class="col" style="flex:1"><div class="label">City</div><div class="input">New York</div></div>
+          </div>
+          <div class="label">Phone Number</div><div class="input">+1 555 0199</div>
+          <div class="label">Address</div><div class="input" style="height:60px">123 Main Street...</div>
+          <div class="row between" style="font-size:11px">
+            <span class="muted">Set as primary address</span>
+            <span style="width:38px;height:22px;background:var(--primary);border-radius:999px;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;background:#fff;border-radius:50%"></span></span>
+          </div>
+          <div class="spacer"></div>
+          <div class="btn">Save Address</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Address</div>
+    <div class="screen-sub">Delivery details</div>
+  </div>
+
+  <!-- 13. PAYMENT -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="row" style="gap:10px"><div class="icon-btn">‹</div><b style="font-size:16px">Payment</b></div>
+          <div style="background:linear-gradient(135deg,#6C63FF,#9d4edd);border-radius:18px;padding:18px;color:#fff;margin-top:16px;box-shadow:0 12px 26px rgba(108,99,255,.4)">
+            <div class="row between"><span style="font-size:10px;opacity:.8">Visa Classic</span><b style="font-style:italic">VISA</b></div>
+            <div style="font-size:17px;letter-spacing:2px;margin:18px 0 14px">•••• •••• •••• 1415</div>
+            <div class="row between"><span style="font-size:11px">ABD</span><b>$1,250.00</b></div>
+          </div>
+          <div class="label" style="margin-top:16px">Card Owner</div><div class="input">ABD</div>
+          <div class="label">Card Number</div><div class="input">0985 9914 15</div>
+          <div class="row" style="gap:10px">
+            <div class="col" style="flex:1"><div class="label">Exp</div><div class="input">24/24</div></div>
+            <div class="col" style="flex:1"><div class="label">CVV</div><div class="input">•••</div></div>
+          </div>
+          <div class="spacer"></div>
+          <div class="btn">Save Card</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Payment</div>
+    <div class="screen-sub">Saved cards &amp; form</div>
+  </div>
+
+  <!-- 14. NEW CARD -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="row" style="gap:10px"><div class="icon-btn">‹</div><b style="font-size:16px">Add New Card</b></div>
+          <div class="label" style="margin-top:16px">Payment Method</div>
+          <div class="row" style="gap:8px">
+            <span class="pill active row" style="gap:6px">💳 Visa</span>
+            <span class="pill row" style="gap:6px">💳 Mastercard</span>
+            <span class="pill row" style="gap:6px">🅿 PayPal</span>
+          </div>
+          <div class="label" style="margin-top:16px">Card Owner</div><div class="input">ABD</div>
+          <div class="label">Card Number</div><div class="input">0985 9914 15</div>
+          <div class="row" style="gap:10px">
+            <div class="col" style="flex:1"><div class="label">Exp</div><div class="input">24/24</div></div>
+            <div class="col" style="flex:1"><div class="label">CVV</div><div class="input">•••</div></div>
+          </div>
+          <div class="row between" style="font-size:11px;margin-top:4px">
+            <span class="muted">Save card for faster checkout</span>
+            <span style="width:38px;height:22px;background:var(--primary);border-radius:999px;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;background:#fff;border-radius:50%"></span></span>
+          </div>
+          <div class="spacer"></div>
+          <div class="btn">Add Card</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">New Card</div>
+    <div class="screen-sub">Payment method picker</div>
+  </div>
+
+  <!-- 15. ORDER CONFIRMED -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body" style="align-items:center;text-align:center">
+          <div class="spacer"></div>
+          <div class="img" style="width:120px;height:150px;border-radius:18px">📱</div>
+          <div style="font-size:22px;font-weight:800;color:var(--primary);margin-top:24px">Order Confirmed!</div>
+          <div class="muted" style="font-size:12px;margin-top:8px;padding:0 10px">Thank you for your order. It has been confirmed and will be shipped soon.</div>
+          <div class="spacer"></div>
+          <div class="row" style="gap:10px;width:100%">
+            <div class="btn ghost" style="flex:1">Go to Orders</div>
+            <div class="btn" style="flex:1">Continue Shopping</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Order Confirmed</div>
+    <div class="screen-sub">Success screen</div>
+  </div>
+
+  <!-- 16. PROFILE (DARK) -->
+  <div class="screen-wrap">
+    <div class="phone"><div class="notch"></div>
+      <div class="scr dark">
+        <div class="statusbar"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="body">
+          <div class="row" style="gap:10px"><div class="icon-btn">‹</div><b style="font-size:16px">Profile</b></div>
+          <div class="row" style="gap:12px;align-items:center;margin-top:18px">
+            <div class="img" style="width:58px;height:58px;border-radius:50%">🙎</div>
+            <div class="col" style="flex:1">
+              <b style="font-size:15px">Jenny Wilson</b>
+              <span style="font-size:11px;color:var(--green)">✔ Verified profile</span>
+            </div>
+            <span class="pill" style="background:var(--primary);color:#fff">12</span>
+          </div>
+          <div class="divider"></div>
+          <div class="row between" style="padding:11px 0">
+            <span class="row" style="gap:10px">🌙 Dark Mode</span>
+            <span style="width:38px;height:22px;background:var(--primary);border-radius:999px;position:relative"><span style="position:absolute;right:3px;top:3px;width:16px;height:16px;background:#fff;border-radius:50%"></span></span>
+          </div>
+          <div class="row between" style="padding:11px 0;border-top:1px solid rgba(255,255,255,.08)"><span class="row" style="gap:10px">👤 Account Information</span><span>›</span></div>
+          <div class="row between" style="padding:11px 0;border-top:1px solid rgba(255,255,255,.08)"><span class="row" style="gap:10px">🔒 Password</span><span>›</span></div>
+          <div class="row between" style="padding:11px 0;border-top:1px solid rgba(255,255,255,.08)"><span class="row" style="gap:10px">🛍️ Orders</span><span>›</span></div>
+          <div class="row between" style="padding:11px 0;border-top:1px solid rgba(255,255,255,.08)"><span class="row" style="gap:10px">👛 My Cards</span><span>›</span></div>
+          <div class="row between" style="padding:11px 0;border-top:1px solid rgba(255,255,255,.08)"><span class="row" style="gap:10px">♡ Wishlist</span><span>›</span></div>
+          <div class="spacer"></div>
+          <div class="btn ghost" style="color:var(--red)">Logout</div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-title">Profile <span style="color:var(--primary)">· Dark Mode</span></div>
+    <div class="screen-sub">Settings &amp; theme toggle</div>
+  </div>
+
+</div>
+
+<footer>
+  Generated preview of the <b>Laza</b> Flutter ecommerce app · 16 screens · Clean Architecture + BLoC<br/>
+  Open this file in any browser — it's fully self-contained. Source: <code>preview.html</code>
+</footer>
+
+</body>
+</html>

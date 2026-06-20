@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_text_styles.dart';
+
 class ProductNameAndPriceWidget extends StatelessWidget {
   const ProductNameAndPriceWidget({
     super.key,
@@ -9,23 +11,16 @@ class ProductNameAndPriceWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: const [
+      children: [
         Text(
           "Nike Club Fleece",
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.sectionHeader.copyWith(fontSize: 19),
         ),
         Text(
           "\$ 120",
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.sectionHeader.copyWith(fontSize: 19),
         ),
       ],
     );
   }
 }
-

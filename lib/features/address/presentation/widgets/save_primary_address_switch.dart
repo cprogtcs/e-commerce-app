@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../generated/l10n.dart';
 
 class SavePrimaryAddressSwitch extends StatelessWidget {
@@ -11,28 +11,22 @@ class SavePrimaryAddressSwitch extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          S.of(context).save_primary_address,
-          style: const TextStyle(
-            fontWeight: FontWeight.w600,
-            color: AppColors.textPrimary,
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: Text(
+              S.of(context).save_primary_address,
+              style: AppTextStyles.body,
+            ),
           ),
-        ),
-        ValueListenableBuilder<bool>(
-          valueListenable: isPrimaryNotifier,
-          builder: (context, value, child) {
-            return Switch(
+          ValueListenableBuilder<bool>(
+            valueListenable: isPrimaryNotifier,
+            builder: (context, value, child) => Switch(
               value: value,
               onChanged: (newValue) => isPrimaryNotifier.value = newValue,
-              activeColor: AppColors.green,
-            );
-          },
-        ),
-      ],
-    );
-  }
+            ),
+          ),
+        ],
+      );
 }

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
 
 class BackButtonAndTitleReview extends StatelessWidget {
   const BackButtonAndTitleReview({
@@ -8,26 +10,24 @@ class BackButtonAndTitleReview extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        IconButton(
-          style: const ButtonStyle(
-            backgroundColor: WidgetStatePropertyAll(AppColors.gray),
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          IconButton(
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints(),
+            onPressed: () {},
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              color: AppColors.primary,
+              size: 20,
+            ),
           ),
-          onPressed: () {},
-          icon: const Icon(Icons.arrow_back_ios_new_rounded),
-        ),
-        SizedBox(width: 150),
-        Text(
-          'Reviews',
-          style: TextStyle(
-            fontSize: 25,
-            fontWeight: FontWeight.bold,
+          const SizedBox(width: 12),
+          Text(
+            S.of(context).reviews,
+            style: AppTextStyles.navTitle,
           ),
-        ),
-      ],
-    );
-  }
+        ],
+      );
 }

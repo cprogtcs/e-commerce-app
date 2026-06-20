@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
+
 class HelloTextWidget extends StatelessWidget {
   const HelloTextWidget({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const Text(
-      "Hello",
-      style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-    );
-  }
+  Widget build(BuildContext context) =>
+      Text(S.of(context).hello, style: AppTextStyles.subhead);
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 
 class ReviewerNameAndRating extends StatelessWidget {
   const ReviewerNameAndRating({
@@ -12,12 +13,9 @@ class ReviewerNameAndRating extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
+        Text(
           "Ronald Richards",
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.sectionTitle,
         ),
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -27,17 +25,14 @@ class ReviewerNameAndRating extends StatelessWidget {
                 5,
                 (index) => const Icon(
                   Icons.star,
-                  color: Colors.amber,
+                  color: AppColors.primary,
                   size: 18,
                 ),
               ),
             ),
-            const Text(
+            Text(
               "5.0",
-              style: TextStyle(
-                fontSize: 14,
-                color: AppColors.grey,
-              ),
+              style: AppTextStyles.bodyMuted,
             ),
           ],
         ),

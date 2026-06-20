@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../generated/l10n.dart';
+
 class PasswordText extends StatelessWidget {
   const PasswordText({
     super.key,
@@ -11,23 +14,14 @@ class PasswordText extends StatelessWidget {
   final Color passwordColor;
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        const Text(
-          "Password",
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-    
-        Text(
-          passwordStrength,
-          style: TextStyle(
-            color: passwordColor,
-            fontWeight: FontWeight.bold,
+  Widget build(BuildContext context) => Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(S.of(context).password, style: AppTextStyles.sectionTitle),
+          Text(
+            passwordStrength,
+            style: AppTextStyles.sectionTitle.copyWith(color: passwordColor),
           ),
-        ),
-      ],
-    );
-  }
+        ],
+      );
 }

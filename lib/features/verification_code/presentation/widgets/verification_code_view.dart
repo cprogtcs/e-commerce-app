@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/util/app_enums.dart';
 import '../../../../core/util/app_helper.dart';
-import '../../../../generated/assets.dart';
 import '../blocs/verification_code_bloc.dart';
 import 'button_app_bar.dart';
 import 'confirm_code.dart';
@@ -26,11 +25,9 @@ class _VerificationCodeViewState extends State<VerificationCodeView> {
           child: Column(
             children: [
               const ButtonAppBar(),
-              const SizedBox(height: 20),
+              SizedBox(height: AppHelper.height(context) * 0.05),
               const VerificationCode(),
-              SizedBox(height: AppHelper.height(context) * 0.1),
-              Center(child: Image.asset(Assets.assetsObject)),
-              const SizedBox(height: 60),
+              SizedBox(height: AppHelper.height(context) * 0.06),
               AppPinPut(
                 onChanged: (value) => context.read<VerificationCodeBloc>().add(
                       VerificationCodeChanged(value),
@@ -55,7 +52,7 @@ class _VerificationCodeViewState extends State<VerificationCodeView> {
                 builder: (context, state) {
                   switch (state.status) {
                     case BaseStatus.loading:
-                      return const Center(child: CircularProgressIndicator());
+                      return const ConfirmCode(isLoading: true);
                     case BaseStatus.initial:
                     case BaseStatus.success:
                     case BaseStatus.error:

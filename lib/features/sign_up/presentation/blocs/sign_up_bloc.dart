@@ -2,8 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:injectable/injectable.dart';
-import '../../../../core/error/strings/failuers.dart';
-import '../../../../core/error/strings/failures.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../login/presentation/blocs/login_bloc.dart'; // To reuse PasswordStrength enum if needed or redefine
 
@@ -61,19 +59,7 @@ class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
       case PasswordStrength.strong:
         return AppColors.green;
       case PasswordStrength.none:
-      default:
         return AppColors.red;
-    }
-  }
-
-  String _mapFailureToMessage(Failure failure) {
-    switch (failure.runtimeType) {
-      case ServerFailure:
-        return SERVER_FAILURE_MESSAGE;
-      case OfflineFailure:
-        return OFFLINE_FAILURE_MESSAGE;
-      default:
-        return "Unexpected Error, Please try again later.";
     }
   }
 }

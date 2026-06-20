@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/widgets/section_caption.dart';
+import '../../../../generated/l10n.dart';
 
 class ConfirmPasswordwidget extends StatelessWidget {
   const ConfirmPasswordwidget({
@@ -6,13 +8,8 @@ class ConfirmPasswordwidget extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    return const Align(
-      alignment: AlignmentGeometry.bottomLeft,
-      child: Text(
-        "confirm password",
-        style: TextStyle(fontWeight: FontWeight.bold),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Align(
+        alignment: Alignment.centerLeft,
+        child: SectionCaption(S.of(context).confirm_Password),
+      );
 }

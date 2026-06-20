@@ -1,5 +1,6 @@
-import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/theme/app_text_styles.dart';
 
 class ProductTitleAndPriceWidget extends StatelessWidget {
   const ProductTitleAndPriceWidget({
@@ -10,18 +11,14 @@ class ProductTitleAndPriceWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: const [
+      children: [
         Text(
           "Men's printed pullover hoodie",
-          style: TextStyle(color: AppColors.grey, fontSize: 14),
+          style: AppTextStyles.bodyMuted,
         ),
         Text(
           "\$ Price",
-          style: TextStyle(
-            color: AppColors.grey,
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
+          style: AppTextStyles.price,
         ),
       ],
     );
