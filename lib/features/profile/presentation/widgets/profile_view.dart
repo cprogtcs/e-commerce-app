@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/util/app_enums.dart';
+import '../../../../core/util/app_helper.dart';
 import '../../../../generated/l10n.dart';
 import '../blocs/profile_bloc.dart';
 import 'profile_header.dart';
@@ -23,17 +24,20 @@ class ProfileView extends StatelessWidget {
             if (profile == null) {
               return const SizedBox.shrink();
             }
+            final double gap = AppHelper.height(context) * 0.025;
             return ListView(
-              padding: const EdgeInsets.symmetric(vertical: 16),
+              padding: EdgeInsets.symmetric(
+                vertical: AppHelper.height(context) * 0.02,
+              ),
               children: [
                 const ProfileTopBar(),
-                const SizedBox(height: 20),
+                SizedBox(height: gap),
                 ProfileHeader(profile: profile),
-                const SizedBox(height: 24),
+                SizedBox(height: gap),
                 const ProfileMenuList(),
-                const SizedBox(height: 16),
+                SizedBox(height: gap),
                 const ProfileLogoutButton(),
-                const SizedBox(height: 16),
+                SizedBox(height: gap),
               ],
             );
           default:

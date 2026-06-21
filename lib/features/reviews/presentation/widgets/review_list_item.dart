@@ -1,74 +1,54 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import 'review_avatar.dart';
 import 'review_stars_row.dart';
 
-/// Reusable reviewer row: gradient avatar, name, star rating and review date.
+/// Reviewer header row: gradient avatar, name + date, and the star rating.
 ///
-/// Shared by every review entry in the reviews feature to avoid duplicating
-/// the same widget tree per reviewer.
+/// Shared by every review entry so the tree is defined once and driven by data
+/// instead of duplicating a near-identical widget per reviewer.
 class ReviewListItem extends StatelessWidget {
   const ReviewListItem({
     super.key,
     required this.name,
-    required this.imagePath,
     required this.date,
-    this.avatarRadius = 24,
+    required this.index,
+    this.rating = 5,
   });
 
   final String name;
-  final String imagePath;
   final String date;
-  final double avatarRadius;
+  final int rating;
+
+  /// Position in the list — controls the alternating avatar gradient.
+  final int index;
 
   @override
   Widget build(BuildContext context) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            width: avatarRadius * 2,
-            height: avatarRadius * 2,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.primaryLight, AppColors.primaryDark],
-              ),
-            ),
-            child: Icon(
-              Icons.person,
-              color: Colors.white,
-              size: avatarRadius,
-            ),
-          ),
+          ReviewAvatar(index: index),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        name,
-                        style: AppTextStyles.sectionHeader,
-                      ),
-                    ),
-                    const ReviewStarsRow(rating: 5, size: 16),
-                  ],
-                ),
-                const SizedBox(height: 4),
                 Text(
-                  date,
-                  style: AppTextStyles.bodyMuted,
+                  name,
+                  style: AppTextStyles.body.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
+                const SizedBox(height: 2),
+                Text(date, style: AppTextStyles.bodyMuted),
               ],
             ),
           ),
+          const SizedBox(width: 8),
+          ReviewStarsRow(rating: rating, size: 14),
         ],
       );
 }

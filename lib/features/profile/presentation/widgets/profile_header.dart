@@ -4,6 +4,7 @@ import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/grouped_card.dart';
 import '../../../../generated/l10n.dart';
 import '../blocs/profile_bloc.dart';
+import 'profile_tile_gradients.dart';
 
 class ProfileHeader extends StatelessWidget {
   final ProfileInfo profile;
@@ -13,19 +14,16 @@ class ProfileHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GroupedCard(
+      radius: 18,
       padding: const EdgeInsets.all(16),
       child: Row(
         children: [
           Container(
-            width: 56,
-            height: 56,
+            width: 58,
+            height: 58,
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [AppColors.primaryLight, AppColors.primary],
-              ),
+              gradient: ProfileTileGradients.avatar,
             ),
             child: const Icon(
               Icons.person,
@@ -38,7 +36,13 @@ class ProfileHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(profile.name, style: AppTextStyles.sectionHeader),
+                Text(
+                  profile.name,
+                  style: AppTextStyles.body.copyWith(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Row(
                   children: [
@@ -52,7 +56,8 @@ class ProfileHeader extends StatelessWidget {
                     ],
                     Text(
                       S.of(context).verified_profile,
-                      style: AppTextStyles.bodyMuted,
+                      style: AppTextStyles.bodyMuted
+                          .copyWith(color: AppColors.green),
                     ),
                   ],
                 ),

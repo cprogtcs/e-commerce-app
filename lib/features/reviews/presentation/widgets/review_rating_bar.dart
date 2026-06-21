@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_gradients.dart';
 
-/// A single rating-distribution row in the reviews summary card:
-/// an orange progress fill over the inactive [AppColors.fill] track.
+/// A single rating-distribution row track in the reviews summary card:
+/// an [AppGradients.primaryButton] fill over the inactive [AppColors.fill]
+/// track, both rounded to a 3px radius.
 class ReviewRatingBar extends StatelessWidget {
   const ReviewRatingBar({
     super.key,
@@ -14,13 +16,21 @@ class ReviewRatingBar extends StatelessWidget {
   final double fraction;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(4),
-        child: LinearProgressIndicator(
-          value: fraction.clamp(0.0, 1.0),
-          minHeight: 6,
-          backgroundColor: AppColors.fill,
-          valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+  Widget build(BuildContext context) => Container(
+        height: 6,
+        decoration: BoxDecoration(
+          color: AppColors.fill,
+          borderRadius: BorderRadius.circular(3),
+        ),
+        child: FractionallySizedBox(
+          alignment: AlignmentDirectional.centerStart,
+          widthFactor: fraction.clamp(0.0, 1.0),
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: AppGradients.primaryButton,
+              borderRadius: BorderRadius.circular(3),
+            ),
+          ),
         ),
       );
 }

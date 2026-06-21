@@ -17,17 +17,21 @@ class PaymentMethodList extends StatelessWidget {
         return Row(
           children: [
             PaymentMethodItem(
-              imagePath: 'assets/master_card.png',
+              icon: Icons.credit_card,
+              // Brand trademark — intentionally not localized.
+              label: 'Visa',
               isSelected: selectedIndex == 0,
               onTap: () => selectedIndexNotifier.value = 0,
             ),
             PaymentMethodItem(
-              imagePath: 'assets/paypal.png',
+              icon: Icons.payments,
+              label: 'Master',
               isSelected: selectedIndex == 1,
               onTap: () => selectedIndexNotifier.value = 1,
             ),
             PaymentMethodItem(
-              imagePath: 'assets/bank.png',
+              icon: Icons.account_balance,
+              label: 'PayPal',
               isSelected: selectedIndex == 2,
               onTap: () => selectedIndexNotifier.value = 2,
             ),

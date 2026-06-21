@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_text_styles.dart';
 
-/// Inline grouped row used inside the new-card [GroupedCard]: a fixed-width
-/// muted [label] on the left and a borderless, end-aligned [TextField]
-/// filling the rest of the row.
+/// Inline grouped row used inside the new-card [GroupedCard]: a muted [label]
+/// on the left and a borderless, end-aligned [TextField] filling the rest of
+/// the row.
 class NewCardTextField extends StatelessWidget {
   final String label;
   final String hintText;
@@ -23,10 +23,7 @@ class NewCardTextField extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 6),
         child: Row(
           children: [
-            SizedBox(
-              width: 110,
-              child: Text(label, style: AppTextStyles.subhead),
-            ),
+            Text(label, style: AppTextStyles.subhead),
             const SizedBox(width: 12),
             Expanded(
               child: TextField(

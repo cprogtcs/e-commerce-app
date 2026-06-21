@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/context_colors.dart';
 import '../../../../core/widgets/grouped_card.dart';
 import '../../../../generated/l10n.dart';
+import 'expiry_cvv_row.dart';
 import 'payment_text_field.dart';
 import 'save_card_switch.dart';
 
@@ -34,7 +35,7 @@ class CardDetailsGroup extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: PaymentTextField(
               label: S.of(context).card_owner,
-              hintText: 'ABD',
+              hintText: 'Jenny Wilson',
               controller: ownerController,
             ),
           ),
@@ -43,28 +44,18 @@ class CardDetailsGroup extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12),
             child: PaymentTextField(
               label: S.of(context).card_number,
-              hintText: '0985991415',
+              hintText: '•••• •••• •••• 1415',
               controller: numberController,
               keyboardType: TextInputType.number,
+              brandGlyph: Icons.credit_card,
             ),
           ),
           hairline,
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: PaymentTextField(
-              label: S.of(context).exp,
-              hintText: '24/24',
-              controller: expController,
-            ),
-          ),
-          hairline,
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: PaymentTextField(
-              label: S.of(context).cvv,
-              hintText: '7763',
-              controller: cvvController,
-              keyboardType: TextInputType.number,
+            child: ExpiryCvvRow(
+              expController: expController,
+              cvvController: cvvController,
             ),
           ),
           hairline,

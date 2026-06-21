@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/context_colors.dart';
 import '../../../../core/widgets/grouped_card.dart';
 
-/// A grouped white card wrapping a list of [ProfileSettingsTile]s, separated by
-/// iOS hairlines. Centralizes the divider-insertion logic so feature widgets
-/// stay declarative.
+/// A grouped glass card wrapping a list of [ProfileSettingsTile]s, separated by
+/// iOS hairlines inset past the icon tile. Centralizes the divider-insertion
+/// logic so feature widgets stay declarative.
 class ProfileSettingsSection extends StatelessWidget {
   final List<Widget> tiles;
 
@@ -17,11 +17,17 @@ class ProfileSettingsSection extends StatelessWidget {
       rows.add(tiles[i]);
       if (i != tiles.length - 1) {
         rows.add(
-          Divider(color: context.hairline, height: 1),
+          Divider(
+            color: context.hairline,
+            height: 1,
+            thickness: 0.5,
+            indent: 43,
+          ),
         );
       }
     }
     return GroupedCard(
+      radius: 15,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       child: Column(children: rows),
     );

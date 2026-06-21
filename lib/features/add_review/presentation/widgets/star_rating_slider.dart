@@ -19,13 +19,20 @@ class StarRatingSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Text(
-            S.of(context).how_was_your_experience,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.title2,
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              S.of(context).how_was_your_experience,
+              textAlign: TextAlign.center,
+              style: AppTextStyles.subhead.copyWith(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
           ValueListenableBuilder<double>(
             valueListenable: ratingNotifier,
             builder: (context, rating, _) => Row(
@@ -43,8 +50,10 @@ class StarRatingSlider extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 6),
                     child: Icon(
                       isFilled ? Icons.star_rounded : Icons.star_border_rounded,
-                      color: isFilled ? AppColors.primary : AppColors.fill,
-                      size: 44,
+                      color: isFilled
+                          ? AppColors.primary
+                          : AppColors.placeholder,
+                      size: 34,
                     ),
                   ),
                 );

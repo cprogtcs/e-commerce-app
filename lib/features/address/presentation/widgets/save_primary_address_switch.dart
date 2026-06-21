@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../generated/l10n.dart';
 
@@ -24,6 +25,8 @@ class SavePrimaryAddressSwitch extends StatelessWidget {
             valueListenable: isPrimaryNotifier,
             builder: (context, value, child) => Switch(
               value: value,
+              activeThumbColor: Colors.white,
+              activeTrackColor: AppColors.green,
               onChanged: (newValue) => isPrimaryNotifier.value = newValue,
             ),
           ),

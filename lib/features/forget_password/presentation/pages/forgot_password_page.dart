@@ -16,6 +16,7 @@ class ForgotPasswordPage extends StatelessWidget {
     final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
     return MainScaffold(
+      authBackdrop: true,
       body: BlocListener<ForgetPasswordBloc, ForgetPasswordState>(
         listenWhen: (previous, current) => previous.status != current.status,
         listener: (context, state) {

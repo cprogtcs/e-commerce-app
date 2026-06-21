@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'product_card_widget.dart';
+import 'product_image_slot.dart';
 
 class NewArrivalProductsGridViewWidget extends StatelessWidget {
   const NewArrivalProductsGridViewWidget({super.key, required this.products});
@@ -21,6 +22,8 @@ class NewArrivalProductsGridViewWidget extends StatelessWidget {
         itemBuilder: (context, index) => ProductCardWidget(
           name: products[index]["name"]!,
           image: products[index]["image"]!,
+          imageGradient:
+              index.isEven ? ProductImageSlot.peach : ProductImageSlot.blue,
         ),
       );
 }

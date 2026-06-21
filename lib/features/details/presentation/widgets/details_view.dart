@@ -6,6 +6,7 @@ import 'description_text_widget.dart';
 import 'image_with_app_bar_buttons_widget.dart';
 import 'product_images_widget.dart';
 import 'product_name_and_price_widget.dart';
+import 'product_rating_row.dart';
 import 'product_reviews.dart';
 import 'product_reviews_widget.dart';
 import 'product_sizes.dart';
@@ -35,12 +36,14 @@ class DetailsView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ImageWithAppBarButtonsWidget(),
-          const SizedBox(height: 20),
-          const ProductTitleAndPriceWidget(),
-          const SizedBox(height: 4),
-          const ProductNameAndPriceWidget(),
-          const SizedBox(height: 20),
+          const SizedBox(height: 18),
           const ProductImagesWidget(),
+          const SizedBox(height: 20),
+          const ProductNameAndPriceWidget(),
+          const SizedBox(height: 8),
+          const ProductRatingRow(),
+          const SizedBox(height: 4),
+          const ProductTitleAndPriceWidget(),
           const SizedBox(height: 25),
           const ProductSizes(),
           const SizedBox(height: 15),

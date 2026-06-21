@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pinput/pinput.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/context_colors.dart';
+import '../../../../core/theme/app_gradients.dart';
 
 class AppPinPut extends StatefulWidget {
   const AppPinPut({
@@ -17,52 +17,50 @@ class AppPinPut extends StatefulWidget {
 }
 
 class _AppPinPutState extends State<AppPinPut> {
-  PinTheme _defaultPinTheme(BuildContext context) => PinTheme(
-        width: 64,
-        height: 64,
-        textStyle: _cellTextStyle(context),
-        decoration: BoxDecoration(
-          color: context.fieldSurface,
-          borderRadius: BorderRadius.circular(14),
-        ),
-      );
+  static const double _cellWidth = 52;
+  static const double _cellHeight = 60;
+  static final BorderRadius _cellRadius = BorderRadius.circular(15);
 
-  PinTheme _focusedPinTheme(BuildContext context) => PinTheme(
-        width: 64,
-        height: 64,
-        textStyle: _cellTextStyle(context),
-        decoration: BoxDecoration(
-          color: context.cardSurface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.primary, width: 2),
-        ),
-      );
-
-  PinTheme _submittedPinTheme(BuildContext context) => PinTheme(
-        width: 64,
-        height: 64,
-        textStyle: _cellTextStyle(context),
-        decoration: BoxDecoration(
-          color: context.cardSurface,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.primary, width: 2),
-        ),
-      );
-
-  TextStyle _cellTextStyle(BuildContext context) => TextStyle(
-        fontSize: 22,
-        color: Theme.of(context).colorScheme.onSurface,
+  TextStyle get _cellTextStyle => const TextStyle(
+        fontSize: 24,
+        color: AppColors.textPrimary,
         fontWeight: FontWeight.w700,
+      );
+
+  /// Filled / inactive cell: translucent white glass with a hairline border.
+  PinTheme get _defaultPinTheme => PinTheme(
+        width: _cellWidth,
+        height: _cellHeight,
+        textStyle: _cellTextStyle,
+        decoration: BoxDecoration(
+          color: AppGradients.glassFill,
+          borderRadius: _cellRadius,
+          border: Border.all(color: AppGradients.glassBorder),
+        ),
+      );
+
+  /// Active cell: white fill, 2px orange border, soft orange glow.
+  PinTheme get _focusedPinTheme => PinTheme(
+        width: _cellWidth,
+        height: _cellHeight,
+        textStyle: _cellTextStyle,
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: _cellRadius,
+          border: Border.all(color: AppColors.primary, width: 2),
+          boxShadow: AppGradients.primaryGlow,
+        ),
       );
 
   @override
   Widget build(BuildContext context) => Directionality(
         textDirection: TextDirection.ltr,
         child: Pinput(
-          defaultPinTheme: _defaultPinTheme(context),
-          focusedPinTheme: _focusedPinTheme(context),
-          submittedPinTheme: _submittedPinTheme(context),
-          separatorBuilder: (_) => const SizedBox(width: 12),
+          length: 4,
+          defaultPinTheme: _defaultPinTheme,
+          focusedPinTheme: _focusedPinTheme,
+          submittedPinTheme: _defaultPinTheme,
+          separatorBuilder: (_) => const SizedBox(width: 14),
           onChanged: widget.onChanged,
         ),
       );

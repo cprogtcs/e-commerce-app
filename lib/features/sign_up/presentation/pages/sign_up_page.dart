@@ -1,6 +1,7 @@
 import 'package:ecommerce_app/core/di/dependency_injection.dart';
 import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:ecommerce_app/core/widgets/back_button.dart';
+import 'package:ecommerce_app/core/widgets/main_scaffold.dart';
 import 'package:ecommerce_app/core/widgets/primary_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -45,9 +46,10 @@ class _SignUpPageState extends State<SignUpPage> {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => getIt<SignUpBloc>(),
-      child: Scaffold(
-        body: SafeArea(
-          child: BlocConsumer<SignUpBloc, SignUpState>(
+      child: MainScaffold(
+        authBackdrop: true,
+        isResponsive: false,
+        body: BlocConsumer<SignUpBloc, SignUpState>(
             listener: (context, state) {
               if (state.isSuccess) {
                 context.pushNamed(Routs.login);
@@ -137,8 +139,7 @@ class _SignUpPageState extends State<SignUpPage> {
             },
           ),
         ),
-      ),
-    );
+      );
   }
 
   String _mapStrengthToString(BuildContext context, PasswordStrength strength) {

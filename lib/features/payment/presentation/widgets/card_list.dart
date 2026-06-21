@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/util/app_helper.dart';
 import 'payment_card.dart';
 
@@ -14,16 +13,14 @@ class CardList extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         children: const [
           PaymentCard(
-            owner: 'abd',
+            owner: 'Jenny Wilson',
             number: '0985991415',
-            amount: '\$400',
-            colors: [AppColors.primary, AppColors.primaryDark],
+            expires: '04/27',
           ),
           PaymentCard(
-            owner: 'Abd',
+            owner: 'Jenny Wilson',
             number: '0985991415',
-            amount: '\$500',
-            colors: [AppColors.blue, AppColors.blueDark],
+            expires: '04/27',
           ),
         ],
       ),

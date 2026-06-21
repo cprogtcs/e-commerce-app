@@ -3,12 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/util/app_enums.dart';
+import '../../../../core/util/app_helper.dart';
 import '../../../../generated/l10n.dart';
 import '../blocs/home_bloc.dart';
-import 'Welcome_to_Laza_text.dart';
 import 'brands_list_widget.dart';
 import 'choose_brand_top_bar_row_widget.dart';
-import 'hello_text_widget.dart';
 import 'home_search_widget.dart';
 import 'new_arrival_products_grid_view_widget.dart';
 import 'new_arrival_top_barr_row_widget.dart';
@@ -22,7 +21,9 @@ class HomeView extends StatelessWidget {
         builder: (context, state) {
           switch (state.status) {
             case BaseStatus.error:
-              return Center(child: Text(state.errorMessage ?? S.of(context).error));
+              return Center(
+                child: Text(state.errorMessage ?? S.of(context).error),
+              );
             case BaseStatus.loading:
               return const Center(
                 child: CircularProgressIndicator(color: AppColors.primary),
@@ -34,23 +35,19 @@ class HomeView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SizedBox(height: 8),
+                    SizedBox(height: AppHelper.height(context) * 0.01),
                     const TobBarWidget(),
-                    const SizedBox(height: 20),
-                    const HelloTextWidget(),
-                    const SizedBox(height: 4),
-                    const WelcomeToLazatText(),
-                    const SizedBox(height: 20),
+                    SizedBox(height: AppHelper.height(context) * 0.025),
                     const HomeSearchWidget(),
-                    const SizedBox(height: 28),
+                    SizedBox(height: AppHelper.height(context) * 0.035),
                     const ChooseBrandTopBarRowWidget(),
-                    const SizedBox(height: 12),
+                    SizedBox(height: AppHelper.height(context) * 0.015),
                     const BrandsListWidget(),
-                    const SizedBox(height: 24),
+                    SizedBox(height: AppHelper.height(context) * 0.03),
                     const NewArrivalTopBarRowWidget(),
-                    const SizedBox(height: 12),
+                    SizedBox(height: AppHelper.height(context) * 0.015),
                     NewArrivalProductsGridViewWidget(products: state.products),
-                    const SizedBox(height: 20),
+                    SizedBox(height: AppHelper.height(context) * 0.025),
                   ],
                 ),
               );

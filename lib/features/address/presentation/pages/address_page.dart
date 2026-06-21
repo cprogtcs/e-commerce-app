@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/router/routs.dart';
-import '../../../../core/theme/context_colors.dart';
 import '../../../../core/util/app_enums.dart';
 import '../../../../core/util/app_extensions.dart';
 import '../../../../core/util/snackbar_message.dart';
@@ -38,10 +37,9 @@ class AddressPage extends StatelessWidget {
               break;
           }
         },
-        child: MainScaffold(
+        child: const MainScaffold(
           isResponsive: true,
-          backgroundColor: context.groupedSurface,
-          body: const AddressView(),
+          body: AddressView(),
         ),
       ),
     );

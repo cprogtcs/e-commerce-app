@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/context_colors.dart';
+import 'details_peach_gradient.dart';
 
 class ImageBoxWidget extends StatelessWidget {
   final String image;
@@ -16,24 +16,23 @@ class ImageBoxWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 75,
-      height: 75,
-      padding: const EdgeInsets.all(8),
+      width: 46,
+      height: 46,
+      padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
-        color: isSelected
-            ? AppColors.primary.withValues(alpha: 0.08)
-            : context.fieldSurface,
-        border: Border.all(
-          color: isSelected ? AppColors.primary : context.fieldSurface,
-          width: isSelected ? 2 : 1,
-        ),
-        borderRadius: BorderRadius.circular(11),
+        color: isSelected ? null : AppColors.gray,
+        gradient: isSelected ? DetailsPeachGradient.surface : null,
+        border: isSelected
+            ? Border.all(color: AppColors.primary, width: 2)
+            : null,
+        borderRadius: BorderRadius.circular(13),
       ),
       child: Image.asset(
         image,
         fit: BoxFit.contain,
         errorBuilder: (context, error, stackTrace) => const Icon(
           Icons.image_outlined,
+          size: 18,
           color: AppColors.placeholder,
         ),
       ),

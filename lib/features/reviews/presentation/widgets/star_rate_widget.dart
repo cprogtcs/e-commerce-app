@@ -13,10 +13,11 @@ class StarRateWidget extends StatelessWidget {
     super.key,
   });
 
-  static const List<double> _distribution = <double>[0.85, 0.55, 0.3, 0.12, 0.05];
+  static const List<double> _distribution = <double>[0.85, 0.55, 0.3, 0.12];
 
   @override
   Widget build(BuildContext context) => GroupedCard(
+        radius: 18,
         padding: const EdgeInsets.all(18),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -25,7 +26,10 @@ class StarRateWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text("4.7", style: AppTextStyles.largeTitle),
+                Text(
+                  "4.7",
+                  style: AppTextStyles.largeTitle.copyWith(fontSize: 38),
+                ),
                 const SizedBox(height: 4),
                 const ReviewStarsRow(rating: 5, size: 16),
                 const SizedBox(height: 6),

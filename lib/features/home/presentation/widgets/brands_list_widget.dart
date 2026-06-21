@@ -8,9 +8,11 @@ class BrandsListWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SizedBox(
-        height: 56,
+        height: 64,
         child: ListView(
           scrollDirection: Axis.horizontal,
+          clipBehavior: Clip.none,
+          padding: const EdgeInsets.symmetric(vertical: 8),
           children: [
             BrandWidget(
               name: "Adidas",

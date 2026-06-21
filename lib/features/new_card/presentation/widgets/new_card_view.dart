@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/util/app_helper.dart';
 import '../../../../core/widgets/grouped_card.dart';
 import '../../../../core/widgets/grouped_row_divider.dart';
 import '../../../../core/widgets/section_caption.dart';
 import '../../../../generated/l10n.dart';
 import '../blocs/new_card_bloc.dart';
 import 'add_card_form_button.dart';
+import 'card_expiry_cvv_row.dart';
 import 'new_card_text_field.dart';
 import 'payment_method_list.dart';
 import 'save_card_switch.dart';
@@ -60,17 +62,19 @@ class _NewCardViewState extends State<NewCardView> {
   @override
   Widget build(BuildContext context) {
     final l10n = S.of(context);
+    final double gap = AppHelper.height(context) * 0.028;
     return Column(
       children: [
         Expanded(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.only(top: 16, bottom: 24),
+            padding: EdgeInsets.only(top: gap, bottom: gap),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SectionCaption(l10n.payment_method),
                 PaymentMethodList(selectedIndexNotifier: _methodIndexNotifier),
-                const SizedBox(height: 24),
+                SizedBox(height: gap),
+                SectionCaption(l10n.details),
                 GroupedCard(
                   child: Column(
                     children: [
@@ -82,27 +86,19 @@ class _NewCardViewState extends State<NewCardView> {
                       const GroupedRowDivider(),
                       NewCardTextField(
                         label: l10n.card_number,
-                        hintText: '0985991415',
+                        hintText: '0000 0000 0000',
                         controller: _numberController,
                         keyboardType: TextInputType.number,
                       ),
                       const GroupedRowDivider(),
-                      NewCardTextField(
-                        label: l10n.exp,
-                        hintText: '24/24',
-                        controller: _expController,
-                      ),
-                      const GroupedRowDivider(),
-                      NewCardTextField(
-                        label: l10n.cvv,
-                        hintText: '7763',
-                        controller: _cvvController,
-                        keyboardType: TextInputType.number,
+                      CardExpiryCvvRow(
+                        expController: _expController,
+                        cvvController: _cvvController,
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: gap),
                 GroupedCard(
                   child: SaveCardSwitch(saveInfoNotifier: _saveInfoNotifier),
                 ),

@@ -2,6 +2,7 @@ import 'package:ecommerce_app/features/details/presentation/widgets/button_app_b
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import 'details_peach_gradient.dart';
 
 class ImageWithAppBarButtonsWidget extends StatelessWidget {
   const ImageWithAppBarButtonsWidget({
@@ -16,12 +17,16 @@ class ImageWithAppBarButtonsWidget extends StatelessWidget {
           height: 350,
           width: double.infinity,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Color(0xFFEFEFF4), Color(0xFFE0E0E6)],
-            ),
+            borderRadius: BorderRadius.circular(22),
+            gradient: DetailsPeachGradient.surface,
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x33FF8233),
+                blurRadius: 30,
+                offset: Offset(0, 16),
+                spreadRadius: -12,
+              ),
+            ],
           ),
           clipBehavior: Clip.antiAlias,
           child: Image.asset(
@@ -31,9 +36,9 @@ class ImageWithAppBarButtonsWidget extends StatelessWidget {
             fit: BoxFit.cover,
             errorBuilder: (context, error, stackTrace) => const Center(
               child: Icon(
-                Icons.image_outlined,
-                size: 64,
-                color: AppColors.placeholder,
+                Icons.checkroom_rounded,
+                size: 96,
+                color: AppColors.primary,
               ),
             ),
           ),

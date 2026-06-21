@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_gradients.dart';
 
-/// White rounded "inset grouped" container with soft iOS depth.
+/// Translucent "glass" rounded "inset grouped" container with soft iOS depth.
 ///
 /// The building block for grouped-style screens (address, payment, profile,
 /// cart summary). Adapts its surface color to the active theme brightness.
@@ -25,13 +26,12 @@ class GroupedCard extends StatelessWidget {
       width: double.infinity,
       padding: padding,
       decoration: BoxDecoration(
-        color: isDark ? AppColors.darkSurface : AppColors.background,
+        color: isDark ? AppColors.darkSurface : AppGradients.glassFill,
         borderRadius: BorderRadius.circular(radius),
-        boxShadow: isDark
+        border: isDark
             ? null
-            : const [
-                BoxShadow(color: Color(0x0D000000), blurRadius: 8, offset: Offset(0, 2)),
-              ],
+            : Border.all(color: AppGradients.glassBorder, width: 1),
+        boxShadow: isDark ? null : AppGradients.glassShadow,
       ),
       child: child,
     );

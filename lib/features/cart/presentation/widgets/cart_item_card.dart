@@ -1,40 +1,34 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
 import '../../../../core/widgets/grouped_card.dart';
+import 'cart_item_thumbnail.dart';
+import 'quantity_stepper.dart';
 
 class CartItemCard extends StatelessWidget {
   final String title;
+  final String subtitle;
   final String price;
-  final String asset;
+  final int quantity;
+  final IconData icon;
+  final List<Color> gradientColors;
 
   const CartItemCard({
     super.key,
     required this.title,
+    required this.subtitle,
     required this.price,
-    required this.asset,
+    required this.icon,
+    required this.gradientColors,
+    this.quantity = 1,
   });
 
   @override
   Widget build(BuildContext context) {
     return GroupedCard(
+      radius: 18,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            height: 72,
-            width: 72,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(14),
-              gradient: const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFFEFEFF4), Color(0xFFE0E0E6)],
-              ),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Image.asset(asset, fit: BoxFit.cover),
-          ),
+          CartItemThumbnail(icon: icon, gradientColors: gradientColors),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
@@ -42,22 +36,20 @@ class CartItemCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: AppTextStyles.sectionHeader,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
+                const SizedBox(height: 4),
+                Text(subtitle, style: AppTextStyles.bodyMuted),
                 const SizedBox(height: 6),
-                Text(
-                  price,
-                  style: AppTextStyles.bodyMuted,
-                ),
+                Text(price, style: AppTextStyles.price),
               ],
             ),
           ),
-          IconButton(
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(),
-            onPressed: () {},
-            icon: const Icon(Icons.delete_outline, color: AppColors.red),
-          ),
+          const SizedBox(width: 8),
+          QuantityStepper(quantity: quantity),
         ],
       ),
     );

@@ -12,6 +12,7 @@ import 'package:ecommerce_app/features/new_password/presentation/pages/new_passw
 import 'package:ecommerce_app/features/reviews/presentation/blocs/reviews_bloc.dart';
 import 'package:ecommerce_app/features/reviews/presentation/pages/reviews_page.dart';
 import 'package:ecommerce_app/features/sign_up/presentation/pages/sign_up_page.dart';
+import 'package:ecommerce_app/features/splash/presentation/pages/splash_page.dart';
 import 'package:ecommerce_app/features/verification_code/presentation/pages/verification_code_page.dart';
 import 'package:ecommerce_app/features/payment/presentation/pages/payment_page.dart';
 import 'package:ecommerce_app/features/new_card/presentation/pages/new_card_page.dart';
@@ -27,6 +28,11 @@ class AppRouter {
     routes: [
       GoRoute(
         path: '/',
+        name: Routs.splash,
+        builder: (context, state) => const SplashPage(),
+      ),
+      GoRoute(
+        path: '/signup',
         name: Routs.signup,
         builder: (context, state) => const SignUpPage(),
       ),

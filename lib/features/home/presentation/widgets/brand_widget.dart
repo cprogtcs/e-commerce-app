@@ -1,9 +1,14 @@
-import 'package:ecommerce_app/core/theme/app_colors.dart';
-import 'package:ecommerce_app/core/theme/app_text_styles.dart';
-import 'package:ecommerce_app/core/theme/context_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_gradients.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/theme/context_colors.dart';
+
+/// A pill-shaped brand chip. The active chip uses the orange primary gradient
+/// with white text and a soft glow; inactive chips are translucent white glass
+/// with dark text.
 class BrandWidget extends StatelessWidget {
   final String name;
   final String asset;
@@ -21,15 +26,14 @@ class BrandWidget extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 8),
         height: 48,
         decoration: BoxDecoration(
-          color: selected ? AppColors.primary : context.cardSurface,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: const [
-            BoxShadow(
-              color: Color(0x0D000000),
-              blurRadius: 8,
-              offset: Offset(0, 2),
-            ),
-          ],
+          gradient: selected ? AppGradients.primaryButton : null,
+          color: selected ? null : AppGradients.glassFill,
+          borderRadius: BorderRadius.circular(999),
+          border: selected
+              ? null
+              : Border.all(color: AppGradients.glassBorder, width: 1),
+          boxShadow:
+              selected ? AppGradients.primaryGlow : AppGradients.glassShadow,
         ),
         child: Row(
           children: [
@@ -49,7 +53,7 @@ class BrandWidget extends StatelessWidget {
               child: Text(
                 name,
                 style: AppTextStyles.body.copyWith(
-                  color: selected ? Colors.white : null,
+                  color: selected ? Colors.white : AppColors.textPrimary,
                   fontWeight: FontWeight.w600,
                 ),
               ),

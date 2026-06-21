@@ -8,6 +8,12 @@ class ProfileTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Align(
         alignment: Alignment.centerLeft,
-        child: Text(S.of(context).profile, style: AppTextStyles.largeTitle),
+        child: Text(
+          S.of(context).profile,
+          style: AppTextStyles.largeTitle.copyWith(
+            fontSize: 28,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
       );
 }

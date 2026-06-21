@@ -15,27 +15,28 @@ class MassageTimer extends StatelessWidget {
   final VoidCallback? onResend;
 
   @override
-  Widget build(BuildContext context) => Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            '00:${seconds.toString().padLeft(2, '0')}',
-            style: AppTextStyles.body.copyWith(color: AppColors.primary),
+  Widget build(BuildContext context) => onResend != null
+      ? Center(
+          child: TextButton(
+            onPressed: onResend,
+            child: Text(
+              S.of(context).resend_code,
+              style: AppTextStyles.body.copyWith(color: AppColors.primary),
+            ),
           ),
-          const SizedBox(width: 8),
-          if (onResend != null)
-            TextButton(
-              onPressed: onResend,
-              child: Text(
-                S.of(context).resend_code,
-                style: AppTextStyles.body.copyWith(color: AppColors.primary),
-              ),
-            )
-          else
+        )
+      : Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
             Text(
               S.of(context).resend_confirmation_code,
               style: AppTextStyles.bodyMuted,
             ),
-        ],
-      );
+            const SizedBox(width: 6),
+            Text(
+              '00:${seconds.toString().padLeft(2, '0')}',
+              style: AppTextStyles.body.copyWith(color: AppColors.primary),
+            ),
+          ],
+        );
 }

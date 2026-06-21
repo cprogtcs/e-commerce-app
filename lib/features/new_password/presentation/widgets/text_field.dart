@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import '../../../../core/widgets/password_input_field.dart';
 import '../../../../generated/l10n.dart';
+import 'glass_password_field.dart';
 
-class textfield extends StatelessWidget {
-  const textfield({
+class NewPasswordTextField extends StatelessWidget {
+  const NewPasswordTextField({
     super.key,
     required this.passwordController,
     this.onChanged,
@@ -13,7 +13,7 @@ class textfield extends StatelessWidget {
   final Function(String)? onChanged;
 
   @override
-  Widget build(BuildContext context) => PasswordInputField(
+  Widget build(BuildContext context) => GlassPasswordField(
         controller: passwordController,
         hintText: S.of(context).enter_password,
         onChanged: onChanged,

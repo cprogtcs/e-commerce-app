@@ -9,7 +9,6 @@ import 'forgot_password_widget.dart';
 import 'icon_app_bar.dart';
 import 'please_write_your_email.dart';
 import 'text_field_emil.dart';
-import 'type_email_address.dart';
 
 class ForgotPasswordView extends StatefulWidget {
   final GlobalKey<FormState> formKey;
@@ -43,8 +42,6 @@ class _ForgotPasswordViewState extends State<ForgotPasswordView> {
               const SizedBox(height: 8),
               const PleaseWriteYourEmail(),
               SizedBox(height: AppHelper.height(context) * 0.06),
-              const TypeEmailAddress(),
-              const SizedBox(height: 8),
               TextFieldEmil(
                 emailController: emailController,
                 onChanged: (value) => context.read<ForgetPasswordBloc>().add(ForgetPasswordEmailChanged(value)),

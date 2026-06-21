@@ -19,6 +19,7 @@ class LoginPage extends StatelessWidget {
     return BlocProvider(
       create: (context) => getIt<LoginBloc>(),
       child: MainScaffold(
+        authBackdrop: true,
         body: BlocListener<LoginBloc, LoginState>(
           listenWhen: (previous, current) => previous.status != current.status,
           listener: (context, state) {

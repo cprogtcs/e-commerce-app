@@ -1,29 +1,41 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/search_form_widget.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/soft_card.dart';
+import '../../../../generated/l10n.dart';
 
+/// Glass search bar: leading grey search icon, grey hint and a trailing
+/// orange mic icon, all inside one rounded translucent surface.
 class HomeSearchWidget extends StatelessWidget {
   const HomeSearchWidget({super.key});
 
   @override
-  Widget build(BuildContext context) => Row(
-        children: [
-          const Expanded(child: SearchWidget()),
-          const SizedBox(width: 10),
-          IconButton(
-            style: const ButtonStyle(
-              backgroundColor: WidgetStatePropertyAll(AppColors.primary),
-              shape: WidgetStatePropertyAll(
-                RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(Radius.circular(14)),
+  Widget build(BuildContext context) => SoftCard(
+        radius: 15,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(
+          children: [
+            const Icon(Icons.search, color: AppColors.textSecondary, size: 22),
+            const SizedBox(width: 10),
+            Expanded(
+              child: TextField(
+                style: AppTextStyles.body,
+                decoration: InputDecoration(
+                  isDense: true,
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
+                  hintText: S.of(context).search,
+                  hintStyle: AppTextStyles.body
+                      .copyWith(color: AppColors.textSecondary),
                 ),
               ),
             ),
-            onPressed: () {},
-            icon: const Icon(Icons.mic, color: Colors.white),
-          ),
-        ],
+            const SizedBox(width: 8),
+            const Icon(Icons.mic, color: AppColors.primary, size: 22),
+          ],
+        ),
       );
 }
-  

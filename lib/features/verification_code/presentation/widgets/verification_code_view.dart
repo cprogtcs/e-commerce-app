@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../../core/util/app_enums.dart';
 import '../../../../core/util/app_helper.dart';
 import '../blocs/verification_code_bloc.dart';
@@ -9,21 +10,17 @@ import 'massage_timer.dart';
 import 'pin_put.dart';
 import 'verification_code.dart';
 
-class VerificationCodeView extends StatefulWidget {
+class VerificationCodeView extends StatelessWidget {
   final GlobalKey<FormState> formKey;
   const VerificationCodeView({super.key, required this.formKey});
 
   @override
-  State<VerificationCodeView> createState() => _VerificationCodeViewState();
-}
-
-class _VerificationCodeViewState extends State<VerificationCodeView> {
-  @override
   Widget build(BuildContext context) => Form(
-        key: widget.formKey,
+        key: formKey,
         child: SingleChildScrollView(
           child: Column(
             children: [
+              SizedBox(height: AppHelper.height(context) * 0.02),
               const ButtonAppBar(),
               SizedBox(height: AppHelper.height(context) * 0.05),
               const VerificationCode(),
@@ -33,10 +30,11 @@ class _VerificationCodeViewState extends State<VerificationCodeView> {
                       VerificationCodeChanged(value),
                     ),
               ),
-              const SizedBox(height: 40),
+              SizedBox(height: AppHelper.height(context) * 0.04),
               BlocBuilder<VerificationCodeBloc, VerificationCodeState>(
                 buildWhen: (p, c) =>
-                    p.timerSeconds != c.timerSeconds || p.canResend != c.canResend,
+                    p.timerSeconds != c.timerSeconds ||
+                    p.canResend != c.canResend,
                 builder: (context, state) => MassageTimer(
                   seconds: state.timerSeconds,
                   onResend: state.canResend
@@ -46,7 +44,7 @@ class _VerificationCodeViewState extends State<VerificationCodeView> {
                       : null,
                 ),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: AppHelper.height(context) * 0.04),
               BlocBuilder<VerificationCodeBloc, VerificationCodeState>(
                 buildWhen: (p, c) => p.status != c.status,
                 builder: (context, state) {
@@ -59,7 +57,7 @@ class _VerificationCodeViewState extends State<VerificationCodeView> {
                     case BaseStatus.resendSuccess:
                       return ConfirmCode(
                         onPressed: () {
-                          if (widget.formKey.currentState!.validate()) {
+                          if (formKey.currentState!.validate()) {
                             context
                                 .read<VerificationCodeBloc>()
                                 .add(VerificationCodeSubmitted());
