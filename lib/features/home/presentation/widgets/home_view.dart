@@ -8,6 +8,7 @@ import '../../../../generated/l10n.dart';
 import '../blocs/home_bloc.dart';
 import 'brands_list_widget.dart';
 import 'choose_brand_top_bar_row_widget.dart';
+import 'home_promo_banner.dart';
 import 'home_search_widget.dart';
 import 'new_arrival_products_grid_view_widget.dart';
 import 'new_arrival_top_barr_row_widget.dart';
@@ -47,6 +48,8 @@ class HomeView extends StatelessWidget {
                     const NewArrivalTopBarRowWidget(),
                     SizedBox(height: AppHelper.height(context) * 0.015),
                     NewArrivalProductsGridViewWidget(products: state.products),
+                    SizedBox(height: AppHelper.height(context) * 0.025),
+                    const HomePromoBanner(),
                     SizedBox(height: AppHelper.height(context) * 0.025),
                   ],
                 ),

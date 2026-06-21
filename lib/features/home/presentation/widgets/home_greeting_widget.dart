@@ -13,7 +13,7 @@ class HomeGreetingWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(S.of(context).hello, style: AppTextStyles.subhead),
+          Text(S.of(context).good_morning, style: AppTextStyles.subhead),
           const SizedBox(height: 2),
           Text(
             S.of(context).welcome_to_laza,

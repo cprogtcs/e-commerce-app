@@ -18,7 +18,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   HomeBloc() : super(const HomeState(status: BaseStatus.success, products: _defaultProducts)) {
     on<LoadHomeDataEvent>(_onLoadHomeData);
-    add(LoadHomeDataEvent());
   }
 
   Future<void> _onLoadHomeData(

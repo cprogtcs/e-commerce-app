@@ -2,7 +2,9 @@ import 'package:ecommerce_app/core/di/dependency_injection.dart';
 import 'package:ecommerce_app/core/theme/app_colors.dart';
 import 'package:ecommerce_app/core/widgets/back_button.dart';
 import 'package:ecommerce_app/core/widgets/main_scaffold.dart';
+import 'package:ecommerce_app/core/widgets/or_divider.dart';
 import 'package:ecommerce_app/core/widgets/primary_button.dart';
+import 'package:ecommerce_app/core/widgets/social_auth_row.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -117,7 +119,11 @@ class _SignUpPageState extends State<SignUpPage> {
                             SignUpToggleRememberMe(),
                           ),
                         ),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: 24),
+                        OrDivider(label: S.of(context).or_sign_up_with),
+                        const SizedBox(height: 14),
+                        const SocialAuthRow(),
+                        const SizedBox(height: 24),
                         PrimaryButton(
                           label: S.of(context).Sign_up,
                           isLoading: state.isLoading,

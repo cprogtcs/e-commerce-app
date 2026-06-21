@@ -35,5 +35,16 @@
     "enter_email": "أدخل البريد الإلكتروني",
     "confirm_code": "تأكيد الرمز",
     "resend_code": "إعادة إرسال رمز التأكيد",
-    "verification": "التحقق"
+    "verification": "التحقق",
+    "good_morning": "صباح الخير",
+    "or_continue_with": "أو تابع مع",
+    "or_sign_up_with": "أو سجل مع",
+    "get_25_off": "احصل على خصم 25%",
+    "first_order_promo": "على طلبك الأول اليوم",
+    "claim": "احصل عليه",
+    "sign_in": "تسجيل الدخول",
+    "dont_have_account": "ليس لديك حساب؟",
+    "sign_up_now": "سجل الآن",
+    "do_have_account": "هل أنت عضو بالفعل؟",
+    "log_in_now": "تسجيل الدخول"
 }

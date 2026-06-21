@@ -45,6 +45,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "checkout": MessageLookupByLibrary.simpleMessage("Checkout"),
     "choose_brand": MessageLookupByLibrary.simpleMessage("Choose Brand"),
     "city": MessageLookupByLibrary.simpleMessage("City"),
+    "claim": MessageLookupByLibrary.simpleMessage("Claim"),
     "confirm_Password": MessageLookupByLibrary.simpleMessage(
       "Confirm Password",
     ),
@@ -67,6 +68,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "description_label": MessageLookupByLibrary.simpleMessage("Description"),
     "details": MessageLookupByLibrary.simpleMessage("Details"),
+    "do_have_account": MessageLookupByLibrary.simpleMessage(
+      "Already a member?",
+    ),
+    "dont_have_account": MessageLookupByLibrary.simpleMessage(
+      "Don\'t have an account?",
+    ),
     "enter_address": MessageLookupByLibrary.simpleMessage("Enter your address"),
     "enter_city": MessageLookupByLibrary.simpleMessage("Enter your city"),
     "enter_country": MessageLookupByLibrary.simpleMessage("Enter your country"),
@@ -79,12 +86,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "enter_username": MessageLookupByLibrary.simpleMessage("Enter username"),
     "error": MessageLookupByLibrary.simpleMessage("Something went wrong"),
     "exp": MessageLookupByLibrary.simpleMessage("EXP"),
+    "first_order_promo": MessageLookupByLibrary.simpleMessage(
+      "On your first order today",
+    ),
+    "get_25_off": MessageLookupByLibrary.simpleMessage("Get 25% Off"),
     "go_to_orders": MessageLookupByLibrary.simpleMessage("Go to Orders"),
+    "good_morning": MessageLookupByLibrary.simpleMessage("Good morning"),
     "hello": MessageLookupByLibrary.simpleMessage("Hello"),
     "how_was_your_experience": MessageLookupByLibrary.simpleMessage(
       "How was your experience ?",
     ),
     "jacket": MessageLookupByLibrary.simpleMessage("Jacket"),
+    "log_in_now": MessageLookupByLibrary.simpleMessage("Log in"),
     "login": MessageLookupByLibrary.simpleMessage("login"),
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "my_cards": MessageLookupByLibrary.simpleMessage("My Cards"),
@@ -92,6 +105,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "new_Password": MessageLookupByLibrary.simpleMessage("New Password"),
     "new_arrival": MessageLookupByLibrary.simpleMessage("New Arrival"),
     "normal": MessageLookupByLibrary.simpleMessage("normal"),
+    "or_continue_with": MessageLookupByLibrary.simpleMessage(
+      "or continue with",
+    ),
+    "or_sign_up_with": MessageLookupByLibrary.simpleMessage("or sign up with"),
     "order": MessageLookupByLibrary.simpleMessage("Order"),
     "order_confirmed_message": MessageLookupByLibrary.simpleMessage(
       "Your order has been confirmed, we will send you confirmation email shortly.",
@@ -137,6 +154,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "shipping_cost": MessageLookupByLibrary.simpleMessage("Shipping cost"),
     "shirt": MessageLookupByLibrary.simpleMessage("Shirt"),
+    "sign_in": MessageLookupByLibrary.simpleMessage("Sign In"),
+    "sign_up_now": MessageLookupByLibrary.simpleMessage("Sign up"),
     "size": MessageLookupByLibrary.simpleMessage("Size"),
     "star": MessageLookupByLibrary.simpleMessage("Star"),
     "strong": MessageLookupByLibrary.simpleMessage("strong"),

@@ -93,5 +93,16 @@
     "my_cards": "My Cards",
     "wishlist": "Wishlist",
     "settings": "Settings",
-    "logout": "Logout"
+    "logout": "Logout",
+    "good_morning": "Good morning",
+    "or_continue_with": "or continue with",
+    "or_sign_up_with": "or sign up with",
+    "get_25_off": "Get 25% Off",
+    "first_order_promo": "On your first order today",
+    "claim": "Claim",
+    "sign_in": "Sign In",
+    "dont_have_account": "Don't have an account?",
+    "sign_up_now": "Sign up",
+    "do_have_account": "Already a member?",
+    "log_in_now": "Log in"
 }

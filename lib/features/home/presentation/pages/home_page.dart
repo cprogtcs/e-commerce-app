@@ -10,11 +10,14 @@ class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
-  Widget build(BuildContext context) => MainScaffold(
-        body: BlocProvider(
-          create: (_) => getIt<HomeBloc>(),
-          child: const HomeView(),
+  Widget build(BuildContext context) => PopScope(
+        canPop: false,
+        child: MainScaffold(
+          body: BlocProvider.value(
+            value: getIt<HomeBloc>()..add(LoadHomeDataEvent()),
+            child: const HomeView(),
+          ),
+          bottomNavigationBar: const HomeBottomNavigationBar(),
         ),
-        bottomNavigationBar: const HomeBottomNavigationBar(),
       );
 }

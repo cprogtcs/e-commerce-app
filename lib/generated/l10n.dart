@@ -758,6 +758,91 @@ class S {
   String get logout {
     return Intl.message('Logout', name: 'logout', desc: '', args: []);
   }
+
+  /// `Good morning`
+  String get good_morning {
+    return Intl.message(
+      'Good morning',
+      name: 'good_morning',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `or continue with`
+  String get or_continue_with {
+    return Intl.message(
+      'or continue with',
+      name: 'or_continue_with',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `or sign up with`
+  String get or_sign_up_with {
+    return Intl.message(
+      'or sign up with',
+      name: 'or_sign_up_with',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get 25% Off`
+  String get get_25_off {
+    return Intl.message('Get 25% Off', name: 'get_25_off', desc: '', args: []);
+  }
+
+  /// `On your first order today`
+  String get first_order_promo {
+    return Intl.message(
+      'On your first order today',
+      name: 'first_order_promo',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Claim`
+  String get claim {
+    return Intl.message('Claim', name: 'claim', desc: '', args: []);
+  }
+
+  /// `Sign In`
+  String get sign_in {
+    return Intl.message('Sign In', name: 'sign_in', desc: '', args: []);
+  }
+
+  /// `Don't have an account?`
+  String get dont_have_account {
+    return Intl.message(
+      'Don\'t have an account?',
+      name: 'dont_have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sign up`
+  String get sign_up_now {
+    return Intl.message('Sign up', name: 'sign_up_now', desc: '', args: []);
+  }
+
+  /// `Already a member?`
+  String get do_have_account {
+    return Intl.message(
+      'Already a member?',
+      name: 'do_have_account',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Log in`
+  String get log_in_now {
+    return Intl.message('Log in', name: 'log_in_now', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

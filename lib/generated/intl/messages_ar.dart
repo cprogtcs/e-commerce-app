@@ -32,6 +32,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "already_have_account": MessageLookupByLibrary.simpleMessage(
       "هل لديك حساب بالفعل؟",
     ),
+    "claim": MessageLookupByLibrary.simpleMessage("احصل عليه"),
     "confirm_Password": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور",
     ),
@@ -43,19 +44,31 @@ class MessageLookup extends MessageLookupByLibrary {
       "صف تجربتك؟",
     ),
     "description": MessageLookupByLibrary.simpleMessage("رجاء ادخل حسابك"),
+    "do_have_account": MessageLookupByLibrary.simpleMessage(
+      "هل أنت عضو بالفعل؟",
+    ),
+    "dont_have_account": MessageLookupByLibrary.simpleMessage("ليس لديك حساب؟"),
     "enter_email": MessageLookupByLibrary.simpleMessage(
       "أدخل البريد الإلكتروني",
     ),
     "enter_password": MessageLookupByLibrary.simpleMessage("ادخل كلمة المرور"),
     "enter_username": MessageLookupByLibrary.simpleMessage("أدخل اسم المستخدم"),
     "error": MessageLookupByLibrary.simpleMessage("حدث خطأ ما"),
+    "first_order_promo": MessageLookupByLibrary.simpleMessage(
+      "على طلبك الأول اليوم",
+    ),
+    "get_25_off": MessageLookupByLibrary.simpleMessage("احصل على خصم 25%"),
+    "good_morning": MessageLookupByLibrary.simpleMessage("صباح الخير"),
     "how_was_your_experience": MessageLookupByLibrary.simpleMessage(
       "كيف كانت تجربتك ؟",
     ),
+    "log_in_now": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "login": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "name": MessageLookupByLibrary.simpleMessage("الاسم"),
     "new_Password": MessageLookupByLibrary.simpleMessage("كلمة مرور جديدة"),
     "normal": MessageLookupByLibrary.simpleMessage("متوسطة"),
+    "or_continue_with": MessageLookupByLibrary.simpleMessage("أو تابع مع"),
+    "or_sign_up_with": MessageLookupByLibrary.simpleMessage("أو سجل مع"),
     "password_strength": MessageLookupByLibrary.simpleMessage(
       "قوة كلمة المرور",
     ),
@@ -78,6 +91,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "إعادة تعيين كلمة المرور",
     ),
     "reviews": MessageLookupByLibrary.simpleMessage("التقييمات"),
+    "sign_in": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
+    "sign_up_now": MessageLookupByLibrary.simpleMessage("سجل الآن"),
     "star": MessageLookupByLibrary.simpleMessage("نجمه"),
     "strong": MessageLookupByLibrary.simpleMessage("قوية"),
     "submit_review": MessageLookupByLibrary.simpleMessage("إرسال التقييم"),
