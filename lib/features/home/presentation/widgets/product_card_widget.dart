@@ -1,5 +1,6 @@
 import 'package:ecommerce_app/core/di/dependency_injection.dart';
 import 'package:ecommerce_app/core/theme/app_text_styles.dart';
+import 'package:ecommerce_app/core/util/app_extensions.dart';
 import 'package:ecommerce_app/core/widgets/soft_card.dart';
 import 'package:ecommerce_app/features/details/presentation/blocs/details_bloc.dart';
 import 'package:ecommerce_app/features/details/presentation/pages/details_page.dart';
@@ -20,6 +21,10 @@ class ProductCardWidget extends StatelessWidget {
   final String rating;
   final Gradient imageGradient;
 
+  /// Optional named route to open on tap. When null, the card falls back to the
+  /// shared (legacy) details screen.
+  final String? routeName;
+
   const ProductCardWidget({
     super.key,
     required this.name,
@@ -27,19 +32,29 @@ class ProductCardWidget extends StatelessWidget {
     this.price = '\$45',
     this.rating = '4.9',
     this.imageGradient = ProductImageSlot.peach,
+    this.routeName,
   });
+
+  void _openDetails(BuildContext context) {
+    final route = routeName;
+    if (route != null) {
+      context.pushByNamed(route);
+      return;
+    }
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => BlocProvider<DetailsBloc>(
+          create: (_) => getIt<DetailsBloc>(),
+          child: const DetailsPage(),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) => GestureDetector(
-        onTap: () => Navigator.push(
-          context,
-          MaterialPageRoute(
-            builder: (context) => BlocProvider<DetailsBloc>(
-              create: (_) => getIt<DetailsBloc>(),
-              child: const DetailsPage(),
-            ),
-          ),
-        ),
+        onTap: () => _openDetails(context),
         child: SoftCard(
           radius: 18,
           padding: const EdgeInsets.all(10),

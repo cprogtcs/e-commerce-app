@@ -843,6 +843,41 @@ class S {
   String get log_in_now {
     return Intl.message('Log in', name: 'log_in_now', desc: '', args: []);
   }
+
+  /// `Classic Black Tee`
+  String get classic_black_tee {
+    return Intl.message(
+      'Classic Black Tee',
+      name: 'classic_black_tee',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Premium 100% cotton crew neck`
+  String get classic_black_tee_subtitle {
+    return Intl.message(
+      'Premium 100% cotton crew neck',
+      name: 'classic_black_tee_subtitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Crafted in Japan from 100% premium cotton, this relaxed-fit tee has a clean crew neck and a durable ribbed collar - an everyday essential built to last.`
+  String get classic_black_tee_description {
+    return Intl.message(
+      'Crafted in Japan from 100% premium cotton, this relaxed-fit tee has a clean crew neck and a durable ribbed collar - an everyday essential built to last.',
+      name: 'classic_black_tee_description',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Size guide`
+  String get size_guide {
+    return Intl.message('Size guide', name: 'size_guide', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

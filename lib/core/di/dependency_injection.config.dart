@@ -89,6 +89,8 @@ import '../../features/payment/data/datasources/remote/payment_remote_data_sourc
     as _i963;
 import '../../features/payment/data/repo/payment_repo_impl.dart' as _i630;
 import '../../features/payment/domain/repo/payment_repo.dart' as _i50;
+import '../../features/product_details/presentation/blocs/product_details_bloc.dart'
+    as _i395;
 import '../../features/reviews/data/datasources/remote/reviews_remote_data_source.dart'
     as _i475;
 import '../../features/reviews/data/datasources/remote/reviews_remote_data_source_impl.dart'
@@ -136,6 +138,7 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i883.AddReviewBloc>(() => _i883.AddReviewBloc());
   gh.factory<_i648.DetailsBloc>(() => _i648.DetailsBloc());
   gh.factory<_i149.LoginBloc>(() => _i149.LoginBloc());
+  gh.factory<_i395.ProductDetailsBloc>(() => _i395.ProductDetailsBloc());
   gh.factory<_i447.ReviewsBloc>(() => _i447.ReviewsBloc());
   gh.factory<_i694.SignUpBloc>(() => _i694.SignUpBloc());
   gh.lazySingleton<_i973.InternetConnectionChecker>(

@@ -46,6 +46,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "choose_brand": MessageLookupByLibrary.simpleMessage("Choose Brand"),
     "city": MessageLookupByLibrary.simpleMessage("City"),
     "claim": MessageLookupByLibrary.simpleMessage("Claim"),
+    "classic_black_tee": MessageLookupByLibrary.simpleMessage(
+      "Classic Black Tee",
+    ),
+    "classic_black_tee_description": MessageLookupByLibrary.simpleMessage(
+      "Crafted in Japan from 100% premium cotton, this relaxed-fit tee has a clean crew neck and a durable ribbed collar - an everyday essential built to last.",
+    ),
+    "classic_black_tee_subtitle": MessageLookupByLibrary.simpleMessage(
+      "Premium 100% cotton crew neck",
+    ),
     "confirm_Password": MessageLookupByLibrary.simpleMessage(
       "Confirm Password",
     ),
@@ -157,6 +166,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "sign_in": MessageLookupByLibrary.simpleMessage("Sign In"),
     "sign_up_now": MessageLookupByLibrary.simpleMessage("Sign up"),
     "size": MessageLookupByLibrary.simpleMessage("Size"),
+    "size_guide": MessageLookupByLibrary.simpleMessage("Size guide"),
     "star": MessageLookupByLibrary.simpleMessage("Star"),
     "strong": MessageLookupByLibrary.simpleMessage("strong"),
     "submit_review": MessageLookupByLibrary.simpleMessage("Submit Review"),

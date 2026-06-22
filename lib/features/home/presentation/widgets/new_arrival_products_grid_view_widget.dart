@@ -22,6 +22,7 @@ class NewArrivalProductsGridViewWidget extends StatelessWidget {
         itemBuilder: (context, index) => ProductCardWidget(
           name: products[index]["name"]!,
           image: products[index]["image"]!,
+          routeName: products[index]["route"],
           imageGradient:
               index.isEven ? ProductImageSlot.peach : ProductImageSlot.blue,
         ),

@@ -17,6 +17,7 @@ import 'package:ecommerce_app/features/verification_code/presentation/pages/veri
 import 'package:ecommerce_app/features/payment/presentation/pages/payment_page.dart';
 import 'package:ecommerce_app/features/new_card/presentation/pages/new_card_page.dart';
 import 'package:ecommerce_app/features/order_confirmed/presentation/pages/order_confirmed_page.dart';
+import 'package:ecommerce_app/features/product_details/presentation/pages/product_details_page.dart';
 import 'package:ecommerce_app/features/profile/presentation/pages/profile_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -112,6 +113,11 @@ class AppRouter {
         path: '/profile',
         name: Routs.profile,
         builder: (context, state) => const ProfilePage(),
+      ),
+      GoRoute(
+        path: '/product_details',
+        name: Routs.productDetails,
+        builder: (context, state) => const ProductDetailsPage(),
       ),
     ],
   );

@@ -33,6 +33,15 @@ class MessageLookup extends MessageLookupByLibrary {
       "هل لديك حساب بالفعل؟",
     ),
     "claim": MessageLookupByLibrary.simpleMessage("احصل عليه"),
+    "classic_black_tee": MessageLookupByLibrary.simpleMessage(
+      "تيشيرت أسود كلاسيكي",
+    ),
+    "classic_black_tee_description": MessageLookupByLibrary.simpleMessage(
+      "مصنوع في اليابان من قطن فاخر 100%، يتميز هذا التيشيرت بقصة مريحة ورقبة دائرية أنيقة وياقة مضلعة متينة - قطعة أساسية يومية مصممة لتدوم.",
+    ),
+    "classic_black_tee_subtitle": MessageLookupByLibrary.simpleMessage(
+      "تيشيرت قطن 100% فاخر برقبة دائرية",
+    ),
     "confirm_Password": MessageLookupByLibrary.simpleMessage(
       "تأكيد كلمة المرور",
     ),
@@ -93,6 +102,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "reviews": MessageLookupByLibrary.simpleMessage("التقييمات"),
     "sign_in": MessageLookupByLibrary.simpleMessage("تسجيل الدخول"),
     "sign_up_now": MessageLookupByLibrary.simpleMessage("سجل الآن"),
+    "size_guide": MessageLookupByLibrary.simpleMessage("دليل المقاسات"),
     "star": MessageLookupByLibrary.simpleMessage("نجمه"),
     "strong": MessageLookupByLibrary.simpleMessage("قوية"),
     "submit_review": MessageLookupByLibrary.simpleMessage("إرسال التقييم"),

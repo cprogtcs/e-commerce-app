@@ -14,6 +14,14 @@ class Assets {
   /// assets/bank.png
   static const String assetsBank = "assets/bank.png";
 
+  /// Assets for assetsBlack
+  /// assets/black.png
+  static const String assetsBlack = "assets/black.png";
+
+  /// Assets for assetsBlackshirt
+  /// assets/blackshirt.png
+  static const String assetsBlackshirt = "assets/blackshirt.png";
+
   /// Assets for assetsBlue
   /// assets/blue.png
   static const String assetsBlue = "assets/blue.png";
@@ -25,6 +33,10 @@ class Assets {
   /// Assets for assetsFrontside
   /// assets/frontside.png
   static const String assetsFrontside = "assets/frontside.png";
+
+  /// Assets for assetsFrontsides
+  /// assets/frontsides.png
+  static const String assetsFrontsides = "assets/frontsides.png";
 
   /// Assets for assetsGuy
   /// assets/guy.png
@@ -49,6 +61,10 @@ class Assets {
   /// Assets for assetsMasterCard
   /// assets/master_card.png
   static const String assetsMasterCard = "assets/master_card.png";
+
+  /// Assets for assetsNeckside
+  /// assets/neckside.png
+  static const String assetsNeckside = "assets/neckside.png";
 
   /// Assets for assetsNike
   /// assets/nike.svg
