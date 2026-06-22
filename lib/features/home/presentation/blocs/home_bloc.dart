@@ -17,7 +17,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     {"name": "blue", "image": Assets.assetsBlue},
     {
       "name": "Black Tee",
-      "image": "assets/black_tee_front.png",
+      "image": "assets/frontsides.png",
       "route": Routs.productDetails,
     },
   ];

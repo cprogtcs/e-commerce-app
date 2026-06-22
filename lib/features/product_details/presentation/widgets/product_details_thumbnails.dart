@@ -24,9 +24,18 @@ class ProductDetailsThumbnails extends StatelessWidget {
             onTap: () => context
                 .read<ProductDetailsBloc>()
                 .add(SelectProductImageEvent(index)),
-            child: ImageBoxWidget(
-              image: images[index],
-              isSelected: index == selectedIndex,
+            child: AnimatedScale(
+              scale: index == selectedIndex ? 1.0 : 0.86,
+              duration: const Duration(milliseconds: 280),
+              curve: Curves.easeOutCubic,
+              child: AnimatedOpacity(
+                opacity: index == selectedIndex ? 1.0 : 0.45,
+                duration: const Duration(milliseconds: 280),
+                child: ImageBoxWidget(
+                  image: images[index],
+                  isSelected: index == selectedIndex,
+                ),
+              ),
             ),
           ),
         ),

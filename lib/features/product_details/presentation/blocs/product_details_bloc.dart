@@ -17,10 +17,10 @@ part 'product_details_state.dart';
 class ProductDetailsBloc
     extends Bloc<ProductDetailsEvent, ProductDetailsState> {
   static const List<String> _images = [
-    'assets/black_tee_front.png',
-    'assets/black_tee_label.png',
-    'assets/black_tee_side.png',
-    'assets/black_tee_back.png',
+    'assets/frontsides.png',
+    'assets/neckside.png',
+    'assets/black.png',
+    'assets/blackshirt.png',
   ];
 
   static const int _price = 55;
