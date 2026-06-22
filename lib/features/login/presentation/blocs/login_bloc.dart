@@ -8,7 +8,7 @@ import '../../../../core/theme/app_colors.dart';
 part 'login_event.dart';
 part 'login_state.dart';
 
-@lazySingleton
+@injectable
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   LoginBloc() : super(const LoginState()) {
     on<LoginUsernameChanged>((event, emit) => emit(state.copyWith(username: event.username)));

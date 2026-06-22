@@ -5,7 +5,7 @@ import 'package:injectable/injectable.dart';
 part 'reviews_event.dart';
 part 'reviews_state.dart';
 
-@lazySingleton
+@injectable
 class ReviewsBloc extends Bloc<ReviewsEvent, ReviewsState> {
   ReviewsBloc() : super(ReviewsInitial()) {
     on<GetReviewsEvent>((event, emit) async {

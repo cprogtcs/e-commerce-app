@@ -5,7 +5,7 @@ import 'package:injectable/injectable.dart';
 part 'details_event.dart';
 part 'details_state.dart';
 
-@lazySingleton
+@injectable
 class DetailsBloc extends Bloc<DetailsEvent, DetailsState> {
   DetailsBloc() : super(DetailsInitial()) {
     on<LoadProductDetailsEvent>((event, emit) async {

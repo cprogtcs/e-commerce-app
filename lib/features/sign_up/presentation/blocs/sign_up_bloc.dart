@@ -8,7 +8,7 @@ import '../../../login/presentation/blocs/login_bloc.dart'; // To reuse Password
 part 'sign_up_event.dart';
 part 'sign_up_state.dart';
 
-@lazySingleton
+@injectable
 class SignUpBloc extends Bloc<SignUpEvent, SignUpState> {
   SignUpBloc() : super(const SignUpState()) {
     on<SignUpUsernameChanged>((event, emit) {

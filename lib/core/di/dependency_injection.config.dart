@@ -24,6 +24,18 @@ import '../../features/add_review/data/repo/add_review_repo_impl.dart'
 import '../../features/add_review/domain/repo/add_review_repo.dart' as _i1041;
 import '../../features/add_review/presentation/blocs/add_review_bloc.dart'
     as _i883;
+import '../../features/address/data/datasources/remote/address_remote_data_source.dart'
+    as _i324;
+import '../../features/address/data/datasources/remote/address_remote_data_source_impl.dart'
+    as _i141;
+import '../../features/address/data/repo/address_repo_impl.dart' as _i660;
+import '../../features/address/domain/repo/address_repo.dart' as _i366;
+import '../../features/cart/data/datasources/remote/cart_remote_data_source.dart'
+    as _i246;
+import '../../features/cart/data/datasources/remote/cart_remote_data_source_impl.dart'
+    as _i10;
+import '../../features/cart/data/repo/cart_repo_impl.dart' as _i234;
+import '../../features/cart/domain/repo/cart_repo.dart' as _i379;
 import '../../features/details/data/datasources/remote/details_remote_data_source.dart'
     as _i883;
 import '../../features/details/data/datasources/remote/details_remote_data_source_impl.dart'
@@ -55,6 +67,12 @@ import '../../features/login/data/datasources/remote/login_remote_data_source_im
 import '../../features/login/data/repo/login_repo_impl.dart' as _i176;
 import '../../features/login/domain/repo/login_repo.dart' as _i0;
 import '../../features/login/presentation/blocs/login_bloc.dart' as _i149;
+import '../../features/new_card/data/datasources/remote/new_card_remote_data_source.dart'
+    as _i539;
+import '../../features/new_card/data/datasources/remote/new_card_remote_data_source_impl.dart'
+    as _i538;
+import '../../features/new_card/data/repo/new_card_repo_impl.dart' as _i12;
+import '../../features/new_card/domain/repo/new_card_repo.dart' as _i640;
 import '../../features/new_password/data/datasources/remote/new_password_remote_data_source.dart'
     as _i975;
 import '../../features/new_password/data/datasources/remote/new_password_remote_data_source_impl.dart'
@@ -65,6 +83,12 @@ import '../../features/new_password/domain/repo/new_password_repo.dart'
     as _i329;
 import '../../features/new_password/presentation/blocs/new_password_bloc.dart'
     as _i1052;
+import '../../features/payment/data/datasources/remote/payment_remote_data_source.dart'
+    as _i373;
+import '../../features/payment/data/datasources/remote/payment_remote_data_source_impl.dart'
+    as _i963;
+import '../../features/payment/data/repo/payment_repo_impl.dart' as _i630;
+import '../../features/payment/domain/repo/payment_repo.dart' as _i50;
 import '../../features/reviews/data/datasources/remote/reviews_remote_data_source.dart'
     as _i475;
 import '../../features/reviews/data/datasources/remote/reviews_remote_data_source_impl.dart'
@@ -109,32 +133,43 @@ Future<_i174.GetIt> $initGetIt(
     () => registerModule.getSharedPreferences(),
     preResolve: true,
   );
+  gh.factory<_i883.AddReviewBloc>(() => _i883.AddReviewBloc());
+  gh.factory<_i648.DetailsBloc>(() => _i648.DetailsBloc());
+  gh.factory<_i149.LoginBloc>(() => _i149.LoginBloc());
+  gh.factory<_i447.ReviewsBloc>(() => _i447.ReviewsBloc());
+  gh.factory<_i694.SignUpBloc>(() => _i694.SignUpBloc());
   gh.lazySingleton<_i973.InternetConnectionChecker>(
     () => registerModule.internetConnectionChecker,
   );
-  gh.lazySingleton<_i883.AddReviewBloc>(() => _i883.AddReviewBloc());
-  gh.lazySingleton<_i648.DetailsBloc>(() => _i648.DetailsBloc());
   gh.lazySingleton<_i595.ForgetPasswordBloc>(() => _i595.ForgetPasswordBloc());
   gh.lazySingleton<_i1061.HomeBloc>(() => _i1061.HomeBloc());
-  gh.lazySingleton<_i149.LoginBloc>(() => _i149.LoginBloc());
   gh.lazySingleton<_i1052.NewPasswordBloc>(() => _i1052.NewPasswordBloc());
-  gh.lazySingleton<_i447.ReviewsBloc>(() => _i447.ReviewsBloc());
-  gh.lazySingleton<_i694.SignUpBloc>(() => _i694.SignUpBloc());
   gh.lazySingleton<_i145.SplashBloc>(() => _i145.SplashBloc());
   gh.lazySingleton<_i714.VerificationCodeBloc>(
     () => _i714.VerificationCodeBloc(),
   );
+  gh.lazySingleton<_i246.CartRemoteDataSource>(
+    () => _i10.CartRemoteDataSourceImpl(),
+  );
   gh.lazySingleton<_i465.LocalDataSource>(() => _i465.LocalDataSourceImpl());
+  gh.lazySingleton<_i539.NewCardRemoteDataSource>(
+    () => _i538.NewCardRemoteDataSourceImpl(),
+  );
   gh.lazySingleton<_i475.ReviewsRemoteDataSource>(
     () => _i446.ReviewsRemoteDataSourceImpl(),
   );
   gh.lazySingleton<_i0.LoginRepo>(() => _i176.LoginRepoImpl());
+  gh.lazySingleton<_i379.CartRepo>(() => _i234.CartRepoImpl());
   gh.lazySingleton<_i280.HomeRepo>(() => _i1024.HomeRepoImpl());
   gh.lazySingleton<_i517.AddReviewRemoteDataSource>(
     () => _i272.AddReviewRemoteDataSourceImpl(),
   );
   gh.lazySingleton<_i329.NewPasswordRepo>(() => _i661.NewPasswordRepoImpl());
   gh.lazySingleton<_i543.SignUpRepo>(() => _i138.SignUpRepoImpl());
+  gh.lazySingleton<_i324.AddressRemoteDataSource>(
+    () => _i141.AddressRemoteDataSourceImpl(),
+  );
+  gh.lazySingleton<_i50.PaymentRepo>(() => _i630.PaymentRepoImpl());
   gh.lazySingleton<_i1041.AddReviewRepo>(() => _i1016.AddReviewRepoImpl());
   gh.lazySingleton<_i261.HomeRemoteDataSource>(
     () => _i157.HomeRemoteDataSourceImpl(),
@@ -142,7 +177,9 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i975.NewPasswordRemoteDataSource>(
     () => _i289.NewPasswordRemoteDataSourceImpl(),
   );
+  gh.lazySingleton<_i366.AddressRepo>(() => _i660.AddressRepoImpl());
   gh.lazySingleton<_i133.DetailsRepo>(() => _i643.DetailsRepoImpl());
+  gh.lazySingleton<_i640.NewCardRepo>(() => _i12.NewCardRepoImpl());
   gh.lazySingleton<_i283.ForgetPasswordRemoteDataSource>(
     () => _i805.ForgetPasswordRemoteDataSourceImpl(),
   );
@@ -158,6 +195,9 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i898.ReviewsRepo>(() => _i601.ReviewsRepoImpl());
   gh.lazySingleton<_i524.VerificationCodeRepo>(
     () => _i977.VerificationCodeRepoImpl(),
+  );
+  gh.lazySingleton<_i373.PaymentRemoteDataSource>(
+    () => _i963.PaymentRemoteDataSourceImpl(),
   );
   gh.lazySingleton<_i497.VerificationCodeRemoteDataSource>(
     () => _i393.VerificationCodeRemoteDataSourceImpl(),

@@ -6,7 +6,7 @@ import 'package:injectable/injectable.dart';
 part 'add_review_event.dart';
 part 'add_review_state.dart';
 
-@lazySingleton
+@injectable
 class AddReviewBloc extends Bloc<AddReviewEvent, AddReviewState> {
   AddReviewBloc() : super(const AddReviewState()) {
     on<SubmitReviewEvent>(_onSubmitReview);
